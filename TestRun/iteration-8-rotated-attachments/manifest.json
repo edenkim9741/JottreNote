@@ -1,0 +1,97 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "FD1E538C-5F5C-4A18-9B8F-8E326B25BDE8",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-14 at 18.02.05",
+        "timestamp" : 1794646925.178
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "F1C4FCBA-8618-4FAE-91FE-768D2BDE062D",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 18.02.05",
+        "timestamp" : 1794646925.679
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "E3BCA7DB-23FD-4CBF-8E67-1B1A5D2707ED",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 18.02.04",
+        "timestamp" : 1794646924.617
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "ACEB5084-D057-4222-94E3-A51A86B6BDD2",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 18.02.03",
+        "timestamp" : 1794646923.918
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "73540BF5-93A1-485A-A973-3A399FC34202",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 18.02.03",
+        "timestamp" : 1794646923.209
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "11B0F19D-5753-4665-A09D-AF889D1625BF",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 18.02.02",
+        "timestamp" : 1794646922.48
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "F9E1C87D-2B51-4B59-AC62-A332F8474FB3",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 18.02.01",
+        "timestamp" : 1794646921.744
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "124B1566-B5D1-4B20-8F02-23FE9F7B2DD8",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 18.02.01",
+        "timestamp" : 1794646921.049
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "7F7DEC94-DC91-46E0-B9C4-F6ACC8952A38.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-14 at 18.01.54.mp4",
+        "timestamp" : 1794646914.018
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "315A2C77-7A7D-46F7-A842-514EF6082AE4.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "EditorInteractionUITests/testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered()",
+    "testIdentifierURL" : "test://com.apple.xcode/Jottre/JottreInteractionUITests/EditorInteractionUITests/testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered"
+  }
+]

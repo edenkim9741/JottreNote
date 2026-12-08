@@ -1,0 +1,1383 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project Jottre.xcodeproj -scheme JottreInteractionUITests -configuration Debug -destination "platform=iOS Simulator,id=90D44C2F-43EF-4AA1-8C1A-E6990BF3220E" -parallel-testing-enabled NO -derivedDataPath /tmp/jottre-scroll-test-derived -resultBundlePath TestRun/xcresult/iteration-9-focused-regression.xcresult "-only-testing:JottreInteractionUITests/EditorInteractionUITests/testBlankNoteFingerTouchesPreserveDrawingAndNativeMenuInteractions" "-only-testing:JottreInteractionUITests/EditorInteractionUITests/testBoundedViewportKeepsHighZoomTouchCoordinatesRegistered" "-only-testing:JottreInteractionUITests/EditorInteractionUITests/testFingerDoubleTapAlternatesPageFitAndKeepsPDFLayoutAligned" "-only-testing:JottreInteractionUITests/EditorInteractionUITests/testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered" "-only-testing:JottreInteractionUITests/EditorInteractionUITests/testSimulatorTouchInkStaysRegisteredFromOneToSixtyFourTimesZoom" test
+
+Writing result bundle at path:
+	/Volumes/ssd/Documents/dev/jottre/TestRun/xcresult/iteration-9-focused-regression.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'JottreInteractionUITests' in project 'Jottre'
+        ➜ Explicit dependency on target 'Jottre' in project 'Jottre'
+    Target 'Jottre' in project 'Jottre' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build /Volumes/ssd/Documents/dev/jottre/Resources/Localizable.xcstrings
+
+Build description signature: 9496b70d241f4fc60d337c79951eacd5
+Build description path: /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/XCBuildData/9496b70d241f4fc60d337c79951eacd5.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+SwiftDriver Jottre normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Jottre -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Jottre (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+
+SwiftCompile normal arm64 Compiling\ JotEditorGestureCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotEditorGestureCoordinator.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotEditorGestureCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotEditorGestureCoordinator.swift
+
+SwiftCompile normal arm64 Compiling\ CanvasTouchRouting.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/CanvasTouchRouting.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/CanvasTouchRouting.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile CanvasTouchRouting.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling CanvasTouchRouting.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriverJobDiscovery normal arm64 Compiling JotEditorGestureCoordinator.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriver\ Compilation Jottre normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Jottre -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Jottre (in target 'Jottre' from project 'Jottre')
+
+SwiftDriver\ Compilation\ Requirements Jottre normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Jottre -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.abi.json (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.abi.json /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.swiftsourceinfo (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.swiftsourceinfo /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre.debug.dylib normal (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -filelist /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.LinkFileList -install_name @rpath/Jottre.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-ExecutorLinkFileList-normal-arm64.txt (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    construct-stub-executor-link-file-list /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Jottre' from project 'Jottre')
+
+Ld /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre normal (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre.app-Simulated.xcent.der /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre
+
+ExtractAppIntentsMetadata (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Jottre --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.edenkim.jottre --output /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre --dependency-file /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre_dependency_info.dat --stringsdata-file /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList --metadata-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre.DependencyMetadataFileList --static-metadata-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Objects-normal/arm64/Jottre.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-14 18:07:33.446 appintentsmetadataprocessor[74179:6721801] Starting App Intents metadata extraction
+2026-11-14 18:07:33.459 appintentsmetadataprocessor[74179:6721801] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Info.plist /Volumes/ssd/Documents/dev/jottre/Resources/Info.plist (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-infoPlistUtility /Volumes/ssd/Documents/dev/jottre/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/assetcatalog_generated_info.plist -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Info.plist
+
+SwiftDriver JottreInteractionUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JottreInteractionUITests -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+CopySwiftLibs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre.debug.dylib --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Frameworks --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/PlugIns --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/SystemExtensions --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+CodeSign /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre.debug.dylib (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Jottre.debug.dylib
+
+CodeSign /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/__preview.dylib (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/__preview.dylib
+/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/__preview.dylib: replacing existing signature
+
+CodeSign /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/Jottre.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app
+
+Validate /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-validationUtility /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Info.plist /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/empty-JottreInteractionUITests.plist (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-infoPlistUtility /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/empty-JottreInteractionUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Info.plist
+
+SwiftCompile normal arm64 Compiling\ EditorInteractionUITests.swift /Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditorInteractionUITests.swift
+
+/Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift:1121:13: warning: variable 'initialViewport' was written to, but never read
+1119 |         var initial = try info(page)
+1120 |         var initialPageRect = try XCTUnwrap(initial["rect"] as? [Double])
+1121 |         var initialViewport = try XCTUnwrap(initial["viewportRect"] as? [Double])
+     |             `- warning: variable 'initialViewport' was written to, but never read
+1122 |         var initialScale = try XCTUnwrap(initial["scaleFactor"] as? Double)
+1123 |         var initialFitScale = try XCTUnwrap(initial["fitScaleFactor"] as? Double)
+SwiftEmitModule normal arm64 Emitting\ module\ for\ JottreInteractionUITests (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftCompile normal arm64 (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for JottreInteractionUITests (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftDriver\ Compilation\ Requirements JottreInteractionUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JottreInteractionUITests -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftsourceinfo (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftsourceinfo /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.abi.json (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.abi.json /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorInteractionUITests.swift (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftDriver\ Compilation JottreInteractionUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JottreInteractionUITests -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests normal (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests
+
+CopySwiftLibs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Frameworks --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/PlugIns --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/SystemExtensions --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name JottreInteractionUITests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.edenkim.jottre.InteractionUITests --output /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests --dependency-file /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_dependency_info.dat --stringsdata-file /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList --metadata-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.DependencyMetadataFileList --static-metadata-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-14 18:07:36.055 appintentsmetadataprocessor[74205:6721898] Starting App Intents metadata extraction
+2026-11-14 18:07:36.057 appintentsmetadataprocessor[74205:6721898] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest
+
+CodeSign /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app
+/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app: replacing existing signature
+
+PruneExplicitPrecompiledModules /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules
+
+2026-11-14 18:08:10.447778+0900 JottreInteractionUITests-Runner[74796:6725351] [Default] Running tests...
+2026-11-14 18:08:10.600701+0900 JottreInteractionUITests-Runner[74796:6725351] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[74796]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106b84310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106c20398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-14 18:08:14.703.
+Test Suite 'JottreInteractionUITests.xctest' started at 2026-11-14 18:08:14.705.
+Test Suite 'EditorInteractionUITests' started at 2026-11-14 18:08:14.705.
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testBlankNoteFingerTouchesPreserveDrawingAndNativeMenuInteractions]' started.
+    t =     0.00s Start Test at 2026-11-14 18:08:14.707
+    t =     0.47s Set Up
+    t =     0.48s Open com.edenkim.jottre
+    t =     0.48s     Launch com.edenkim.jottre
+2026-11-14 18:08:15.805 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-14 18:08:15.806 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.63s         Setting up automation session
+    t =     7.40s         Wait for com.edenkim.jottre to idle
+    t =    10.48s Waiting 15.0s for "editor.page.0" StaticText to exist
+    t =    11.56s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.page.0" StaticText`
+    t =    11.57s         Checking existence of `"editor.page.0" StaticText`
+    t =    11.85s Waiting 5.0s for "Pen" Button to exist
+    t =    12.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Pen" Button`
+    t =    12.94s         Checking existence of `"Pen" Button`
+    t =    13.10s Find the "editor.page.0" StaticText
+    t =    13.24s Find the "editor.page.0" StaticText
+    t =    13.37s Find the "editor.page.0" StaticText
+    t =    13.55s Tap Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (187.9, 373.5)
+    t =    13.55s     Wait for com.edenkim.jottre to idle
+    t =    13.56s     Find the Target Application 'com.edenkim.jottre'
+    t =    13.60s     Check for interrupting elements affecting "Jottre" Application
+    t =    13.87s         Wait for com.apple.springboard to idle
+    t =    14.47s     Synthesize event
+    t =    14.50s         Find the Target Application 'com.edenkim.jottre'
+    t =    14.66s         Find the Target Application 'com.edenkim.jottre'
+    t =    14.72s         Find the Target Application 'com.edenkim.jottre'
+    t =    15.31s     Wait for com.edenkim.jottre to idle
+    t =    15.59s Find the "editor.page.0" StaticText
+    t =    15.75s Tap Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (844.1, 496.6)
+    t =    15.75s     Wait for com.edenkim.jottre to idle
+    t =    15.76s     Find the Target Application 'com.edenkim.jottre'
+    t =    15.80s     Check for interrupting elements affecting "Jottre" Application
+    t =    15.88s         Wait for com.apple.springboard to idle
+    t =    15.91s     Synthesize event
+    t =    15.93s         Find the Target Application 'com.edenkim.jottre'
+    t =    15.97s         Find the Target Application 'com.edenkim.jottre'
+    t =    16.03s         Find the Target Application 'com.edenkim.jottre'
+    t =    16.37s     Wait for com.edenkim.jottre to idle
+    t =    16.90s Find the "editor.page.0" StaticText
+    t =    17.05s Tap Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (259.7, 988.6)
+    t =    17.05s     Wait for com.edenkim.jottre to idle
+    t =    17.33s     Find the Target Application 'com.edenkim.jottre'
+    t =    17.46s     Check for interrupting elements affecting "Jottre" Application
+    t =    17.55s         Wait for com.apple.springboard to idle
+    t =    17.59s     Synthesize event
+    t =    17.60s         Find the Target Application 'com.edenkim.jottre'
+    t =    17.64s         Find the Target Application 'com.edenkim.jottre'
+    t =    17.71s         Find the Target Application 'com.edenkim.jottre'
+    t =    18.07s     Wait for com.edenkim.jottre to idle
+    t =    18.77s Find the "editor.page.0" StaticText
+    t =    18.89s Tap Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (721.0, 1111.7)
+    t =    18.89s     Wait for com.edenkim.jottre to idle
+    t =    18.89s     Find the Target Application 'com.edenkim.jottre'
+    t =    18.93s     Check for interrupting elements affecting "Jottre" Application
+    t =    19.02s         Wait for com.apple.springboard to idle
+    t =    19.10s     Synthesize event
+    t =    19.11s         Find the Target Application 'com.edenkim.jottre'
+    t =    19.14s         Find the Target Application 'com.edenkim.jottre'
+    t =    19.19s         Find the Target Application 'com.edenkim.jottre'
+    t =    19.53s     Wait for com.edenkim.jottre to idle
+    t =    19.79s Find the "editor.page.0" StaticText
+    t =    19.86s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (495.5, 687.9) for 1.0 seconds
+    t =    19.86s     Wait for com.edenkim.jottre to idle
+    t =    20.18s     Find the Target Application 'com.edenkim.jottre'
+    t =    20.24s     Check for interrupting elements affecting "Jottre" Application
+    t =    20.31s         Wait for com.apple.springboard to idle
+    t =    20.35s     Synthesize event
+    t =    20.35s         Find the Target Application 'com.edenkim.jottre'
+    t =    20.39s         Find the Target Application 'com.edenkim.jottre'
+    t =    20.44s         Find the Target Application 'com.edenkim.jottre'
+    t =    21.71s     Wait for com.edenkim.jottre to idle
+    t =    22.04s Find the "editor.page.0" StaticText
+    t =    22.10s Tear Down
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testBlankNoteFingerTouchesPreserveDrawingAndNativeMenuInteractions]' passed (23.184 seconds).
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testBoundedViewportKeepsHighZoomTouchCoordinatesRegistered]' started.
+    t =     0.00s Start Test at 2026-11-14 18:08:37.896
+    t =     0.06s Set Up
+    t =     0.07s Open com.edenkim.jottre
+    t =     0.07s     Launch com.edenkim.jottre
+    t =     0.07s         Terminate com.edenkim.jottre:74993
+2026-11-14 18:08:39.069 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-14 18:08:39.070 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.62s         Setting up automation session
+    t =     3.86s         Wait for com.edenkim.jottre to idle
+    t =     7.49s Waiting 15.0s for "editor.page.0" StaticText to exist
+    t =     8.57s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.page.0" StaticText`
+    t =     8.58s         Checking existence of `"editor.page.0" StaticText`
+    t =     8.82s Waiting 5.0s for "editor.test.zoomFactor" Button to exist
+    t =     9.91s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.test.zoomFactor" Button`
+    t =     9.91s         Checking existence of `"editor.test.zoomFactor" Button`
+    t =    10.01s Find the "editor.page.0" StaticText
+    t =    10.10s Tap "editor.test.zoomFactor" Button
+    t =    10.10s     Wait for com.edenkim.jottre to idle
+    t =    10.10s     Find the "editor.test.zoomFactor" Button
+    t =    10.16s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    10.33s         Wait for com.apple.springboard to idle
+    t =    10.48s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    10.48s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    10.51s     Synthesize event
+    t =    10.90s     Wait for com.edenkim.jottre to idle
+    t =    11.15s Find the "editor.page.0" StaticText
+    t =    11.24s Tap "editor.test.zoomFactor" Button
+    t =    11.24s     Wait for com.edenkim.jottre to idle
+    t =    11.25s     Find the "editor.test.zoomFactor" Button
+    t =    11.36s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    11.49s         Wait for com.apple.springboard to idle
+    t =    11.53s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    11.54s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    11.56s     Synthesize event
+    t =    11.92s     Wait for com.edenkim.jottre to idle
+    t =    12.98s Find the "editor.page.0" StaticText
+    t =    13.12s Tap "editor.test.zoomFactor" Button
+    t =    13.12s     Wait for com.edenkim.jottre to idle
+    t =    13.14s     Find the "editor.test.zoomFactor" Button
+    t =    13.22s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    13.29s         Wait for com.apple.springboard to idle
+    t =    13.33s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    13.34s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    13.36s     Synthesize event
+    t =    13.74s     Wait for com.edenkim.jottre to idle
+    t =    14.01s Find the "editor.page.0" StaticText
+    t =    14.10s Tap "editor.test.zoomFactor" Button
+    t =    14.10s     Wait for com.edenkim.jottre to idle
+    t =    14.11s     Find the "editor.test.zoomFactor" Button
+    t =    14.19s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    14.25s         Wait for com.apple.springboard to idle
+    t =    14.30s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    14.30s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    14.32s     Synthesize event
+    t =    14.68s     Wait for com.edenkim.jottre to idle
+    t =    14.95s Find the "editor.page.0" StaticText
+    t =    15.07s Tap "editor.test.zoomFactor" Button
+    t =    15.07s     Wait for com.edenkim.jottre to idle
+    t =    15.08s     Find the "editor.test.zoomFactor" Button
+    t =    15.15s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    15.29s         Wait for com.apple.springboard to idle
+    t =    15.40s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    15.45s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    15.48s     Synthesize event
+    t =    15.96s     Wait for com.edenkim.jottre to idle
+    t =    16.23s Find the "editor.page.0" StaticText
+    t =    16.35s Tap "editor.test.zoomFactor" Button
+    t =    16.35s     Wait for com.edenkim.jottre to idle
+    t =    16.39s     Find the "editor.test.zoomFactor" Button
+    t =    16.51s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    16.63s         Wait for com.apple.springboard to idle
+    t =    16.71s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    16.72s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    16.73s     Synthesize event
+    t =    17.06s     Wait for com.edenkim.jottre to idle
+    t =    17.35s Find the "editor.page.0" StaticText
+    t =    17.46s Tap "editor.test.zoomFactor" Button
+    t =    17.46s     Wait for com.edenkim.jottre to idle
+    t =    17.47s     Find the "editor.test.zoomFactor" Button
+    t =    17.56s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    17.62s         Wait for com.apple.springboard to idle
+    t =    17.67s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    17.67s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    17.68s     Synthesize event
+    t =    17.99s     Wait for com.edenkim.jottre to idle
+    t =    18.94s Find the "editor.page.0" StaticText
+    t =    19.15s Find the "editor.page.0" StaticText
+    t =    19.24s Find the Target Application 'com.edenkim.jottre'
+    t =    19.28s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (486.0, 688.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (546.0, 688.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    19.28s     Wait for com.edenkim.jottre to idle
+    t =    19.29s     Find the Target Application 'com.edenkim.jottre'
+    t =    19.35s     Check for interrupting elements affecting "Jottre" Application
+    t =    19.47s         Wait for com.apple.springboard to idle
+    t =    19.51s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    19.52s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    19.54s     Synthesize event
+    t =    19.55s         Find the Target Application 'com.edenkim.jottre'
+    t =    19.61s         Find the Target Application 'com.edenkim.jottre'
+    t =    19.69s         Find the Target Application 'com.edenkim.jottre'
+    t =    19.75s         Find the Target Application 'com.edenkim.jottre'
+    t =    19.86s         Find the Target Application 'com.edenkim.jottre'
+    t =    20.32s     Wait for com.edenkim.jottre to idle
+    t =    20.34s Find the "editor.page.0" StaticText
+    t =    25.53s Find the "editor.page.0" StaticText
+    t =    30.73s Find the "editor.page.0" StaticText
+    t =    30.84s Find the Target Application 'com.edenkim.jottre'
+    t =    30.88s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (486.0, 688.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (546.0, 688.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    30.88s     Wait for com.edenkim.jottre to idle
+    t =    30.88s     Find the Target Application 'com.edenkim.jottre'
+    t =    30.91s     Check for interrupting elements affecting "Jottre" Application
+    t =    31.04s         Wait for com.apple.springboard to idle
+    t =    31.17s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    31.17s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    31.18s     Synthesize event
+    t =    31.19s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.22s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.26s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.29s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.33s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.74s     Wait for com.edenkim.jottre to idle
+    t =    31.75s Find the "editor.page.0" StaticText
+    t =    31.84s Waiting 5.0s for "editor.test.undo" Button to exist
+    t =    32.91s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.test.undo" Button`
+    t =    32.93s         Checking existence of `"editor.test.undo" Button`
+    t =    33.00s Waiting 5.0s for "editor.test.redo" Button to exist
+    t =    34.07s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.test.redo" Button`
+    t =    34.07s         Checking existence of `"editor.test.redo" Button`
+    t =    34.12s Tap "editor.test.undo" Button
+    t =    34.12s     Wait for com.edenkim.jottre to idle
+    t =    34.12s     Find the "editor.test.undo" Button
+    t =    34.17s     Check for interrupting elements affecting "editor.test.undo" Button
+    t =    34.23s         Wait for com.apple.springboard to idle
+    t =    34.27s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    34.27s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    34.27s     Synthesize event
+    t =    34.31s         Scroll element to visible
+    t =    34.31s         Find the "editor.test.undo" Button
+    t =    34.39s         Computed hit point {-1, -1} after scrolling to visible
+    t =    34.68s     Wait for com.edenkim.jottre to idle
+    t =    35.00s Find the "editor.page.0" StaticText
+    t =    35.06s Tap "editor.test.redo" Button
+    t =    35.06s     Wait for com.edenkim.jottre to idle
+    t =    35.06s     Find the "editor.test.redo" Button
+    t =    35.11s     Check for interrupting elements affecting "editor.test.redo" Button
+    t =    35.15s         Wait for com.apple.springboard to idle
+    t =    35.18s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    35.18s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    35.19s     Synthesize event
+    t =    35.22s         Scroll element to visible
+    t =    35.22s         Find the "editor.test.redo" Button
+    t =    35.29s         Computed hit point {-1, -1} after scrolling to visible
+    t =    35.58s     Wait for com.edenkim.jottre to idle
+    t =    36.00s Find the "editor.page.0" StaticText
+    t =    41.15s Find the "editor.page.0" StaticText
+[BoundedViewport64x] baselineFootprint=79235520 boundedFootprint=78875072 baselineVisibleAreaRatio=0.9229651162790689 boundedVisibleAreaRatio=0.9229651162790689 canvasBounds=(
+    190,
+    "253.3333333333337"
+) visibleAreaRatio=0.9229651162790689 startErrorPixels=0.0014918714122932094 endErrorPixels=0.0014918714113003146
+    t =    46.39s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=10s footprint=79169984 visibleAreaRatio=0.9229651162790689
+    t =    51.65s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=15s footprint=79169984 visibleAreaRatio=0.9229651162790689
+    t =    57.04s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=20s footprint=79071680 visibleAreaRatio=0.9229651162790689
+    t =    62.40s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=25s footprint=79038912 visibleAreaRatio=0.9229651162790689
+    t =    67.87s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=30s footprint=79038912 visibleAreaRatio=0.9229651162790689
+    t =    73.24s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=35s footprint=79120832 visibleAreaRatio=0.9229651162790689
+    t =    78.43s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=40s footprint=79071680 visibleAreaRatio=0.9229651162790689
+    t =    83.59s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=45s footprint=79071680 visibleAreaRatio=0.9229651162790689
+    t =    88.78s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=50s footprint=79088064 visibleAreaRatio=0.9229651162790689
+    t =    94.06s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=55s footprint=79071680 visibleAreaRatio=0.9229651162790689
+    t =    99.18s Find the "editor.page.0" StaticText
+[BoundedViewport64x] hold=60s footprint=79038912 visibleAreaRatio=0.9229651162790689
+    t =    99.28s Tear Down
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testBoundedViewportKeepsHighZoomTouchCoordinatesRegistered]' passed (99.719 seconds).
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testFingerDoubleTapAlternatesPageFitAndKeepsPDFLayoutAligned]' started.
+    t =     0.00s Start Test at 2026-11-14 18:10:17.616
+    t =     0.10s Set Up
+    t =     0.11s Open com.edenkim.jottre
+    t =     0.11s     Launch com.edenkim.jottre
+    t =     0.11s         Terminate com.edenkim.jottre:75284
+2026-11-14 18:10:18.778 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-14 18:10:18.780 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.88s         Setting up automation session
+    t =     3.72s         Wait for com.edenkim.jottre to idle
+    t =     6.41s Waiting 15.0s for "editor.page.0" StaticText to exist
+    t =     7.51s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.page.0" StaticText`
+    t =     7.51s         Checking existence of `"editor.page.0" StaticText`
+    t =     7.74s Find the "editor.page.0" StaticText
+    t =     7.84s Double tap Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (332.7, 505.1)
+    t =     7.85s     Wait for com.edenkim.jottre to idle
+    t =     7.85s     Find the Target Application 'com.edenkim.jottre'
+    t =     7.89s     Check for interrupting elements affecting "Jottre" Application
+    t =     7.98s         Wait for com.apple.springboard to idle
+    t =     8.10s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     8.11s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     8.13s     Synthesize event
+    t =     8.14s         Find the Target Application 'com.edenkim.jottre'
+    t =     8.19s         Find the Target Application 'com.edenkim.jottre'
+    t =     8.24s         Find the Target Application 'com.edenkim.jottre'
+    t =     8.63s     Wait for com.edenkim.jottre to idle
+    t =     8.77s Find the "editor.page.0" StaticText
+    t =     8.92s Double tap Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (766.3, 598.5)
+    t =     8.92s     Wait for com.edenkim.jottre to idle
+    t =     8.92s     Find the Target Application 'com.edenkim.jottre'
+    t =     8.96s     Check for interrupting elements affecting "Jottre" Application
+    t =     9.01s         Wait for com.apple.springboard to idle
+    t =     9.04s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     9.04s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     9.04s     Synthesize event
+    t =     9.05s         Find the Target Application 'com.edenkim.jottre'
+    t =     9.08s         Find the Target Application 'com.edenkim.jottre'
+    t =     9.11s         Find the Target Application 'com.edenkim.jottre'
+    t =     9.49s     Wait for com.edenkim.jottre to idle
+    t =     9.56s Find the "editor.page.0" StaticText
+    t =     9.63s Tear Down
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testFingerDoubleTapAlternatesPageFitAndKeepsPDFLayoutAligned]' passed (10.124 seconds).
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered]' started.
+    t =     0.00s Start Test at 2026-11-14 18:10:27.743
+    t =     0.06s Set Up
+    t =     0.06s Open com.edenkim.jottre
+    t =     0.06s     Launch com.edenkim.jottre
+    t =     0.06s         Terminate com.edenkim.jottre:76554
+2026-11-14 18:10:28.874 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-14 18:10:28.874 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.56s         Setting up automation session
+    t =     3.60s         Wait for com.edenkim.jottre to idle
+    t =     6.30s Waiting 15.0s for "editor.page.0" StaticText to exist
+    t =     7.37s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.page.0" StaticText`
+    t =     7.37s         Checking existence of `"editor.page.0" StaticText`
+    t =     7.51s Find the "editor.page.0" StaticText
+    t =     7.57s Waiting 5.0s for "editor.test.zoomFactor" Button to exist
+    t =     8.65s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.test.zoomFactor" Button`
+    t =     8.65s         Checking existence of `"editor.test.zoomFactor" Button`
+    t =     8.70s Tap "editor.test.zoomFactor" Button
+    t =     8.70s     Wait for com.edenkim.jottre to idle
+    t =     8.70s     Find the "editor.test.zoomFactor" Button
+    t =     8.74s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =     8.83s         Wait for com.apple.springboard to idle
+    t =     8.97s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     8.97s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     8.98s     Synthesize event
+    t =     9.29s     Wait for com.edenkim.jottre to idle
+    t =     9.58s Tap "editor.test.zoomFactor" Button
+    t =     9.58s     Wait for com.edenkim.jottre to idle
+    t =     9.59s     Find the "editor.test.zoomFactor" Button
+    t =     9.63s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =     9.67s         Wait for com.apple.springboard to idle
+    t =     9.69s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     9.70s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     9.70s     Synthesize event
+    t =     9.99s     Wait for com.edenkim.jottre to idle
+    t =    10.28s Tap "editor.test.zoomFactor" Button
+    t =    10.28s     Wait for com.edenkim.jottre to idle
+    t =    10.28s     Find the "editor.test.zoomFactor" Button
+    t =    10.33s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    10.38s         Wait for com.apple.springboard to idle
+    t =    10.40s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    10.40s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    10.41s     Synthesize event
+    t =    10.70s     Wait for com.edenkim.jottre to idle
+    t =    10.98s Tap "editor.test.zoomFactor" Button
+    t =    10.98s     Wait for com.edenkim.jottre to idle
+    t =    10.98s     Find the "editor.test.zoomFactor" Button
+    t =    11.03s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    11.07s         Wait for com.apple.springboard to idle
+    t =    11.10s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    11.10s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    11.10s     Synthesize event
+    t =    11.39s     Wait for com.edenkim.jottre to idle
+    t =    11.69s Tap "editor.test.zoomFactor" Button
+    t =    11.69s     Wait for com.edenkim.jottre to idle
+    t =    11.69s     Find the "editor.test.zoomFactor" Button
+    t =    11.73s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    11.78s         Wait for com.apple.springboard to idle
+    t =    11.80s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    11.80s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    11.80s     Synthesize event
+    t =    12.09s     Wait for com.edenkim.jottre to idle
+    t =    12.39s Tap "editor.test.zoomFactor" Button
+    t =    12.39s     Wait for com.edenkim.jottre to idle
+    t =    12.39s     Find the "editor.test.zoomFactor" Button
+    t =    12.43s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    12.47s         Wait for com.apple.springboard to idle
+    t =    12.49s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    12.50s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    12.50s     Synthesize event
+    t =    12.79s     Wait for com.edenkim.jottre to idle
+    t =    13.09s Find the "editor.page.0" StaticText
+    t =    13.14s Find the "editor.page.0" StaticText
+    t =    13.19s Find the Target Application 'com.edenkim.jottre'
+    t =    13.22s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (492.0, 688.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (540.0, 688.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    13.22s     Wait for com.edenkim.jottre to idle
+    t =    13.23s     Find the Target Application 'com.edenkim.jottre'
+    t =    13.26s     Check for interrupting elements affecting "Jottre" Application
+    t =    13.30s         Wait for com.apple.springboard to idle
+    t =    13.33s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    13.33s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    13.33s     Synthesize event
+    t =    13.34s         Find the Target Application 'com.edenkim.jottre'
+    t =    13.37s         Find the Target Application 'com.edenkim.jottre'
+    t =    13.41s         Find the Target Application 'com.edenkim.jottre'
+    t =    13.44s         Find the Target Application 'com.edenkim.jottre'
+    t =    13.47s         Find the Target Application 'com.edenkim.jottre'
+    t =    13.82s     Wait for com.edenkim.jottre to idle
+    t =    13.83s Find the "editor.page.0" StaticText
+    t =    14.03s Find the "editor.page.0" StaticText
+    t =    14.19s Find the "editor.page.0" StaticText
+    t =    14.34s Find the "editor.page.0" StaticText
+    t =    14.48s Find the "editor.page.0" StaticText
+    t =    14.63s Find the "editor.page.0" StaticText
+    t =    14.78s Find the "editor.page.0" StaticText
+    t =    14.92s Find the "editor.page.0" StaticText
+    t =    15.07s Find the "editor.page.0" StaticText
+    t =    15.22s Find the "editor.page.0" StaticText
+    t =    15.38s Find the "editor.page.0" StaticText
+    t =    15.53s Find the "editor.page.0" StaticText
+    t =    15.68s Find the "editor.page.0" StaticText
+    t =    15.84s Find the "editor.page.0" StaticText
+    t =    15.99s Find the "editor.page.0" StaticText
+    t =    16.14s Find the "editor.page.0" StaticText
+    t =    16.29s Find the "editor.page.0" StaticText
+    t =    16.44s Find the "editor.page.0" StaticText
+    t =    16.59s Find the "editor.page.0" StaticText
+    t =    16.73s Find the "editor.page.0" StaticText
+    t =    16.88s Find the "editor.page.0" StaticText
+    t =    17.04s Find the "editor.page.0" StaticText
+    t =    17.19s Find the "editor.page.0" StaticText
+    t =    17.34s Find the "editor.page.0" StaticText
+    t =    17.49s Find the "editor.page.0" StaticText
+    t =    17.64s Find the "editor.page.0" StaticText
+    t =    17.79s Find the "editor.page.0" StaticText
+    t =    17.94s Find the "editor.page.0" StaticText
+    t =    18.08s Find the "editor.page.0" StaticText
+    t =    18.23s Find the "editor.page.0" StaticText
+    t =    18.38s Find the "editor.page.0" StaticText
+    t =    18.59s Find the "editor.page.0" StaticText
+    t =    18.74s Find the "editor.page.0" StaticText
+    t =    18.90s Find the "editor.page.0" StaticText
+    t =    19.06s Find the "editor.page.0" StaticText
+    t =    19.21s Find the "editor.page.0" StaticText
+    t =    19.35s Find the "editor.page.0" StaticText
+    t =    19.50s Find the "editor.page.0" StaticText
+    t =    19.64s Find the "editor.page.0" StaticText
+    t =    19.79s Find the "editor.page.0" StaticText
+    t =    19.94s Find the "editor.page.0" StaticText
+/Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift:576: error: -[JottreInteractionUITests.EditorInteractionUITests testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered] : XCTAssertEqual failed: ("Optional(0)") is not equal to ("Optional(1)") - Drawing wait failed for 1; state=["lastStrokeStartWindow": <__NSArrayI 0x105ee7200>(
+16841.42372881356,
+-12171.1186440678
+)
+, "viewportHostBounds": <__NSArrayI 0x105ee6860>(
+708,
+530.9999999999997
+)
+, "pdfPanTransitions": <__NSArray0 0x1e723b918>(
+
+)
+, "actualDirectTouchHitTestTarget": JotCanvasView, "canvasRulerActive": 0, "pickerRulerActive": 0, "shapeProcessingMilliseconds": 0, "undoManagerIdentity": ObjectIdentifier(0x0000000115d083f0), "drawingChangeCallbackCount": 0, "canvasZoom": 10, "drawingSize": <__NSArrayI 0x105ee7440>(
+1200,
+1679.999999999999
+)
+, "scribbleEraseApplicationCount": 0, "cropBox": <__NSArrayI 0x1064158c0>(
+40,
+60,
+500,
+700
+)
+, "offset": <__NSArrayI 0x105ee65e0>(
+6262.5,
+8134.5
+)
+, "scribbleRecognitionCount": 0, "isRedoing": 0, "drawingGesture": 1, "pdfDataBytes": 4563, "viewportRect": <__NSArrayI 0x106414540>(
+0,
+86,
+1032,
+1270
+)
+, "viewModelStrokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "pdfViewHitTestLocation": <__NSArrayI 0x105ee78c0>(
+492,
+688
+)
+, "midX": 0, "lastStrokeEnd": <__NSArrayI 0x105ee6c80>(
+0,
+0
+)
+, "pdfScrollRange": <__NSArrayI 0x106415470>(
+0,
+31992,
+-86,
+22432.47457627118
+)
+, "hitTestTarget": JotCanvasView, "canvasPanIdentity": ObjectIdentifier(0x0000000115c26080), "canvasPanState": 0, "isUndoing": 0, "pdfPanMaximumNumberOfTouches": 2, "committedStrokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "canvasRect": <__NSArrayI 0x1064167c0>(
+2.369326956852547e-12,
+2.029865309044287e-12,
+1032.000000000001,
+1376
+)
+, "lastStrokeStartErrorPixels": 41600.98982315223, "measuredDisplayScale": 46.64406779661017, "strokes": 0, "viewportHostTransform": <__NSArrayI 0x105ee7740>(
+0.041666666666666664,
+0.041666666666666692
+)
+, "interpolationStrokeCount": 0, "fixtureUndoActionCount": 0, "mappedPathPointCount": 0, "canonicalConversionMilliseconds": 0, "canvasBounds": <__NSArrayI 0x105ee6840>(
+708,
+530.9999999999997
+)
+, "drawingBoundsState": null, "pdfPanMinimumNumberOfTouches": 1, "viewModelChangeMilliseconds": 0, "markup": 1, "activeOverlayCount": 1, "redoActionName": , "visibleCanvasRect": <__NSArrayI 0x106417120>(
+6306.75,
+8134.5,
+653.4593023255811,
+530.9999999999982
+)
+, "overlayBounds": <__NSArrayI 0x105ee73c0>(
+500,
+700
+)
+, "pdfPanAllowedTouchTypes": <__NSSingleObjectArrayI 0x102ea21a0>(
+2
+)
+, "strokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "contentSize": <__NSArrayI 0x105ee61e0>(
+1234.883720930233,
+1728.837209302325
+)
+, "persistenceSnapshotMilliseconds": 0, "pdfScrollViewBounds": <__NSArrayI 0x105ee7a00>(
+1032,
+1376
+)
+, "fitScaleFactor": 1.457627118644068, "pdfPanIdentity": ObjectIdentifier(0x000000010a2d1180), "pdfFallbackPanTransitions": <__NSArray0 0x1e723b918>(
+
+)
+, "mappedStrokeCount": 0, "pdfScrollViewAdjustedContentInset": <__NSArrayI 0x1064150e0>(
+86,
+0,
+20,
+0
+)
+, "touchStartWindow": <__NSArrayI 0x105ee5dc0>(
+492,
+688
+)
+, "activeCanvasCount": 1, "drawingPolicy": 1, "canvasEditMenuInteractions": <__NSSingleObjectArrayI 0x102ea1c10>(
+PKTiledView:PKTiledView
+)
+, "pdfPanEnabled": 1, "canvasContentScaleFactor": 1, "currentPageIndex": 0, "pdfScrollViewContentSize": <__NSArrayI 0x105ee6c00>(
+33024,
+23788.47457627118
+)
+, "canRedo": 0, "screenScale": 2, "customNoDrawingUndoCount": 0, "drawingPipelineEnabled": 1, "groupingLevel": 0, "blankNoteFixture": 0, "originalPathPointCount": 0, "lastStrokeEndWindow": <__NSArrayI 0x105ee6d00>(
+16841.42372881356,
+-12171.1186440678
+)
+, "pdfPanState": 0, "maximumCanvasZoom": 10, "canvasOverlayLastTouchHitTestTarget": unobserved, "pageReplaceMilliseconds": 0, "groupsByEvent": 1, "coordinateTransformProbe": {
+}, "canUndo": 0, "persistenceSnapshotCount": 0, "pdfScrollViewContentOffset": <__NSArrayI 0x105ee62c0>(
+15996,
+12416
+)
+, "rect": <__NSArrayI 0x1064153e0>(
+-15809.42372881356,
+-12171.1186440678,
+32650.84745762711,
+23322.03389830509
+)
+, "pdfPageCount": 1, "firstResponder": 0, "canvasIdentity": ObjectIdentifier(0x000000010a24a800), "scaleFactor": 46.64406779661017, "pdfViewHitTestTouchTypes": <__NSArray0 0x1e723b918>(
+
+)
+, "contentOffset": <__NSArrayI 0x105ee5e00>(
+6262.5,
+8134.5
+)
+, "input": 1, "interpolatedPathPointCount": 0, "minimumCanvasZoom": 0.01, "pdfEditMenuInteractions": <__NSArrayI 0x106415fe0>(
+JotPDFView:PDFViewController,
+PDFDocumentView:UITextContextMenuInteraction,
+PKTiledView:PKTiledView
+)
+, "undoTrace": <__NSArray0 0x1e723b918>(
+
+)
+, "pdfScrollEnabled": 1, "fixtureRedoActionCount": 0, "touchEndWindow": <__NSArrayI 0x105ee5ca0>(
+540,
+688
+)
+, "undoActionName": , "physicalFootprintBytes": 51710280, "tool": pen, "visibleCanvasAreaRatio": 0.9229651162790667, "lastFixtureUndoState": none, "canvasFrame": <__NSArrayI 0x106415a40>(
+0,
+0,
+708,
+530.9999999999997
+)
+, "pdfScrollViewIdentity": ObjectIdentifier(0x000000010a248a00), "lastStrokeStart": <__NSArrayI 0x105ee6700>(
+0,
+0
+)
+, "pageRotation": 90]; undoTrace=[]
+    t =    20.34s Tear Down
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered]' failed (20.396 seconds).
+2026-11-14 18:10:48.139401+0900 JottreInteractionUITests-Runner[74796:6725351] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-11-14 18:10:48.139798+0900 JottreInteractionUITests-Runner[74796:6734082] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-14 18:10:50.124551+0900 JottreInteractionUITests-Runner[77005:6735867] [Default] Running tests...
+2026-11-14 18:10:50.245963+0900 JottreInteractionUITests-Runner[77005:6735867] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-14 18:10:51.280.
+Test Suite 'JottreInteractionUITests.xctest' started at 2026-11-14 18:10:51.281.
+Test Suite 'EditorInteractionUITests' started at 2026-11-14 18:10:51.281.
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testSimulatorTouchInkStaysRegisteredFromOneToSixtyFourTimesZoom]' started.
+    t =     0.00s Start Test at 2026-11-14 18:10:51.282
+    t =     0.05s Set Up
+    t =     0.05s Open com.edenkim.jottre
+    t =     0.05s     Launch com.edenkim.jottre
+2026-11-14 18:10:51.341 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-14 18:10:51.342 xcodebuild[73954:6721225] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.48s         Setting up automation session
+    t =     1.33s         Wait for com.edenkim.jottre to idle
+    t =     3.76s Waiting 15.0s for "editor.page.0" StaticText to exist
+    t =     4.84s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.page.0" StaticText`
+    t =     4.84s         Checking existence of `"editor.page.0" StaticText`
+    t =     4.99s Waiting 5.0s for "editor.test.zoomFactor" Button to exist
+    t =     6.07s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.test.zoomFactor" Button`
+    t =     6.07s         Checking existence of `"editor.test.zoomFactor" Button`
+    t =     6.12s Tap "editor.test.zoomFactor" Button
+    t =     6.12s     Wait for com.edenkim.jottre to idle
+    t =     6.12s     Find the "editor.test.zoomFactor" Button
+    t =     6.16s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =     6.27s         Wait for com.apple.springboard to idle
+    t =     6.35s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     6.35s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     6.36s     Synthesize event
+    t =     6.71s     Wait for com.edenkim.jottre to idle
+    t =     6.99s Find the "editor.page.0" StaticText
+    t =     7.04s Find the "editor.page.0" StaticText
+    t =     7.09s Pre-input geometry at 1.0x
+    t =     7.09s Find the Target Application 'com.edenkim.jottre'
+    t =     7.12s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (106.8, 308.9) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (226.8, 308.9) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =     7.12s     Wait for com.edenkim.jottre to idle
+    t =     7.12s     Find the Target Application 'com.edenkim.jottre'
+    t =     7.15s     Check for interrupting elements affecting "Jottre" Application
+    t =     7.19s         Wait for com.apple.springboard to idle
+    t =     7.21s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     7.21s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     7.22s     Synthesize event
+    t =     7.22s         Find the Target Application 'com.edenkim.jottre'
+    t =     7.25s         Find the Target Application 'com.edenkim.jottre'
+    t =     7.28s         Find the Target Application 'com.edenkim.jottre'
+    t =     7.31s         Find the Target Application 'com.edenkim.jottre'
+    t =     7.35s         Find the Target Application 'com.edenkim.jottre'
+    t =     7.85s     Wait for com.edenkim.jottre to idle
+    t =     7.85s Find the "editor.page.0" StaticText
+[ZoomCoordinate] requested=1.0x touchToStrokeStart=5.409952834732558e-06pt touchToStrokeEnd=5.019338490228619e-06pt
+    t =     7.93s Actual finger ink at 1.0x
+    t =     7.93s Tap "editor.test.zoomFactor" Button
+    t =     7.93s     Wait for com.edenkim.jottre to idle
+    t =     7.93s     Find the "editor.test.zoomFactor" Button
+    t =     7.97s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =     8.01s         Wait for com.apple.springboard to idle
+    t =     8.13s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     8.13s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =     8.14s     Synthesize event
+    t =     8.43s     Wait for com.edenkim.jottre to idle
+    t =     8.73s Find the "editor.page.0" StaticText
+    t =     8.88s Find the "editor.page.0" StaticText
+objc[77005]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106c5c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106cd8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     9.11s Find the "editor.page.0" StaticText
+    t =     9.27s Find the "editor.page.0" StaticText
+    t =     9.42s Find the "editor.page.0" StaticText
+    t =     9.57s Find the "editor.page.0" StaticText
+    t =     9.72s Find the "editor.page.0" StaticText
+    t =     9.87s Find the "editor.page.0" StaticText
+    t =    10.02s Find the "editor.page.0" StaticText
+    t =    10.18s Find the "editor.page.0" StaticText
+    t =    10.32s Find the "editor.page.0" StaticText
+    t =    10.48s Find the "editor.page.0" StaticText
+    t =    10.63s Find the "editor.page.0" StaticText
+    t =    10.77s Find the "editor.page.0" StaticText
+    t =    10.92s Find the "editor.page.0" StaticText
+    t =    11.06s Find the "editor.page.0" StaticText
+    t =    11.21s Find the "editor.page.0" StaticText
+    t =    11.36s Find the "editor.page.0" StaticText
+    t =    11.52s Find the "editor.page.0" StaticText
+    t =    11.67s Find the "editor.page.0" StaticText
+    t =    11.81s Find the "editor.page.0" StaticText
+    t =    11.97s Find the "editor.page.0" StaticText
+    t =    12.12s Find the "editor.page.0" StaticText
+    t =    12.27s Find the "editor.page.0" StaticText
+    t =    12.43s Find the "editor.page.0" StaticText
+    t =    12.58s Find the "editor.page.0" StaticText
+    t =    12.73s Find the "editor.page.0" StaticText
+    t =    12.89s Find the "editor.page.0" StaticText
+    t =    13.04s Find the "editor.page.0" StaticText
+    t =    13.18s Find the "editor.page.0" StaticText
+    t =    13.33s Find the "editor.page.0" StaticText
+    t =    13.49s Find the "editor.page.0" StaticText
+    t =    13.64s Find the "editor.page.0" StaticText
+    t =    13.79s Find the "editor.page.0" StaticText
+    t =    13.93s Find the "editor.page.0" StaticText
+    t =    14.08s Find the "editor.page.0" StaticText
+    t =    14.23s Find the "editor.page.0" StaticText
+    t =    14.39s Find the "editor.page.0" StaticText
+    t =    14.54s Find the "editor.page.0" StaticText
+    t =    14.71s Find the "editor.page.0" StaticText
+    t =    14.88s Find the "editor.page.0" StaticText
+    t =    14.93s Find the "editor.page.0" StaticText
+    t =    14.98s Pre-input geometry at 2.0x
+    t =    14.99s Find the Target Application 'com.edenkim.jottre'
+    t =    15.02s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (436.0, 688.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (596.0, 688.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    15.02s     Wait for com.edenkim.jottre to idle
+    t =    15.03s     Find the Target Application 'com.edenkim.jottre'
+    t =    15.06s     Check for interrupting elements affecting "Jottre" Application
+    t =    15.11s         Wait for com.apple.springboard to idle
+    t =    15.18s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    15.19s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    15.21s     Synthesize event
+    t =    15.21s         Find the Target Application 'com.edenkim.jottre'
+    t =    15.24s         Find the Target Application 'com.edenkim.jottre'
+    t =    15.27s         Find the Target Application 'com.edenkim.jottre'
+    t =    15.30s         Find the Target Application 'com.edenkim.jottre'
+    t =    15.34s         Find the Target Application 'com.edenkim.jottre'
+    t =    16.01s     Wait for com.edenkim.jottre to idle
+    t =    16.01s Find the "editor.page.0" StaticText
+[ZoomCoordinate] requested=2.0x touchToStrokeStart=0.19439481028346656pt touchToStrokeEnd=0.19438372149102234pt
+    t =    16.06s Actual finger ink at 2.0x
+    t =    16.06s Tap "editor.test.zoomFactor" Button
+    t =    16.06s     Wait for com.edenkim.jottre to idle
+    t =    16.06s     Find the "editor.test.zoomFactor" Button
+    t =    16.10s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    16.14s         Wait for com.apple.springboard to idle
+    t =    16.17s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    16.17s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    16.17s     Synthesize event
+    t =    16.48s     Wait for com.edenkim.jottre to idle
+    t =    16.80s Find the "editor.page.0" StaticText
+    t =    16.97s Find the "editor.page.0" StaticText
+    t =    17.12s Find the "editor.page.0" StaticText
+    t =    17.27s Find the "editor.page.0" StaticText
+    t =    17.42s Find the "editor.page.0" StaticText
+    t =    17.57s Find the "editor.page.0" StaticText
+    t =    17.72s Find the "editor.page.0" StaticText
+    t =    17.87s Find the "editor.page.0" StaticText
+    t =    18.02s Find the "editor.page.0" StaticText
+    t =    18.17s Find the "editor.page.0" StaticText
+    t =    18.33s Find the "editor.page.0" StaticText
+    t =    18.48s Find the "editor.page.0" StaticText
+    t =    18.64s Find the "editor.page.0" StaticText
+    t =    18.79s Find the "editor.page.0" StaticText
+    t =    18.94s Find the "editor.page.0" StaticText
+    t =    19.09s Find the "editor.page.0" StaticText
+    t =    19.24s Find the "editor.page.0" StaticText
+    t =    19.39s Find the "editor.page.0" StaticText
+    t =    19.54s Find the "editor.page.0" StaticText
+    t =    19.69s Find the "editor.page.0" StaticText
+    t =    19.84s Find the "editor.page.0" StaticText
+    t =    20.00s Find the "editor.page.0" StaticText
+    t =    20.15s Find the "editor.page.0" StaticText
+    t =    20.30s Find the "editor.page.0" StaticText
+    t =    20.45s Find the "editor.page.0" StaticText
+    t =    20.60s Find the "editor.page.0" StaticText
+    t =    20.76s Find the "editor.page.0" StaticText
+    t =    20.91s Find the "editor.page.0" StaticText
+    t =    21.05s Find the "editor.page.0" StaticText
+    t =    21.21s Find the "editor.page.0" StaticText
+    t =    21.36s Find the "editor.page.0" StaticText
+    t =    21.51s Find the "editor.page.0" StaticText
+    t =    21.67s Find the "editor.page.0" StaticText
+    t =    21.82s Find the "editor.page.0" StaticText
+    t =    21.96s Find the "editor.page.0" StaticText
+    t =    22.12s Find the "editor.page.0" StaticText
+    t =    22.26s Find the "editor.page.0" StaticText
+    t =    22.41s Find the "editor.page.0" StaticText
+    t =    22.56s Find the "editor.page.0" StaticText
+    t =    22.72s Find the "editor.page.0" StaticText
+    t =    22.87s Find the "editor.page.0" StaticText
+    t =    22.91s Find the "editor.page.0" StaticText
+    t =    22.96s Pre-input geometry at 4.0x
+    t =    22.96s Find the Target Application 'com.edenkim.jottre'
+    t =    22.99s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (732.0, 990.7) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (852.0, 990.7) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    22.99s     Wait for com.edenkim.jottre to idle
+    t =    22.99s     Find the Target Application 'com.edenkim.jottre'
+    t =    23.02s     Check for interrupting elements affecting "Jottre" Application
+    t =    23.06s         Wait for com.apple.springboard to idle
+    t =    23.09s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    23.09s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    23.09s     Synthesize event
+    t =    23.10s         Find the Target Application 'com.edenkim.jottre'
+    t =    23.12s         Find the Target Application 'com.edenkim.jottre'
+    t =    23.16s         Find the Target Application 'com.edenkim.jottre'
+    t =    23.19s         Find the Target Application 'com.edenkim.jottre'
+    t =    23.22s         Find the Target Application 'com.edenkim.jottre'
+    t =    23.78s     Wait for com.edenkim.jottre to idle
+    t =    23.79s Find the "editor.page.0" StaticText
+[ZoomCoordinate] requested=4.0x touchToStrokeStart=0.21420025789581784pt touchToStrokeEnd=0.2141469616258899pt
+    t =    23.86s Actual finger ink at 4.0x
+    t =    23.86s Tap "editor.test.zoomFactor" Button
+    t =    23.86s     Wait for com.edenkim.jottre to idle
+    t =    23.86s     Find the "editor.test.zoomFactor" Button
+    t =    23.91s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    23.96s         Wait for com.apple.springboard to idle
+    t =    23.99s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    23.99s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    23.99s     Synthesize event
+    t =    24.30s     Wait for com.edenkim.jottre to idle
+    t =    24.61s Find the "editor.page.0" StaticText
+    t =    24.77s Find the "editor.page.0" StaticText
+    t =    24.92s Find the "editor.page.0" StaticText
+    t =    25.07s Find the "editor.page.0" StaticText
+    t =    25.22s Find the "editor.page.0" StaticText
+    t =    25.38s Find the "editor.page.0" StaticText
+    t =    25.54s Find the "editor.page.0" StaticText
+    t =    25.69s Find the "editor.page.0" StaticText
+    t =    25.84s Find the "editor.page.0" StaticText
+    t =    26.00s Find the "editor.page.0" StaticText
+    t =    26.15s Find the "editor.page.0" StaticText
+    t =    26.30s Find the "editor.page.0" StaticText
+    t =    26.46s Find the "editor.page.0" StaticText
+    t =    26.61s Find the "editor.page.0" StaticText
+    t =    26.76s Find the "editor.page.0" StaticText
+    t =    26.91s Find the "editor.page.0" StaticText
+    t =    27.06s Find the "editor.page.0" StaticText
+    t =    27.22s Find the "editor.page.0" StaticText
+    t =    27.37s Find the "editor.page.0" StaticText
+    t =    27.52s Find the "editor.page.0" StaticText
+    t =    27.67s Find the "editor.page.0" StaticText
+    t =    27.83s Find the "editor.page.0" StaticText
+    t =    27.98s Find the "editor.page.0" StaticText
+    t =    28.14s Find the "editor.page.0" StaticText
+    t =    28.29s Find the "editor.page.0" StaticText
+    t =    28.45s Find the "editor.page.0" StaticText
+    t =    28.60s Find the "editor.page.0" StaticText
+    t =    28.75s Find the "editor.page.0" StaticText
+    t =    28.90s Find the "editor.page.0" StaticText
+    t =    29.04s Find the "editor.page.0" StaticText
+    t =    29.20s Find the "editor.page.0" StaticText
+    t =    29.35s Find the "editor.page.0" StaticText
+    t =    29.50s Find the "editor.page.0" StaticText
+    t =    29.65s Find the "editor.page.0" StaticText
+    t =    29.80s Find the "editor.page.0" StaticText
+    t =    29.95s Find the "editor.page.0" StaticText
+    t =    30.10s Find the "editor.page.0" StaticText
+    t =    30.26s Find the "editor.page.0" StaticText
+    t =    30.41s Find the "editor.page.0" StaticText
+    t =    30.57s Find the "editor.page.0" StaticText
+    t =    30.72s Find the "editor.page.0" StaticText
+    t =    30.76s Find the "editor.page.0" StaticText
+    t =    30.81s Pre-input geometry at 8.0x
+    t =    30.81s Find the Target Application 'com.edenkim.jottre'
+    t =    30.84s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (100.0, 300.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (220.0, 300.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    30.84s     Wait for com.edenkim.jottre to idle
+    t =    30.84s     Find the Target Application 'com.edenkim.jottre'
+    t =    30.87s     Check for interrupting elements affecting "Jottre" Application
+    t =    30.92s         Wait for com.apple.springboard to idle
+    t =    30.97s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    30.97s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    30.97s     Synthesize event
+    t =    30.97s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.01s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.06s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.09s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.12s         Find the Target Application 'com.edenkim.jottre'
+    t =    31.63s     Wait for com.edenkim.jottre to idle
+    t =    31.64s Find the "editor.page.0" StaticText
+[ZoomCoordinate] requested=8.0x touchToStrokeStart=0.2799479938894709pt touchToStrokeEnd=0.27985919253589286pt
+    t =    31.70s Actual finger ink at 8.0x
+    t =    31.70s Tap "editor.test.zoomFactor" Button
+    t =    31.70s     Wait for com.edenkim.jottre to idle
+    t =    31.71s     Find the "editor.test.zoomFactor" Button
+    t =    31.75s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    31.81s         Wait for com.apple.springboard to idle
+    t =    31.87s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    31.87s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    31.87s     Synthesize event
+    t =    32.19s     Wait for com.edenkim.jottre to idle
+    t =    32.49s Find the "editor.page.0" StaticText
+    t =    32.65s Find the "editor.page.0" StaticText
+    t =    32.79s Find the "editor.page.0" StaticText
+    t =    32.95s Find the "editor.page.0" StaticText
+    t =    33.10s Find the "editor.page.0" StaticText
+    t =    33.24s Find the "editor.page.0" StaticText
+    t =    33.39s Find the "editor.page.0" StaticText
+    t =    33.54s Find the "editor.page.0" StaticText
+    t =    33.70s Find the "editor.page.0" StaticText
+    t =    33.85s Find the "editor.page.0" StaticText
+    t =    34.01s Find the "editor.page.0" StaticText
+    t =    34.17s Find the "editor.page.0" StaticText
+    t =    34.32s Find the "editor.page.0" StaticText
+    t =    34.47s Find the "editor.page.0" StaticText
+    t =    34.62s Find the "editor.page.0" StaticText
+    t =    34.78s Find the "editor.page.0" StaticText
+    t =    34.93s Find the "editor.page.0" StaticText
+    t =    35.08s Find the "editor.page.0" StaticText
+    t =    35.23s Find the "editor.page.0" StaticText
+    t =    35.38s Find the "editor.page.0" StaticText
+    t =    35.53s Find the "editor.page.0" StaticText
+    t =    35.69s Find the "editor.page.0" StaticText
+    t =    35.84s Find the "editor.page.0" StaticText
+    t =    36.00s Find the "editor.page.0" StaticText
+    t =    36.16s Find the "editor.page.0" StaticText
+    t =    36.31s Find the "editor.page.0" StaticText
+    t =    36.45s Find the "editor.page.0" StaticText
+    t =    36.60s Find the "editor.page.0" StaticText
+    t =    36.74s Find the "editor.page.0" StaticText
+    t =    36.89s Find the "editor.page.0" StaticText
+    t =    37.08s Find the "editor.page.0" StaticText
+    t =    37.24s Find the "editor.page.0" StaticText
+    t =    37.40s Find the "editor.page.0" StaticText
+    t =    37.56s Find the "editor.page.0" StaticText
+    t =    37.72s Find the "editor.page.0" StaticText
+    t =    37.89s Find the "editor.page.0" StaticText
+    t =    38.05s Find the "editor.page.0" StaticText
+    t =    38.21s Find the "editor.page.0" StaticText
+    t =    38.37s Find the "editor.page.0" StaticText
+    t =    38.53s Find the "editor.page.0" StaticText
+    t =    38.69s Find the "editor.page.0" StaticText
+    t =    38.74s Find the "editor.page.0" StaticText
+    t =    38.78s Pre-input geometry at 16.0x
+    t =    38.78s Find the Target Application 'com.edenkim.jottre'
+    t =    38.81s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (436.0, 688.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (596.0, 688.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    38.81s     Wait for com.edenkim.jottre to idle
+    t =    38.81s     Find the Target Application 'com.edenkim.jottre'
+    t =    38.84s     Check for interrupting elements affecting "Jottre" Application
+    t =    38.88s         Wait for com.apple.springboard to idle
+    t =    38.91s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    38.91s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    38.91s     Synthesize event
+    t =    38.91s         Find the Target Application 'com.edenkim.jottre'
+    t =    38.94s         Find the Target Application 'com.edenkim.jottre'
+    t =    38.97s         Find the Target Application 'com.edenkim.jottre'
+    t =    39.00s         Find the Target Application 'com.edenkim.jottre'
+    t =    39.14s         Find the Target Application 'com.edenkim.jottre'
+    t =    39.75s     Wait for com.edenkim.jottre to idle
+    t =    39.76s Find the "editor.page.0" StaticText
+[ZoomCoordinate] requested=16.0x touchToStrokeStart=0.0002905381139673457pt touchToStrokeEnd=0.0002905381140905312pt
+    t =    39.84s Actual finger ink at 16.0x
+    t =    39.85s Tap "editor.test.zoomFactor" Button
+    t =    39.85s     Wait for com.edenkim.jottre to idle
+    t =    39.85s     Find the "editor.test.zoomFactor" Button
+    t =    39.92s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    40.01s         Wait for com.apple.springboard to idle
+    t =    40.09s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    40.09s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    40.10s     Synthesize event
+    t =    40.43s     Wait for com.edenkim.jottre to idle
+    t =    40.73s Find the "editor.page.0" StaticText
+    t =    40.90s Find the "editor.page.0" StaticText
+    t =    41.05s Find the "editor.page.0" StaticText
+    t =    41.19s Find the "editor.page.0" StaticText
+    t =    41.35s Find the "editor.page.0" StaticText
+    t =    41.51s Find the "editor.page.0" StaticText
+    t =    41.67s Find the "editor.page.0" StaticText
+    t =    41.83s Find the "editor.page.0" StaticText
+    t =    41.99s Find the "editor.page.0" StaticText
+    t =    42.15s Find the "editor.page.0" StaticText
+    t =    42.31s Find the "editor.page.0" StaticText
+    t =    42.47s Find the "editor.page.0" StaticText
+    t =    42.63s Find the "editor.page.0" StaticText
+    t =    42.79s Find the "editor.page.0" StaticText
+    t =    42.95s Find the "editor.page.0" StaticText
+    t =    43.11s Find the "editor.page.0" StaticText
+    t =    43.27s Find the "editor.page.0" StaticText
+    t =    43.44s Find the "editor.page.0" StaticText
+    t =    43.60s Find the "editor.page.0" StaticText
+    t =    43.76s Find the "editor.page.0" StaticText
+    t =    43.92s Find the "editor.page.0" StaticText
+    t =    44.07s Find the "editor.page.0" StaticText
+    t =    44.23s Find the "editor.page.0" StaticText
+    t =    44.39s Find the "editor.page.0" StaticText
+    t =    44.55s Find the "editor.page.0" StaticText
+    t =    44.69s Find the "editor.page.0" StaticText
+    t =    44.85s Find the "editor.page.0" StaticText
+    t =    45.01s Find the "editor.page.0" StaticText
+    t =    45.16s Find the "editor.page.0" StaticText
+    t =    45.31s Find the "editor.page.0" StaticText
+    t =    45.47s Find the "editor.page.0" StaticText
+    t =    45.63s Find the "editor.page.0" StaticText
+    t =    45.79s Find the "editor.page.0" StaticText
+    t =    45.97s Find the "editor.page.0" StaticText
+    t =    46.14s Find the "editor.page.0" StaticText
+    t =    46.30s Find the "editor.page.0" StaticText
+    t =    46.46s Find the "editor.page.0" StaticText
+    t =    46.62s Find the "editor.page.0" StaticText
+    t =    46.79s Find the "editor.page.0" StaticText
+    t =    46.95s Find the "editor.page.0" StaticText
+    t =    47.12s Find the "editor.page.0" StaticText
+    t =    47.18s Find the "editor.page.0" StaticText
+    t =    47.22s Pre-input geometry at 32.0x
+    t =    47.22s Find the Target Application 'com.edenkim.jottre'
+    t =    47.25s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (732.0, 990.7) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (852.0, 990.7) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    47.25s     Wait for com.edenkim.jottre to idle
+    t =    47.25s     Find the Target Application 'com.edenkim.jottre'
+    t =    47.28s     Check for interrupting elements affecting "Jottre" Application
+    t =    47.31s         Wait for com.apple.springboard to idle
+    t =    47.33s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    47.33s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    47.33s     Synthesize event
+    t =    47.34s         Find the Target Application 'com.edenkim.jottre'
+    t =    47.36s         Find the Target Application 'com.edenkim.jottre'
+    t =    47.39s         Find the Target Application 'com.edenkim.jottre'
+    t =    47.42s         Find the Target Application 'com.edenkim.jottre'
+    t =    47.45s         Find the Target Application 'com.edenkim.jottre'
+    t =    47.95s     Wait for com.edenkim.jottre to idle
+    t =    47.96s Find the "editor.page.0" StaticText
+[ZoomCoordinate] requested=32.0x touchToStrokeStart=0.45263672531796695pt touchToStrokeEnd=0.452637138970768pt
+    t =    48.03s Actual finger ink at 32.0x
+    t =    48.03s Tap "editor.test.zoomFactor" Button
+    t =    48.03s     Wait for com.edenkim.jottre to idle
+    t =    48.03s     Find the "editor.test.zoomFactor" Button
+    t =    48.07s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    48.11s         Wait for com.apple.springboard to idle
+    t =    48.12s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    48.13s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    48.13s     Synthesize event
+    t =    48.42s     Wait for com.edenkim.jottre to idle
+    t =    48.72s Find the "editor.page.0" StaticText
+    t =    48.89s Find the "editor.page.0" StaticText
+    t =    49.04s Find the "editor.page.0" StaticText
+    t =    49.19s Find the "editor.page.0" StaticText
+    t =    49.35s Find the "editor.page.0" StaticText
+    t =    49.50s Find the "editor.page.0" StaticText
+    t =    49.67s Find the "editor.page.0" StaticText
+    t =    49.83s Find the "editor.page.0" StaticText
+    t =    49.99s Find the "editor.page.0" StaticText
+    t =    50.15s Find the "editor.page.0" StaticText
+    t =    50.31s Find the "editor.page.0" StaticText
+    t =    50.47s Find the "editor.page.0" StaticText
+    t =    50.63s Find the "editor.page.0" StaticText
+    t =    50.79s Find the "editor.page.0" StaticText
+    t =    50.95s Find the "editor.page.0" StaticText
+    t =    51.11s Find the "editor.page.0" StaticText
+    t =    51.26s Find the "editor.page.0" StaticText
+    t =    51.41s Find the "editor.page.0" StaticText
+    t =    51.57s Find the "editor.page.0" StaticText
+    t =    51.72s Find the "editor.page.0" StaticText
+    t =    51.88s Find the "editor.page.0" StaticText
+    t =    52.04s Find the "editor.page.0" StaticText
+    t =    52.21s Find the "editor.page.0" StaticText
+    t =    52.37s Find the "editor.page.0" StaticText
+    t =    52.54s Find the "editor.page.0" StaticText
+    t =    52.70s Find the "editor.page.0" StaticText
+    t =    52.86s Find the "editor.page.0" StaticText
+    t =    53.04s Find the "editor.page.0" StaticText
+    t =    53.20s Find the "editor.page.0" StaticText
+    t =    53.36s Find the "editor.page.0" StaticText
+    t =    53.52s Find the "editor.page.0" StaticText
+    t =    53.68s Find the "editor.page.0" StaticText
+    t =    53.84s Find the "editor.page.0" StaticText
+    t =    54.01s Find the "editor.page.0" StaticText
+    t =    54.17s Find the "editor.page.0" StaticText
+    t =    54.33s Find the "editor.page.0" StaticText
+    t =    54.50s Find the "editor.page.0" StaticText
+    t =    54.67s Find the "editor.page.0" StaticText
+    t =    54.83s Find the "editor.page.0" StaticText
+    t =    54.97s Find the "editor.page.0" StaticText
+    t =    55.13s Find the "editor.page.0" StaticText
+    t =    55.17s Find the "editor.page.0" StaticText
+    t =    55.21s Pre-input geometry at 64.0x
+    t =    55.21s Find the Target Application 'com.edenkim.jottre'
+    t =    55.24s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (100.0, 300.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (220.0, 300.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    55.24s     Wait for com.edenkim.jottre to idle
+    t =    55.24s     Find the Target Application 'com.edenkim.jottre'
+    t =    55.27s     Check for interrupting elements affecting "Jottre" Application
+    t =    55.31s         Wait for com.apple.springboard to idle
+    t =    55.33s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    55.33s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    55.33s     Synthesize event
+    t =    55.34s         Find the Target Application 'com.edenkim.jottre'
+    t =    55.36s         Find the Target Application 'com.edenkim.jottre'
+    t =    55.39s         Find the Target Application 'com.edenkim.jottre'
+    t =    55.42s         Find the Target Application 'com.edenkim.jottre'
+    t =    55.45s         Find the Target Application 'com.edenkim.jottre'
+    t =    55.95s     Wait for com.edenkim.jottre to idle
+    t =    55.96s Find the "editor.page.0" StaticText
+[ZoomCoordinate] requested=64.0x touchToStrokeStart=0.0011333818385898605pt touchToStrokeEnd=0.0014925353208013812pt
+    t =    56.03s Actual finger ink at 64.0x
+    t =    56.03s Tap "editor.test.zoomFactor" Button
+    t =    56.03s     Wait for com.edenkim.jottre to idle
+    t =    56.03s     Find the "editor.test.zoomFactor" Button
+    t =    56.08s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    56.11s         Wait for com.apple.springboard to idle
+    t =    56.13s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    56.13s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    56.14s     Synthesize event
+    t =    56.43s     Wait for com.edenkim.jottre to idle
+    t =    56.73s Tap "editor.test.zoomFactor" Button
+    t =    56.73s     Wait for com.edenkim.jottre to idle
+    t =    56.73s     Find the "editor.test.zoomFactor" Button
+    t =    56.81s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    56.85s         Wait for com.apple.springboard to idle
+    t =    56.87s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    56.87s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    56.88s     Synthesize event
+    t =    57.17s     Wait for com.edenkim.jottre to idle
+    t =    57.46s Tap "editor.test.zoomFactor" Button
+    t =    57.46s     Wait for com.edenkim.jottre to idle
+    t =    57.47s     Find the "editor.test.zoomFactor" Button
+    t =    57.54s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    57.58s         Wait for com.apple.springboard to idle
+    t =    57.60s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    57.60s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    57.60s     Synthesize event
+    t =    57.90s     Wait for com.edenkim.jottre to idle
+    t =    58.18s Tap "editor.test.zoomFactor" Button
+    t =    58.18s     Wait for com.edenkim.jottre to idle
+    t =    58.18s     Find the "editor.test.zoomFactor" Button
+    t =    58.25s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    58.29s         Wait for com.apple.springboard to idle
+    t =    58.31s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    58.31s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    58.32s     Synthesize event
+    t =    58.61s     Wait for com.edenkim.jottre to idle
+    t =    58.90s Tap "editor.test.zoomFactor" Button
+    t =    58.90s     Wait for com.edenkim.jottre to idle
+    t =    58.90s     Find the "editor.test.zoomFactor" Button
+    t =    58.97s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    59.01s         Wait for com.apple.springboard to idle
+    t =    59.03s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    59.03s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    59.04s     Synthesize event
+    t =    59.33s     Wait for com.edenkim.jottre to idle
+    t =    59.61s Tap "editor.test.zoomFactor" Button
+    t =    59.61s     Wait for com.edenkim.jottre to idle
+    t =    59.62s     Find the "editor.test.zoomFactor" Button
+    t =    59.69s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    59.73s         Wait for com.apple.springboard to idle
+    t =    59.75s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    59.75s Ignoring failure to get hierarchy for remote element in process 75204 (Error getting main window kAXErrorServerNotFound)
+    t =    59.75s     Synthesize event
+    t =    60.04s     Wait for com.edenkim.jottre to idle
+    t =    60.33s Find the "editor.page.0" StaticText
+/Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift:981: error: -[JottreInteractionUITests.EditorInteractionUITests testSimulatorTouchInkStaysRegisteredFromOneToSixtyFourTimesZoom] : XCTAssertEqualWithAccuracy failed: ("10.0") is not equal to ("1.0") +/- ("0.001")
+    t =    60.76s Tear Down
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testSimulatorTouchInkStaysRegisteredFromOneToSixtyFourTimesZoom]' failed (60.853 seconds).
+2026-11-14 18:11:52.136734+0900 JottreInteractionUITests-Runner[77005:6735867] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-11-14 18:11:52.137635+0900 JottreInteractionUITests-Runner[77005:6735979] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-14 18:11:53.872013+0900 JottreInteractionUITests-Runner[77746:6738732] [Default] Running tests...
+2026-11-14 18:11:53.969846+0900 JottreInteractionUITests-Runner[77746:6738732] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-14 18:11:54.850.
+Test Suite 'JottreInteractionUITests.xctest' started at 2026-11-14 18:11:54.851.
+Test Suite 'JottreInteractionUITests.xctest' passed at 2026-11-14 18:11:54.851.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-14 18:11:54.851.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-11-14 18:12:17.894 xcodebuild[73954:6721225] [MT] IDETestOperationsObserverDebug: 281.777 elapsed -- Testing started completed.
+2026-11-14 18:12:17.895 xcodebuild[73954:6721225] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-14 18:12:17.895 xcodebuild[73954:6721225] [MT] IDETestOperationsObserverDebug: 281.778 sec, +281.778 sec -- end
+
+Test session results, code coverage, and logs:
+	/Volumes/ssd/Documents/dev/jottre/TestRun/xcresult/iteration-9-focused-regression.xcresult
+
+Failing tests:
+	EditorInteractionUITests.testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered()
+	EditorInteractionUITests.testSimulatorTouchInkStaysRegisteredFromOneToSixtyFourTimesZoom()
+
+** TEST FAILED **
+
+Testing started

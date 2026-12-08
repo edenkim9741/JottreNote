@@ -1,0 +1,437 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project Jottre.xcodeproj -scheme JottreInteractionUITests -configuration Debug -destination "platform=iOS Simulator,id=90D44C2F-43EF-4AA1-8C1A-E6990BF3220E" -parallel-testing-enabled NO -derivedDataPath /tmp/jottre-scroll-test-derived -resultBundlePath TestRun/xcresult/iteration-10-rotated.xcresult "-only-testing:JottreInteractionUITests/EditorInteractionUITests/testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered" test
+
+Writing result bundle at path:
+	/Volumes/ssd/Documents/dev/jottre/TestRun/xcresult/iteration-10-rotated.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'JottreInteractionUITests' in project 'Jottre'
+        ➜ Explicit dependency on target 'Jottre' in project 'Jottre'
+    Target 'Jottre' in project 'Jottre' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build /Volumes/ssd/Documents/dev/jottre/Resources/Localizable.xcstrings
+
+Build description signature: 506989a292b9954d1632dd467874d0bf
+Build description path: /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/XCBuildData/506989a292b9954d1632dd467874d0bf.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Info.plist /Volumes/ssd/Documents/dev/jottre/Resources/Info.plist (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-infoPlistUtility /Volumes/ssd/Documents/dev/jottre/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/Jottre.build/assetcatalog_generated_info.plist -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/Jottre.app/Info.plist
+
+SwiftDriver JottreInteractionUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JottreInteractionUITests -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Info.plist /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/empty-JottreInteractionUITests.plist (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-infoPlistUtility /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/empty-JottreInteractionUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Info.plist
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ JottreInteractionUITests (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftCompile normal arm64 (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+
+SwiftCompile normal arm64 Compiling\ EditorInteractionUITests.swift /Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditorInteractionUITests.swift
+
+/Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift:1129:13: warning: variable 'initialViewport' was written to, but never read
+1127 |         var initial = try info(page)
+1128 |         var initialPageRect = try XCTUnwrap(initial["rect"] as? [Double])
+1129 |         var initialViewport = try XCTUnwrap(initial["viewportRect"] as? [Double])
+     |             `- warning: variable 'initialViewport' was written to, but never read
+1130 |         var initialScale = try XCTUnwrap(initial["scaleFactor"] as? Double)
+1131 |         var initialFitScale = try XCTUnwrap(initial["fitScaleFactor"] as? Double)
+SwiftDriverJobDiscovery normal arm64 Emitting module for JottreInteractionUITests (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftDriver\ Compilation\ Requirements JottreInteractionUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JottreInteractionUITests -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftsourceinfo (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftsourceinfo /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.abi.json (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.abi.json /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditorInteractionUITests.swift (in target 'JottreInteractionUITests' from project 'Jottre')
+
+SwiftDriver\ Compilation JottreInteractionUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name JottreInteractionUITests -Onone @/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-scroll-test-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-scroll-test-derived/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-scroll-test-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-scroll-test-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-generated-files.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-own-target-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests-project-headers.hmap -Xcc -I/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests normal (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests
+
+CopySwiftLibs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Frameworks --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/PlugIns --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/SystemExtensions --scan-folder /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name JottreInteractionUITests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.edenkim.jottre.InteractionUITests --output /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest/JottreInteractionUITests --dependency-file /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests_dependency_info.dat --stringsdata-file /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftFileList --metadata-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.DependencyMetadataFileList --static-metadata-file-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/JottreInteractionUITests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphonesimulator/JottreInteractionUITests.build/Objects-normal/arm64/JottreInteractionUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-14 18:13:39.886 appintentsmetadataprocessor[79618:6743848] Starting App Intents metadata extraction
+2026-11-14 18:13:39.899 appintentsmetadataprocessor[79618:6743848] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app/PlugIns/JottreInteractionUITests.xctest
+
+CodeSign /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app (in target 'JottreInteractionUITests' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app
+/tmp/jottre-scroll-test-derived/Build/Products/Debug-iphonesimulator/JottreInteractionUITests-Runner.app: replacing existing signature
+
+PruneExplicitPrecompiledModules /tmp/jottre-scroll-test-derived/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/jottre-scroll-test-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-11-14 18:14:14.752160+0900 JottreInteractionUITests-Runner[80240:6747635] [Default] Running tests...
+2026-11-14 18:14:14.829230+0900 JottreInteractionUITests-Runner[80240:6747635] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-11-14 18:14:14.836437+0900 JottreInteractionUITests-Runner[80240:6747774] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-14 18:14:14.877538+0900 JottreInteractionUITests-Runner[80240:6747774] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[80240]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108144310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1089cc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-14 18:14:17.821.
+Test Suite 'JottreInteractionUITests.xctest' started at 2026-11-14 18:14:17.829.
+Test Suite 'EditorInteractionUITests' started at 2026-11-14 18:14:17.829.
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered]' started.
+    t =     0.00s Start Test at 2026-11-14 18:14:17.832
+    t =     0.48s Set Up
+    t =     0.51s Open com.edenkim.jottre
+    t =     0.51s     Launch com.edenkim.jottre
+2026-11-14 18:14:19.097 xcodebuild[79397:6743312] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-14 18:14:19.098 xcodebuild[79397:6743312] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.96s         Setting up automation session
+    t =     9.99s         Wait for com.edenkim.jottre to idle
+    t =    13.57s Waiting 15.0s for "editor.page.0" StaticText to exist
+    t =    14.65s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.page.0" StaticText`
+    t =    14.66s         Checking existence of `"editor.page.0" StaticText`
+    t =    14.97s Find the "editor.page.0" StaticText
+    t =    15.10s Waiting 5.0s for "editor.test.zoomFactor" Button to exist
+    t =    16.10s     Checking `Expect predicate `existsNoRetry == 1` for object "editor.test.zoomFactor" Button`
+    t =    16.11s         Checking existence of `"editor.test.zoomFactor" Button`
+    t =    16.24s Tap "editor.test.zoomFactor" Button
+    t =    16.24s     Wait for com.edenkim.jottre to idle
+    t =    16.25s     Find the "editor.test.zoomFactor" Button
+    t =    16.31s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    16.57s         Wait for com.apple.springboard to idle
+    t =    16.85s     Synthesize event
+    t =    17.32s     Wait for com.edenkim.jottre to idle
+    t =    17.60s Tap "editor.test.zoomFactor" Button
+    t =    17.60s     Wait for com.edenkim.jottre to idle
+    t =    17.60s     Find the "editor.test.zoomFactor" Button
+    t =    17.77s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    20.60s         Wait for com.apple.springboard to idle
+    t =    20.84s     Synthesize event
+    t =    21.23s     Wait for com.edenkim.jottre to idle
+    t =    21.75s Tap "editor.test.zoomFactor" Button
+    t =    21.76s     Wait for com.edenkim.jottre to idle
+    t =    22.19s     Find the "editor.test.zoomFactor" Button
+    t =    22.66s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    22.93s         Wait for com.apple.springboard to idle
+    t =    23.22s     Synthesize event
+    t =    23.71s     Wait for com.edenkim.jottre to idle
+    t =    24.17s Tap "editor.test.zoomFactor" Button
+    t =    24.17s     Wait for com.edenkim.jottre to idle
+    t =    24.18s     Find the "editor.test.zoomFactor" Button
+    t =    24.35s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    24.42s         Wait for com.apple.springboard to idle
+    t =    24.45s     Synthesize event
+    t =    24.74s     Wait for com.edenkim.jottre to idle
+    t =    25.02s Tap "editor.test.zoomFactor" Button
+    t =    25.02s     Wait for com.edenkim.jottre to idle
+    t =    25.03s     Find the "editor.test.zoomFactor" Button
+    t =    25.17s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    25.25s         Wait for com.apple.springboard to idle
+    t =    25.27s     Synthesize event
+    t =    25.58s     Wait for com.edenkim.jottre to idle
+    t =    25.87s Tap "editor.test.zoomFactor" Button
+    t =    25.87s     Wait for com.edenkim.jottre to idle
+    t =    25.88s     Find the "editor.test.zoomFactor" Button
+    t =    25.99s     Check for interrupting elements affecting "editor.test.zoomFactor" Button
+    t =    26.07s         Wait for com.apple.springboard to idle
+    t =    26.11s     Synthesize event
+    t =    26.42s     Wait for com.edenkim.jottre to idle
+    t =    26.72s Find the "editor.page.0" StaticText
+    t =    26.82s Find the "editor.page.0" StaticText
+    t =    26.89s Find the Target Application 'com.edenkim.jottre'
+    t =    26.94s Press Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (492.0, 688.0) for 0.0 seconds, then drag to Target Application 'com.edenkim.jottre'[0.00, 0.00] -> (540.0, 688.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    26.94s     Wait for com.edenkim.jottre to idle
+    t =    26.94s     Find the Target Application 'com.edenkim.jottre'
+    t =    26.98s     Check for interrupting elements affecting "Jottre" Application
+    t =    27.03s         Wait for com.apple.springboard to idle
+    t =    27.05s     Synthesize event
+    t =    27.06s         Find the Target Application 'com.edenkim.jottre'
+    t =    27.09s         Find the Target Application 'com.edenkim.jottre'
+    t =    27.12s         Find the Target Application 'com.edenkim.jottre'
+    t =    27.15s         Find the Target Application 'com.edenkim.jottre'
+    t =    27.19s         Find the Target Application 'com.edenkim.jottre'
+    t =    27.54s     Wait for com.edenkim.jottre to idle
+    t =    27.62s Find the "editor.page.0" StaticText
+    t =    27.81s Find the "editor.page.0" StaticText
+    t =    27.97s Find the "editor.page.0" StaticText
+    t =    28.13s Find the "editor.page.0" StaticText
+    t =    28.28s Find the "editor.page.0" StaticText
+    t =    28.44s Find the "editor.page.0" StaticText
+    t =    28.59s Find the "editor.page.0" StaticText
+    t =    28.74s Find the "editor.page.0" StaticText
+    t =    28.89s Find the "editor.page.0" StaticText
+    t =    29.04s Find the "editor.page.0" StaticText
+    t =    29.19s Find the "editor.page.0" StaticText
+    t =    29.35s Find the "editor.page.0" StaticText
+    t =    29.51s Find the "editor.page.0" StaticText
+    t =    29.79s Find the "editor.page.0" StaticText
+    t =    30.04s Find the "editor.page.0" StaticText
+    t =    30.19s Find the "editor.page.0" StaticText
+    t =    30.34s Find the "editor.page.0" StaticText
+    t =    30.49s Find the "editor.page.0" StaticText
+    t =    30.64s Find the "editor.page.0" StaticText
+    t =    30.79s Find the "editor.page.0" StaticText
+    t =    30.95s Find the "editor.page.0" StaticText
+    t =    31.10s Find the "editor.page.0" StaticText
+    t =    31.26s Find the "editor.page.0" StaticText
+    t =    31.41s Find the "editor.page.0" StaticText
+    t =    31.56s Find the "editor.page.0" StaticText
+    t =    31.71s Find the "editor.page.0" StaticText
+    t =    31.86s Find the "editor.page.0" StaticText
+    t =    32.01s Find the "editor.page.0" StaticText
+    t =    32.16s Find the "editor.page.0" StaticText
+    t =    32.31s Find the "editor.page.0" StaticText
+    t =    32.46s Find the "editor.page.0" StaticText
+    t =    32.61s Find the "editor.page.0" StaticText
+    t =    32.76s Find the "editor.page.0" StaticText
+    t =    32.91s Find the "editor.page.0" StaticText
+    t =    33.06s Find the "editor.page.0" StaticText
+    t =    33.22s Find the "editor.page.0" StaticText
+    t =    33.37s Find the "editor.page.0" StaticText
+    t =    33.52s Find the "editor.page.0" StaticText
+    t =    33.66s Find the "editor.page.0" StaticText
+    t =    33.81s Find the "editor.page.0" StaticText
+    t =    33.96s Find the "editor.page.0" StaticText
+/Volumes/ssd/Documents/dev/jottre/InteractionUITests/EditorInteractionUITests.swift:576: error: -[JottreInteractionUITests.EditorInteractionUITests testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered] : XCTAssertEqual failed: ("Optional(0)") is not equal to ("Optional(1)") - Drawing wait failed for 1; state=["isRedoing": 0, "drawingPipelineEnabled": 1, "pdfDataBytes": 4563, "drawingChangeCallbackCount": 0, "lastStrokeStartWindow": <__NSArrayI 0x107ed2fa0>(
+16841.42372881356,
+-12171.1186440678
+)
+, "canvasRect": <__NSArrayI 0x107fc5830>(
+2.369326956852547e-12,
+2.029865309044287e-12,
+1032.000000000001,
+1376
+)
+, "drawingBoundsState": null, "viewportHostTransform": <__NSArrayI 0x107ed33a0>(
+0.041666666666666664,
+0.041666666666666692
+)
+, "pdfScrollViewIdentity": ObjectIdentifier(0x0000000108844a00), "canvasRulerActive": 0, "offset": <__NSArrayI 0x107ed3160>(
+6262.5,
+8134.5
+)
+, "overlayBounds": <__NSArrayI 0x107ed3040>(
+500,
+700
+)
+, "pdfPanMaximumNumberOfTouches": 2, "groupingLevel": 0, "isUndoing": 0, "pdfScrollEnabled": 1, "pdfScrollViewContentOffset": <__NSArrayI 0x107ed1cc0>(
+15996,
+12416
+)
+, "canvasZoom": 10, "redoActionName": , "currentPageIndex": 0, "contentOffset": <__NSArrayI 0x107ed2f80>(
+6262.5,
+8134.5
+)
+, "undoManagerIdentity": ObjectIdentifier(0x00000001138f83f0), "scaleFactor": 46.64406779661017, "viewModelStrokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "canRedo": 0, "pdfPanTransitions": <__NSArray0 0x1e723b918>(
+
+)
+, "pdfScrollRange": <__NSArrayI 0x107fc4060>(
+0,
+31992,
+-86,
+22432.47457627118
+)
+, "touchEndWindow": <__NSArrayI 0x107ed1d20>(
+540,
+688
+)
+, "groupsByEvent": 1, "canonicalConversionMilliseconds": 0, "pdfEditMenuInteractions": <__NSArrayI 0x107fc56b0>(
+JotPDFView:PDFViewController,
+PDFDocumentView:UITextContextMenuInteraction,
+PKTiledView:PKTiledView
+)
+, "shapeProcessingMilliseconds": 0, "scribbleEraseApplicationCount": 0, "pdfViewHitTestTouchTypes": <__NSArray0 0x1e723b918>(
+
+)
+, "strokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "blankNoteFixture": 0, "fixtureUndoActionCount": 0, "canvasPanState": 0, "tool": pen, "canvasFrame": <__NSArrayI 0x107fc57a0>(
+0,
+0,
+708,
+530.9999999999997
+)
+, "canvasIdentity": ObjectIdentifier(0x0000000108846800), "activeOverlayCount": 1, "mappedStrokeCount": 0, "canvasContentScaleFactor": 1, "pdfScrollViewContentSize": <__NSArrayI 0x107ed2620>(
+33024,
+23788.47457627118
+)
+, "originalPathPointCount": 0, "pdfScrollViewBounds": <__NSArrayI 0x107ed3120>(
+1032,
+1376
+)
+, "pdfPanState": 0, "pdfPanEnabled": 1, "mappedPathPointCount": 0, "input": 1, "committedStrokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "fitScaleFactor": 1.457627118644068, "undoActionName": , "customNoDrawingUndoCount": 0, "minimumCanvasZoom": 0.01, "measuredDisplayScale": 46.64406779661017, "drawingPolicy": 1, "hitTestTarget": JotCanvasView, "actualDirectTouchHitTestTarget": JotCanvasView, "rect": <__NSArrayI 0x107fc43f0>(
+-15809.42372881356,
+-12171.1186440678,
+32650.84745762711,
+23322.03389830509
+)
+, "pdfPanIdentity": ObjectIdentifier(0x0000000108a69180), "maximumCanvasZoom": 10, "pdfFallbackPanTransitions": <__NSArray0 0x1e723b918>(
+
+)
+, "pdfPanAllowedTouchTypes": <__NSSingleObjectArrayI 0x104e79da0>(
+2
+)
+, "markup": 1, "canUndo": 0, "touchStartWindow": <__NSArrayI 0x107ed2920>(
+492,
+688
+)
+, "lastStrokeStartErrorPixels": 41600.98982315223, "cropBox": <__NSArrayI 0x107fc5d70>(
+40,
+60,
+500,
+700
+)
+, "strokes": 0, "undoTrace": <__NSArray0 0x1e723b918>(
+
+)
+, "lastFixtureUndoState": none, "viewportRect": <__NSArrayI 0x107fc5a70>(
+0,
+86,
+1032,
+1270
+)
+, "visibleCanvasAreaRatio": 0.9229651162790667, "interpolatedPathPointCount": 0, "lastStrokeStart": <__NSArrayI 0x107ed1ea0>(
+0,
+0
+)
+, "drawingSize": <__NSArrayI 0x107ed2a80>(
+1200,
+1679.999999999999
+)
+, "screenScale": 2, "pdfPanMinimumNumberOfTouches": 1, "interpolationStrokeCount": 0, "persistenceSnapshotMilliseconds": 0, "fixtureRedoActionCount": 0, "pdfPageCount": 1, "midX": 0, "physicalFootprintBytes": 52103496, "canvasBounds": <__NSArrayI 0x107ed24a0>(
+708,
+530.9999999999997
+)
+, "firstResponder": 0, "persistenceSnapshotCount": 0, "canvasOverlayLastTouchHitTestTarget": unobserved, "coordinateTransformProbe": {
+}, "lastStrokeEnd": <__NSArrayI 0x107ed3500>(
+0,
+0
+)
+, "viewModelChangeMilliseconds": 0, "scribbleRecognitionCount": 0, "pageRotation": 90, "contentSize": <__NSArrayI 0x107ed2660>(
+1234.883720930233,
+1728.837209302325
+)
+, "lastStrokeEndWindow": <__NSArrayI 0x107ed28c0>(
+16841.42372881356,
+-12171.1186440678
+)
+, "drawingGesture": 1, "pdfScrollViewAdjustedContentInset": <__NSArrayI 0x107fc5020>(
+86,
+0,
+20,
+0
+)
+, "activeCanvasCount": 1, "pdfViewHitTestLocation": <__NSArrayI 0x107ed2a20>(
+492,
+688
+)
+, "pickerRulerActive": 0, "viewportHostBounds": <__NSArrayI 0x107ed3140>(
+708,
+530.9999999999997
+)
+, "pageReplaceMilliseconds": 0, "visibleCanvasRect": <__NSArrayI 0x107fc5ce0>(
+6306.75,
+8134.5,
+653.4593023255811,
+530.9999999999982
+)
+, "canvasPanIdentity": ObjectIdentifier(0x000000011381e080), "canvasEditMenuInteractions": <__NSSingleObjectArrayI 0x104e79f20>(
+PKTiledView:PKTiledView
+)
+]; undoTrace=[]
+    t =    34.74s Tear Down
+Test Case '-[JottreInteractionUITests.EditorInteractionUITests testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered]' failed (34.865 seconds).
+2026-11-14 18:14:52.700596+0900 JottreInteractionUITests-Runner[80240:6747635] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-11-14 18:14:52.701005+0900 JottreInteractionUITests-Runner[80240:6747781] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-14 18:14:55.183358+0900 JottreInteractionUITests-Runner[80874:6751056] [Default] Running tests...
+2026-11-14 18:14:55.273372+0900 JottreInteractionUITests-Runner[80874:6751056] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-14 18:14:56.081.
+Test Suite 'JottreInteractionUITests.xctest' started at 2026-11-14 18:14:56.082.
+Test Suite 'JottreInteractionUITests.xctest' passed at 2026-11-14 18:14:56.082.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-14 18:14:56.082.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-11-14 18:15:26.739 xcodebuild[79397:6743312] [MT] IDETestOperationsObserverDebug: 106.776 elapsed -- Testing started completed.
+2026-11-14 18:15:26.739 xcodebuild[79397:6743312] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-14 18:15:26.739 xcodebuild[79397:6743312] [MT] IDETestOperationsObserverDebug: 106.776 sec, +106.776 sec -- end
+
+Test session results, code coverage, and logs:
+	/Volumes/ssd/Documents/dev/jottre/TestRun/xcresult/iteration-10-rotated.xcresult
+
+Failing tests:
+	EditorInteractionUITests.testRotatedPageWithNonzeroCropOriginKeepsHighZoomTouchCoordinatesRegistered()
+
+** TEST FAILED **
+
+Testing started

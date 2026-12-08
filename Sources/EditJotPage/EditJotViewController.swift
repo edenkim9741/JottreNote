@@ -108,6 +108,11 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
     private var isInstallingPDFDocument = false
     private let shapeCoordinator = JotPageShapeCoordinator()
     private let inkCanvasCoordinator = JotEditorDrawingState()
+    private lazy var pageInk = JotPageInkPrefetchCoordinator(state: inkCanvasCoordinator)
+    private var inkPrefetchTask: Task<Void, Never>?
+    private var isInkPrefetchActive = false
+    private var lastInkAppearance: UIUserInterfaceStyle?
+    private var lastTileTargets: [Int: JotPageInkPrefetchCoordinator.TileTarget] = [:]
     private var canvasAppearance: UIUserInterfaceStyle = .unspecified
     private var selectedCanvasTool: any PKTool = PKInkingTool(.pen)
     #if !targetEnvironment(macCatalyst)
@@ -342,6 +347,22 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        isInkPrefetchActive = true
+        viewModel.onFlushCanvas = { [weak self] in self?.flushPendingDrawingChange() }
+        viewModel.onPersistenceActivityChanged = { [weak self] in self?.updateInkWorkAdmission() }
+        zoomCoordinator.didSettleGeometry = { [weak self] in self?.scheduleInkPrefetch() }
+        zoomCoordinator.didScrollViewport = { [weak self] delta in
+            guard let self else { return }
+            if !self.zoomCoordinator.isZoomChanging { self.pageInk.recordScroll(delta) }
+            if abs(delta) > 0.5 { self.viewModel.navigationChanged() }
+            self.scheduleInkPrefetch()
+        }
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (controller: EditJotViewController, _) in
+            controller.updateInkAppearance()
+        }
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(pdfVisiblePagesChanged), name: .PDFViewVisiblePagesChanged, object: pdfView
+        )
         setUpNavigationBar()
         setUpViews()
         restorePenTool()
@@ -400,6 +421,9 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        isInkPrefetchActive = true
+        viewModel.setAutomaticPersistenceEnabled(true)
+        scheduleInkPrefetch()
         (navigationController?.navigationBar as? JottreNavigationBar)?
             .passesThroughBackgroundTouches = true
         gestureCoordinator.installUndoDoubleTapGesture(
@@ -424,6 +448,12 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
             overlays: pageOverlays
         )
         flushPendingDrawingChange()
+        isInkPrefetchActive = false
+        inkPrefetchTask?.cancel()
+        inkPrefetchTask = nil
+        pageInk.stop()
+        viewModel.setAutomaticPersistenceEnabled(false)
+        for canvas in pageCanvases.values { finishPageInput(on: canvas) }
         saveScrollPosition()
         Task { @MainActor [viewModel] in await viewModel.didDisappear() }
         #if !targetEnvironment(macCatalyst)
@@ -527,6 +557,7 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
             let overlay = pageOverlays[pageIndex]
         {
             gestureCoordinator.configure(canvas, overlay: overlay, pageIndex: pageIndex)
+            preparePageInk(overlay, page: page, index: pageIndex, applyDrawing: false)
             return overlay
         }
 
@@ -547,6 +578,7 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
         overlay.prepareForPage(size: pageSize, drawingWidth: currentPageSize.width)
         overlay.configure(in: pdfView, pdfScaleFactor: pdfView.scaleFactor)
         canvas.delegate = self
+        observePageInput(on: canvas)
         shapeCoordinator.attach(canvas)
         canvas.backgroundColor = .clear
         canvas.isOpaque = false
@@ -558,6 +590,7 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
         overlayStore.register(overlay, page: page, index: pageIndex)
         updatePageCanvasRenderer(for: canvas)
         synchronizePageInputState()
+        preparePageInk(overlay, page: page, index: pageIndex, applyDrawing: false)
 
         return overlay
     }
@@ -583,14 +616,9 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
             overlay.prepareForPage(size: overlay.bounds.size, drawingWidth: currentPageSize.width)
         }
         updatePageCanvasRenderer(for: canvas)
-        isApplyingOverlayDrawing = true
-        canvas.drawing = localDrawing(
-            from: inkCanvasCoordinator.committedDrawing,
-            pageIndices: inkCanvasCoordinator.committedStrokePageIndices,
-            pageIndex: pageIndex,
-            overlaySize: overlay.drawingSize
-        )
-        isApplyingOverlayDrawing = false
+        overlay.beginDisplayingInk()
+        preparePageInk(overlay, page: page, index: pageIndex, applyDrawing: true)
+        scheduleInkPrefetch()
 #if DEBUG
         overlay.beginGeometryDiagnosticTracking()
         overlay.recordGeometryDiagnostic("pdf.pageDisplayed.drawingLoaded", includeCoordinateProbes: true)
@@ -634,14 +662,17 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
 #if DEBUG
         overlay.endGeometryDiagnosticTracking()
 #endif
-        // Capture any final sample before detaching the page delegate.
-        canvasViewDrawingDidChange(canvas)
+        // Capture any final sample before detaching. A scroll alone must not
+        // round-trip an unchanged, possibly legacy, drawing through the adapter.
+        if overlay.hasUncommittedInk { canvasViewDrawingDidChange(canvas) }
+        finishPageInput(on: canvas)
         #if DEBUG
         if EditorInteractionFixture.tool != nil, let index = pageIndexByCanvas[ObjectIdentifier(canvas)] {
             view.subviews.first { $0.accessibilityIdentifier == "editor.page.\(index)" }?.removeFromSuperview()
         }
         #endif
         guard overlayStore.remove(overlay, page: page) else { return }
+        scheduleInkPrefetch()
         if activeLassoCanvas === canvas {
             toolPicker.removeObserver(canvas)
             _ = canvas.resignFirstResponder()
@@ -698,8 +729,10 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
     private func canonicalDrawing(
         from localDrawing: PKDrawing,
         pageIndex: Int,
-        overlaySize: CGSize
+        overlay: JotPDFPageCanvasOverlay
     ) -> PKDrawing {
+        let interval = EditorInkPerformance.begin("Page Ink Conversion")
+        defer { interval.end() }
 #if DEBUG
         let started = ProcessInfo.processInfo.systemUptime
         var mappingSampleCount = 0
@@ -707,12 +740,13 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
         var originalPointCount = 0
         var mappedPointCount = 0
         var interpolatedPointCount = 0
-        let drawing = JotPageCanvasCoordinateAdapter.documentDrawing(
+        let result = JotPageCanvasCoordinateAdapter.documentConversion(
             from: localDrawing,
             pageIndex: pageIndex,
-            overlaySize: overlaySize,
+            overlaySize: overlay.drawingSize,
             normalizedPageSize: currentPageSize,
             pageSpacing: JotPageLayout.pageSpacing,
+            previous: overlay.documentConversion,
             onStrokeMapped: { sample in
                 EditorInteractionFixture.recordMappedStroke(sample)
                 mappingSampleCount += 1
@@ -735,32 +769,18 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
             "mappedPathPointCount": Double(mappedPointCount),
             "interpolatedPathPointCount": Double(interpolatedPointCount)
         ])
-        return drawing
 #else
-        JotPageCanvasCoordinateAdapter.documentDrawing(
+        let result = JotPageCanvasCoordinateAdapter.documentConversion(
             from: localDrawing,
             pageIndex: pageIndex,
-            overlaySize: overlaySize,
+            overlaySize: overlay.drawingSize,
             normalizedPageSize: currentPageSize,
-            pageSpacing: JotPageLayout.pageSpacing
+            pageSpacing: JotPageLayout.pageSpacing,
+            previous: overlay.documentConversion
         )
 #endif
-    }
-
-    private func localDrawing(
-        from drawing: PKDrawing,
-        pageIndices: [Int],
-        pageIndex: Int,
-        overlaySize: CGSize
-    ) -> PKDrawing {
-        JotPageCanvasCoordinateAdapter.localDrawing(
-            from: drawing,
-            pageIndices: pageIndices,
-            pageIndex: pageIndex,
-            overlaySize: overlaySize,
-            normalizedPageSize: currentPageSize,
-            pageSpacing: JotPageLayout.pageSpacing
-        )
+        overlay.documentConversion = result.conversion
+        return result.drawing
     }
 
     private func restorePenTool() {
@@ -795,6 +815,10 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
     private func applicationDidEnterBackground() {
         guard viewIfLoaded?.window != nil else { return }
         flushPendingDrawingChange()
+        isInkPrefetchActive = false
+        pageInk.stop()
+        viewModel.setAutomaticPersistenceEnabled(false)
+        for canvas in pageCanvases.values { finishPageInput(on: canvas) }
         saveScrollPosition()
 
         applicationBackgroundFlushTask?.cancel()
@@ -823,11 +847,16 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
     private func applicationDidBecomeActive() {
         // The system Pencil-only preference can change while Jottre is
         // suspended. Refresh document navigation before the next gesture.
+        guard viewIfLoaded?.window != nil else { return }
+        isInkPrefetchActive = true
+        viewModel.setAutomaticPersistenceEnabled(true)
         synchronizePageInputState()
     }
 
     @objc
     private func applicationWillTerminate() {
+        flushPendingDrawingChange()
+        viewModel.setAutomaticPersistenceEnabled(false)
         applicationBackgroundFlushTask?.cancel()
         Task { @MainActor [viewModel] in await viewModel.applicationWillTerminate() }
     }
@@ -868,6 +897,7 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
         for overlay in pageOverlays.values {
             overlay.updateCanvasVisibleRegion(recordDiagnostics: false)
         }
+        scheduleInkPrefetch()
     }
 
 #if DEBUG
@@ -885,23 +915,166 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
         overlay.configure(in: pdfView, pdfScaleFactor: pdfView.scaleFactor)
     }
 
+    private var inkAppearance: UIUserInterfaceStyle {
+        canvasAppearance == .unspecified ? traitCollection.userInterfaceStyle : canvasAppearance
+    }
+
+    private func pageInkKey(_ page: PDFPage, index: Int, size: CGSize? = nil) -> JotPageInkKey? {
+        guard let key = pageInk.key(for: page, index: index, normalizedSize: currentPageSize, size: size)
+        else { return nil }
+        return JotPageInkKey(drawing: key, appearance: inkAppearance)
+    }
+
+    private func preparePageInk(
+        _ overlay: JotPDFPageCanvasOverlay, page: PDFPage, index: Int, applyDrawing: Bool
+    ) {
+        guard let key = pageInkKey(page, index: index, size: overlay.drawingSize) else { return }
+        if let applied = overlay.appliedInkKey, applied != key {
+            overlay.showNativeInk()
+        } else {
+            overlay.prepareCachedInk(pageInk.presentation(for: key), for: key)
+        }
+        guard applyDrawing else { return }
+        let previous = overlay.appliedInkKey
+        if previous == key {
+            overlay.prepareNativeRender(for: key)
+            return
+        }
+        defer { overlay.recordSynchronizedDrawing() }
+        let drawing = pageInk.drawing(for: key.drawing)
+        overlay.documentConversion = nil
+        overlay.prepareNativeRender(for: key)
+        guard previous?.drawing != key.drawing,
+              !JotEditorDrawingState.drawingsMatch(overlay.canvas.drawing, drawing) else { return }
+        isApplyingOverlayDrawing = true
+        overlay.canvas.drawing = drawing
+        isApplyingOverlayDrawing = false
+    }
+
     private func applyViewModelDrawing(_ drawing: EditJotViewModel.Drawing) {
-        inkCanvasCoordinator.load(
+        viewModel.materializePageDrawing()
+        let changed = inkCanvasCoordinator.load(
             drawing: drawing.value,
             strokePageIndices: drawing.strokePageIndices
         )
-        isApplyingOverlayDrawing = true
-        for (pageIndex, canvas) in pageCanvases {
-            let pageDrawing = localDrawing(
-                from: drawing.value,
-                pageIndices: drawing.strokePageIndices,
-                pageIndex: pageIndex,
-                overlaySize: pageOverlays[pageIndex]?.drawingSize ?? currentPageSize
-            )
-            guard !JotEditorDrawingState.drawingsMatch(canvas.drawing, pageDrawing) else { continue }
-            canvas.drawing = pageDrawing
+        guard !changed.isEmpty else { return }
+        pageInk.invalidate(changed)
+        for index in changed {
+            guard let overlay = pageOverlays[index], let page = pdfView.document?.page(at: index) else { continue }
+            preparePageInk(overlay, page: page, index: index, applyDrawing: true)
         }
-        isApplyingOverlayDrawing = false
+        scheduleInkPrefetch()
+    }
+
+    private func observePageInput(on canvas: JotCanvasView) {
+        let identity = ObjectIdentifier(canvas)
+        canvas.onPencilContactChanged = { [weak self, weak canvas] active in
+            guard let self, let canvas, let index = self.pageIndexByCanvas[identity] else { return }
+            self.viewModel.setInput(.pencilContact, active: active, canvas: identity)
+            if !active, self.pageOverlays[index]?.hasUncommittedInk == true {
+                self.canvasViewDrawingDidChange(canvas)
+            }
+        }
+        canvas.onDrawingGestureTerminated = { [weak self, weak canvas] state in
+            guard let self, let canvas, let index = self.pageIndexByCanvas[identity] else { return }
+            if self.pageOverlays[index]?.hasUncommittedInk == true { self.canvasViewDrawingDidChange(canvas) }
+            if state == .ended {
+                self.viewModel.setInput(.pencilKitTool, active: false, canvas: identity)
+            } else {
+                self.finishPageInput(on: canvas)
+            }
+        }
+        canvas.observeEditingGesture()
+    }
+
+    private func finishPageInput(on canvas: JotCanvasView) {
+        let identity = ObjectIdentifier(canvas)
+        canvas.resetPencilContacts()
+        viewModel.detachInputCanvas(identity)
+        if toolUndoManager === canvas.undoManager { toolUndoManager = nil }
+        if let index = pageIndexByCanvas[identity] { applyPendingScribbleUndoEvents(pageIndex: index) }
+    }
+
+    private func updateInkWorkAdmission() {
+        let suspended = viewModel.activity.isInputActive || viewModel.isPersisting
+        pageInk.setWorkSuspended(suspended)
+        if !suspended { scheduleInkPrefetch() }
+    }
+
+    @objc private func pdfVisiblePagesChanged() { scheduleInkPrefetch() }
+
+    private func scheduleInkPrefetch() {
+        guard isInkPrefetchActive, !isInstallingPDFDocument, !viewModel.activity.isInputActive,
+              !viewModel.isPersisting, inkPrefetchTask == nil else { return }
+        inkPrefetchTask = Task { @MainActor [weak self] in
+            // Coalesce PDFKit's layout, visibility and page change notifications.
+            await Task.yield()
+            guard !Task.isCancelled, let self else { return }
+            self.inkPrefetchTask = nil
+            self.refreshInkPrefetch()
+        }
+    }
+
+    private func refreshInkPrefetch() {
+        guard !viewModel.activity.isInputActive, !viewModel.isPersisting,
+              let document = pdfView.document, let current = currentPDFPageIndex else { return }
+        let visiblePages = pdfView.visiblePages
+        let visible = Set(visiblePages.map { document.index(for: $0) })
+        if !zoomCoordinator.isZoomChanging, let window = pdfView.window {
+            let scale = pdfView.scaleFactor * window.screen.nativeScale
+            let viewport = pdfView.bounds
+            var tiles: [Int: JotPageInkPrefetchCoordinator.TileTarget] = [:]
+            for index in visible.union([current - 1, current, current + 1])
+                where (0..<document.pageCount).contains(index) {
+                guard let page = document.page(at: index),
+                      let key = pageInkKey(page, index: index)?.drawing else { continue }
+                let pageRect = pdfView.convert(key.cropBox, from: page).standardized
+                guard pageRect.width > 0, pageRect.height > 0 else { continue }
+                // For neighbors prepare only the part approaching the viewport.
+                let interest = visible.contains(index) ? viewport : viewport.insetBy(dx: 0, dy: viewport.height / 2)
+                let rect = pageRect.intersection(interest)
+                guard !rect.isNull, !rect.isEmpty else { continue }
+                let x = key.size.width / pageRect.width
+                let y = key.size.height / pageRect.height
+                let drawingRect = CGRect(
+                    x: (rect.minX - pageRect.minX) * x, y: (rect.minY - pageRect.minY) * y,
+                    width: rect.width * x, height: rect.height * y
+                )
+                let pixelsPerPoint = scale * (PDFAnnotationConverter.displaySize(
+                    for: key.cropBox, rotation: key.rotation
+                ).width / key.size.width)
+                // Bucketing avoids replacing tiles because of floating-point noise.
+                guard pixelsPerPoint.isFinite, pixelsPerPoint > 0 else { continue }
+                let bucket = pow(2, ceil(log2(min(pixelsPerPoint, 64)) * 4) / 4)
+                tiles[index] = .init(rect: drawingRect, scale: bucket)
+            }
+            lastTileTargets = tiles
+        }
+        pageInk.update(
+            in: document, current: current, visible: visible, normalizedSize: currentPageSize,
+            appearance: inkAppearance, tiles: lastTileTargets
+        ) { [weak self] key in
+            guard let self, let overlay = self.pageOverlays[key.drawing.index],
+                  overlay.appliedInkKey == key else { return }
+            overlay.prepareCachedInk(self.pageInk.presentation(for: key), for: key)
+        }
+    }
+
+    private func updateInkAppearance() {
+        guard inkAppearance != lastInkAppearance else { return }
+        lastInkAppearance = inkAppearance
+        pageInk.invalidate()
+        for (index, overlay) in pageOverlays {
+            guard let page = pdfView.document?.page(at: index) else { continue }
+            preparePageInk(overlay, page: page, index: index, applyDrawing: true)
+        }
+        scheduleInkPrefetch()
+    }
+
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        pageInk.trim()
+        scheduleInkPrefetch()
     }
 
     private func pageIndex(for stroke: PKStroke) -> Int {
@@ -970,7 +1143,8 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
         let identity = manager.map { String(describing: ObjectIdentifier($0)) } ?? "nil"
         let canvas = pageIndex.flatMap { pageCanvases[$0] }
         let canvasIdentity = canvas.map { String(describing: ObjectIdentifier($0)) } ?? "nil"
-        let strokeSeeds = inkCanvasCoordinator.committedDrawing.strokes.map(\.randomSeed)
+        let strokeSeeds = EditorInteractionFixture.tool == nil
+            ? [] : inkCanvasCoordinator.committedDrawing.strokes.map(\.randomSeed)
         EditorInteractionFixture.recordUndoTrace(
             "\(operation) page=\(pageIndex.map(String.init) ?? "unknown") canvas=\(canvasIdentity) " +
                 "manager=\(identity) groupingLevel=\(manager?.groupingLevel ?? -1) " +
@@ -981,7 +1155,7 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
         )
         print(
             "[InkUndo #\(undoDebugSequence)] \(operation) page=\(pageIndex.map(String.init) ?? "unknown") " +
-            "canvas=\(canvasIdentity) manager=\(identity) strokes=\(inkCanvasCoordinator.committedDrawing.strokes.count) " +
+            "canvas=\(canvasIdentity) manager=\(identity) strokes=\(inkCanvasCoordinator.strokeCount) " +
             "seeds=\(strokeSeeds) groupsByEvent=\(manager?.groupsByEvent ?? false) " +
             "canUndo=\(manager?.canUndo ?? false) canRedo=\(manager?.canRedo ?? false) " +
             "groupingLevel=\(manager?.groupingLevel ?? -1) " +
@@ -1034,8 +1208,9 @@ final class EditJotViewController: UIViewController, @preconcurrency PDFPageOver
 
     @objc private func pdfPageChanged() {
         guard !isInstallingPDFDocument else { return }
+        scheduleInkPrefetch()
         guard let pageIndex = currentPDFPageIndex else { return }
-        JottreDiagnostics.shared.recordPage(pageIndex, strokeCount: viewModel.currentDrawing.strokes.count)
+        JottreDiagnostics.shared.recordPage(pageIndex, strokeCount: inkCanvasCoordinator.strokeCount)
         pendingScrollPage = pageIndex
         defaultsService.set(lastPageKey, value: pageIndex)
         #if !targetEnvironment(macCatalyst)
@@ -1545,7 +1720,10 @@ extension EditJotViewController {
                 .filter { $0.contents == PDFAnnotationConverter.marker }
                 .forEach(page.removeAnnotation)
         }
+        for canvas in pageCanvases.values { finishPageInput(on: canvas) }
         overlayStore.reset()
+        pageInk.reset()
+        lastTileTargets = [:]
         isInstallingPDFDocument = true
         pdfView.document = document
         pdfView.autoScales = true
@@ -1554,6 +1732,7 @@ extension EditJotViewController {
         }
         pendingScrollPage = preservedPageIndex
         isInstallingPDFDocument = false
+        scheduleInkPrefetch()
         Task { @MainActor [weak self] in
             await Task.yield()
             self?.synchronizePageInputState()
@@ -1571,6 +1750,7 @@ extension EditJotViewController {
         #if !targetEnvironment(macCatalyst)
         toolPicker.colorUserInterfaceStyle = canvasStyle
         #endif
+        updateInkAppearance()
     }
 }
 
@@ -1647,22 +1827,34 @@ extension EditJotViewController: PKCanvasViewDelegate {
                 publishInteractionFixture(canvas: canvas, pageIndex: pageIndex)
             }
             #endif
-            let converted = canonicalDrawing(
-                from: canvasView.drawing,
-                pageIndex: pageIndex,
-                overlaySize: pageOverlays[pageIndex]?.drawingSize ?? currentPageSize
-            )
+            guard let overlay = pageOverlays[pageIndex], overlay.hasUncommittedInk else { return }
+            let converted = canonicalDrawing(from: canvasView.drawing, pageIndex: pageIndex, overlay: overlay)
+            let undoManager = canvasView.undoManager
+            let isUndoRedoReplay = undoManager?.isUndoing == true || undoManager?.isRedoing == true
+            let previousCount = inkCanvasCoordinator.pageStrokes[pageIndex]?.count ?? 0
+            let added = converted.strokes.dropFirst(previousCount)
+            let scribbleCandidate = !isUndoRedoReplay && !added.isEmpty
+                && ScribbleEraseProcessor.hasCandidate(in: Array(added))
+            if scribbleCandidate { viewModel.materializePageDrawing() }
+
+            let interval = EditorInkPerformance.begin("Page Ink Replacement")
 #if DEBUG
             let replaceStarted = ProcessInfo.processInfo.systemUptime
 #endif
             let didReplacePage = inkCanvasCoordinator.replacePage(converted, at: pageIndex)
+            interval.end()
 #if DEBUG
             let pageReplaceMilliseconds = max(0, ProcessInfo.processInfo.systemUptime - replaceStarted) * 1_000
             EditorInteractionFixture.recordPageReplace(milliseconds: pageReplaceMilliseconds)
 #endif
+            overlay.recordSynchronizedDrawing()
             guard didReplacePage else { return }
-            let undoManager = canvasView.undoManager
-            let isUndoRedoReplay = undoManager?.isUndoing == true || undoManager?.isRedoing == true
+            pageInk.invalidate([pageIndex])
+            if let overlay = pageOverlays[pageIndex], let page = pdfView.document?.page(at: pageIndex),
+               let key = pageInkKey(page, index: pageIndex, size: overlay.drawingSize) {
+                overlay.recordNativeEdit(for: key)
+            }
+            scheduleInkPrefetch()
             if isUndoRedoReplay {
                 debugScribbleUndoState(
                     "drawing changed during Undo/Redo replay",
@@ -1673,12 +1865,15 @@ extension EditJotViewController: PKCanvasViewDelegate {
 #if DEBUG
             let viewModelChangeStarted = ProcessInfo.processInfo.systemUptime
 #endif
-            viewModel.didChangeDrawing(
-                inkCanvasCoordinator.committedDrawing,
-                strokePageIndices: inkCanvasCoordinator.committedStrokePageIndices,
-                detectsScribbleErase: !isUndoRedoReplay,
-                changedPageIndices: [pageIndex]
-            )
+            if scribbleCandidate {
+                viewModel.didChangeDrawing(
+                    inkCanvasCoordinator.committedDrawing,
+                    strokePageIndices: inkCanvasCoordinator.committedStrokePageIndices,
+                    changedPageIndices: [pageIndex], scribbleAddedStrokes: Array(added)
+                )
+            } else {
+                viewModel.didChangePageDrawing(inkCanvasCoordinator, pageIndex: pageIndex)
+            }
 #if DEBUG
             let viewModelChangeMilliseconds = max(0, ProcessInfo.processInfo.systemUptime - viewModelChangeStarted) * 1_000
             EditorInteractionFixture.recordViewModelChange(milliseconds: viewModelChangeMilliseconds)
@@ -1690,9 +1885,18 @@ extension EditJotViewController: PKCanvasViewDelegate {
                 "viewModelChangeMilliseconds": viewModelChangeMilliseconds
             ])
 #endif
-            JottreDiagnostics.shared.updateInkState(strokeCount: inkCanvasCoordinator.committedDrawing.strokes.count)
+            JottreDiagnostics.shared.updateInkState(strokeCount: inkCanvasCoordinator.strokeCount)
             return
         }
+    }
+
+    func canvasViewDidFinishRendering(_ canvasView: PKCanvasView) {
+        guard !isApplyingOverlayDrawing,
+              let index = pageIndexByCanvas[ObjectIdentifier(canvasView)],
+              let overlay = pageOverlays[index], overlay.canvas === canvasView,
+              let page = pdfView.document?.page(at: index), overlayStore.overlay(for: page) === overlay,
+              let key = pageInkKey(page, index: index, size: overlay.drawingSize) else { return }
+        overlay.nativeInkDidFinish(for: key, drawing: pageInk.drawing(for: key.drawing))
     }
 
     func canvasViewDidBeginUsingTool(_ canvasView: PKCanvasView) {
@@ -1700,6 +1904,10 @@ extension EditJotViewController: PKCanvasViewDelegate {
         if let canvas = canvasView as? JotCanvasView,
             pageIndexByCanvas[ObjectIdentifier(canvas)] != nil
         {
+            if let index = pageIndexByCanvas[ObjectIdentifier(canvas)] {
+                viewModel.setInput(.pencilKitTool, active: true, canvas: ObjectIdentifier(canvas))
+                pageOverlays[index]?.showNativeInk()
+            }
             if canvas.tool is PKLassoTool { activateLassoCanvas(canvas) }
             #if DEBUG
             if let index = pageIndexByCanvas[ObjectIdentifier(canvas)] {
@@ -1775,8 +1983,13 @@ extension EditJotViewController: PKCanvasViewDelegate {
                 pageIndex: pageIndex,
                 manager: canvasView.undoManager
             )
+            if let pageIndex, pageOverlays[pageIndex]?.hasUncommittedInk == true {
+                canvasViewDrawingDidChange(canvas)
+            }
             toolUndoManager = nil
             if let pageIndex { applyPendingScribbleUndoEvents(pageIndex: pageIndex) }
+            viewModel.setInput(.pencilKitTool, active: false, canvas: ObjectIdentifier(canvas))
+            scheduleInkPrefetch()
             return
         }
     }
@@ -1871,14 +2084,8 @@ extension EditJotViewController: PKCanvasViewDelegate {
     private func flushPendingDrawingChange() {
         // Page callbacks commit synchronously to the model. Capture a final
         // snapshot only if PencilKit has delivered an unreported last sample.
-        for (index, canvas) in pageCanvases {
-            let expected = localDrawing(
-                from: inkCanvasCoordinator.committedDrawing,
-                pageIndices: inkCanvasCoordinator.committedStrokePageIndices,
-                pageIndex: index,
-                overlaySize: pageOverlays[index]?.drawingSize ?? currentPageSize
-            )
-            if !JotEditorDrawingState.drawingsMatch(canvas.drawing, expected) { canvasViewDrawingDidChange(canvas) }
+        for overlay in pageOverlays.values where overlay.hasUncommittedInk {
+            canvasViewDrawingDidChange(overlay.canvas)
         }
     }
 

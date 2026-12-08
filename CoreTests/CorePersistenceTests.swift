@@ -428,8 +428,7 @@ final class CorePersistenceTests: XCTestCase {
         let writer = EditJotPersistenceWriter(
             jotFileInfo: Self.jotFileInfo,
             repository: repository,
-            logger: SilentLogger(),
-            debounceDuration: .milliseconds(10)
+            logger: SilentLogger()
         )
 
         let firstSnapshot = snapshot(revision: 1, marker: 1)
@@ -437,9 +436,11 @@ final class CorePersistenceTests: XCTestCase {
         let thirdSnapshot = snapshot(revision: 3, marker: 3)
         async let firstWrite: Void = writer.saveImmediately(firstSnapshot)
         await repository.state.waitForFirstWriteToStart()
-        await writer.schedule(secondSnapshot)
-        await writer.schedule(thirdSnapshot)
+        // The pending snapshot is replaced by a newer revision. A stale
+        // submission must not overwrite it even if its task runs later.
+        async let secondWrite: Void = writer.saveImmediately(secondSnapshot)
         try await writer.saveImmediately(thirdSnapshot)
+        try await secondWrite
         try await firstWrite
 
         let result = await repository.state.result()
@@ -452,8 +453,7 @@ final class CorePersistenceTests: XCTestCase {
         let writer = EditJotPersistenceWriter(
             jotFileInfo: Self.jotFileInfo,
             repository: repository,
-            logger: SilentLogger(),
-            debounceDuration: .milliseconds(10)
+            logger: SilentLogger()
         )
         let current = snapshot(revision: 2, marker: 2)
         let stale = snapshot(revision: 1, marker: 1)
@@ -470,22 +470,21 @@ final class CorePersistenceTests: XCTestCase {
         XCTAssertEqual(result.maximumConcurrentWrites, 1)
     }
 
-    func testPersistenceWriterDebouncesToLatestScheduledSnapshot() async {
+    @MainActor
+    func testPersistenceWriterDefersInvalidatedIdlePermitWithoutCompletingRevision() async throws {
         let repository = RecordingEditJotRepository(writeDelay: .milliseconds(5))
         let writer = EditJotPersistenceWriter(
-            jotFileInfo: Self.jotFileInfo,
-            repository: repository,
-            logger: SilentLogger(),
-            debounceDuration: .milliseconds(15)
+            jotFileInfo: Self.jotFileInfo, repository: repository, logger: SilentLogger()
         )
-
-        await writer.schedule(snapshot(revision: 1, marker: 1))
-        await writer.schedule(snapshot(revision: 2, marker: 2))
-        await repository.state.waitForCompletedWrites(1)
-
+        let activity = JotEditorActivityCoordinator()
+        let permit = activity.permit
+        _ = activity.setInput(.pencilKitTool, active: true, canvas: ObjectIdentifier(activity))
+        let pending = snapshot(revision: 1, marker: 1)
+        let deferred = try await writer.commit(pending, permit: permit)
+        XCTAssertNil(deferred)
+        try await writer.saveImmediately(pending)
         let result = await repository.state.result()
-        XCTAssertEqual(result.completedMarkers, [2])
-        XCTAssertEqual(result.maximumConcurrentWrites, 1)
+        XCTAssertEqual(result.completedMarkers, [1])
     }
 
     func testDefaultsContinuationRemovalUsesStableToken() {

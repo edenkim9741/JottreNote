@@ -1,0 +1,71 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "3916241C-199F-40B6-B830-9180258F92E0",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-14 at 17.52.45",
+        "timestamp" : 1794646365.601
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "389DAD60-664E-4FE0-9B33-6FBD7A071DB7",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 17.52.45",
+        "timestamp" : 1794646365.988
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "C456790B-C065-43C3-8296-E49F98A5F115",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-14 at 17.52.44",
+        "timestamp" : 1794646364.353
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "1DE6ED6D-7DB7-443B-981F-92FEFC190CE9",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 17.52.44",
+        "timestamp" : 1794646364.776
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "C0EFBBF5-98A1-4BEF-AD7D-E8815F6B65C6",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-14 at 17.52.42",
+        "timestamp" : 1794646362.229
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "66AC4A33-F4F5-412E-B142-DAFF9B7C1365",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 17.52.43",
+        "timestamp" : 1794646363.007
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "089D4442-94FE-4877-B6A6-A2B37482C076.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-14 at 17.52.28.mp4",
+        "timestamp" : 1794646348.439
+      }
+    ],
+    "testIdentifier" : "EditorInteractionUITests/testBlankNoteKeepsPencilKitDrawingAndSuppressesRepeatedFingerEditMenus()",
+    "testIdentifierURL" : "test://com.apple.xcode/Jottre/JottreInteractionUITests/EditorInteractionUITests/testBlankNoteKeepsPencilKitDrawingAndSuppressesRepeatedFingerEditMenus"
+  }
+]

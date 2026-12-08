@@ -1,3 +1,4 @@
+import Combine
 import PDFKit
 import SwiftUI
 import UniformTypeIdentifiers
@@ -331,7 +332,10 @@ struct ZoteroLibraryView: View {
                 ZoteroRestoreBackupShareSheet(items: remoteRestoreBackupURLs)
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .zoteroAttachmentCacheChanged)) { _ in
+        .onReceive(
+            NotificationCenter.default.publisher(for: .zoteroAttachmentCacheChanged)
+                .debounce(for: .milliseconds(150), scheduler: DispatchQueue.main)
+        ) { _ in
             model.refreshCacheState()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in

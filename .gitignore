@@ -69,3 +69,11 @@ fastlane/test_output
 
 *.pdf
 !Tests/Resources/pdf-test.pdf
+
+# Xcode generated files
+/build/
+DerivedData/
+*.xcresult/
+*.xcarchive/
+*.ipa
+/TestRun/xcresult/

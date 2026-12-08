@@ -52,6 +52,7 @@ final class JotPageOverlayStore {
             let index = indices[ObjectIdentifier(canvas)],
             overlays[index] === overlay
         else { return false }
+        overlay.endDisplayingInk()
         indices.removeValue(forKey: ObjectIdentifier(canvas))
         canvases.removeValue(forKey: index)
         overlays.removeValue(forKey: index)
@@ -83,6 +84,7 @@ final class JotPageOverlayStore {
 
     func reset() {
         let removedOverlays = overlays
+        removedOverlays.values.forEach { $0.endDisplayingInk() }
         for canvas in canvases.values {
             canvas.delegate = nil
         }

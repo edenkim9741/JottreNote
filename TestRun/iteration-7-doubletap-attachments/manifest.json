@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "5152F0CE-6328-414F-86D6-6F2F7FD7EDCE.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-14 at 17.53.26.mp4",
+        "timestamp" : 1794646406.685
+      }
+    ],
+    "testIdentifier" : "EditorInteractionUITests/testFingerDoubleTapAlternatesPageFitAndKeepsPDFLayoutAligned()",
+    "testIdentifierURL" : "test://com.apple.xcode/Jottre/JottreInteractionUITests/EditorInteractionUITests/testFingerDoubleTapAlternatesPageFitAndKeepsPDFLayoutAligned"
+  }
+]

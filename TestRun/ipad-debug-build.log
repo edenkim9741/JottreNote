@@ -1,0 +1,1230 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project Jottre.xcodeproj -scheme Jottre -configuration Debug -destination platform=iOS,id=00008112-0008383C3E68A01E -derivedDataPath /tmp/jottre-ipad-debug-derived build
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Jottre' in project 'Jottre' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build /Volumes/ssd/Documents/dev/jottre/Resources/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 442f5b90841643cf2ed3de2484a96a48
+Build description path: /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/XCBuildData/442f5b90841643cf2ed3de2484a96a48.xcbuilddata
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/ModuleCache.noindex
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/ModuleCache.noindex
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/CompilationCache.noindex
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/CompilationCache.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk /tmp/jottre-ipad-debug-derived/SDKStatCaches.noindex/iphoneos27.2-24B8118-6890c9e4970e00494a266ff652f095d9.sdkstatcache
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -o /tmp/jottre-ipad-debug-derived/SDKStatCaches.noindex/iphoneos27.2-24B8118-6890c9e4970e00494a266ff652f095d9.sdkstatcache
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/Build/Products
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/Build/Products
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos
+
+CreateBuildDirectory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    builtin-create-build-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre-13b3af630146233fbe70a6a53c5dc2de-VFS-iphoneos/all-product-headers.yaml
+    cd /Volumes/ssd/Documents/dev/jottre/Jottre.xcodeproj
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre-13b3af630146233fbe70a6a53c5dc2de-VFS-iphoneos/all-product-headers.yaml
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.hmap (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.hmap
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.LinkFileList (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.LinkFileList
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftConstValuesFileList (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.DependencyStaticMetadataFileList (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.DependencyMetadataFileList (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-project-headers.hmap (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-own-target-headers.hmap (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-generated-files.hmap (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-all-target-headers.hmap (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-all-non-framework-target-headers.hmap (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-DebugDylibPath-normal-arm64.txt (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-DebugDylibInstallName-normal-arm64.txt (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /bin/mkdir -p /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app
+
+WriteAuxiliaryFile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/Entitlements.plist (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    write-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/Entitlements.plist
+
+ProcessProductPackaging /Users/eden/Library/Developer/Xcode/UserData/Provisioning\ Profiles/fc543017-40af-48c9-a0cc-5bcb9c82a0d3.mobileprovision /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/embedded.mobileprovision (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-productPackagingUtility /Users/eden/Library/Developer/Xcode/UserData/Provisioning\ Profiles/fc543017-40af-48c9-a0cc-5bcb9c82a0d3.mobileprovision -o /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/embedded.mobileprovision
+
+ProcessProductPackaging /Volumes/ssd/Documents/dev/jottre/Jottre.entitlements /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.app.xcent (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "VKZ635AGJ6.com.edenkim.jottre";
+    "com.apple.developer.team-identifier" = VKZ635AGJ6;
+    "get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility /Volumes/ssd/Documents/dev/jottre/Jottre.entitlements -entitlements -format xml -o /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.app.xcent
+
+ProcessProductPackagingDER /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.app.xcent /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.app.xcent.der (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /usr/bin/derq query -f xml -i /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.app.xcent -o /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.app.xcent.der --raw
+
+Ld /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/__preview.dylib normal (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -F/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -install_name @rpath/Jottre.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_dependency_info.dat -Xlinker -no_adhoc_codesign -o /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/__preview.dylib
+
+GenerateStringSymbols /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedStringSymbols_Localizable.swift /Volumes/ssd/Documents/dev/jottre/Resources/Localizable.xcstrings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool generate-symbols --language swift --output-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources /Volumes/ssd/Documents/dev/jottre/Resources/Localizable.xcstrings
+
+MkDir /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/thinned (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /bin/mkdir -p /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/thinned
+
+CpResource /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/PrivacyInfo.xcprivacy /Volumes/ssd/Documents/dev/jottre/Resources/PrivacyInfo.xcprivacy (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Volumes/ssd/Documents/dev/jottre/Resources/PrivacyInfo.xcprivacy /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app
+
+GenerateAssetSymbols /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets --compile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_dependencies --output-partial-info-plist /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphoneos --bundle-identifier com.edenkim.jottre --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols.h
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+MkDir /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/unthinned (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /bin/mkdir -p /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/unthinned
+
+CompileAssetCatalogVariant thinned /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets --compile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_dependencies_thinned --output-partial-info-plist /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPad14,5-A --filter-for-device-os-version 27.2.1 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphoneos
+/* com.apple.actool.document.notices */
+/Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets:./AppIcon.appiconset/[][ipad][76x76][][][1x][][][][]: notice: 76x76@1x app icons only apply to iPad apps targeting releases of iOS prior to 10.0.
+/* com.apple.actool.compilation-results */
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_generated_info.plist_thinned
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/thinned/Assets.car
+
+
+CompileXCStrings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ /Volumes/ssd/Documents/dev/jottre/Resources/Localizable.xcstrings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --output-directory /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build /Volumes/ssd/Documents/dev/jottre/Resources/Localizable.xcstrings
+
+SwiftDriver Jottre normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Jottre -Onone @/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -target arm64-apple-ios18.0 -g -module-cache-path /tmp/jottre-ipad-debug-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-ipad-debug-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -F /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -emit-localized-strings -emit-localized-strings-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-ipad-debug-derived/SDKStatCaches.noindex/iphoneos27.2-24B8118-6890c9e4970e00494a266ff652f095d9.sdkstatcache -output-file-map /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-ipad-debug-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-ipad-debug-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-generated-files.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-own-target-headers.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-project-headers.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/include -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/tr.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/tr.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/tr.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/tr.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/tr.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/vi.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/vi.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/vi.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/vi.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/vi.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ru.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ru.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ru.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ru.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ru.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/uk.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/uk.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/uk.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/uk.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/uk.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/sv.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/sv.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/sv.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/sv.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/sv.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/th.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/th.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/th.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/th.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/th.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/pt-PT.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pt-PT.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/pt-PT.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pt-PT.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pt-PT.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/pt-BR.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pt-BR.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/pt-BR.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pt-BR.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pt-BR.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/pl.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pl.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/pl.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pl.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/pl.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/nl.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/nl.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/nl.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/nl.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/nl.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ms.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ms.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ms.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ms.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ms.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ko.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ko.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ko.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ko.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ko.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ja.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ja.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ja.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ja.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ja.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/it.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/it.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/it.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/it.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/it.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/id.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/id.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/id.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/id.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/id.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/hi.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/hi.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/hi.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/hi.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/hi.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/fr.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/fr.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/fr.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/fr.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/fr.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/es.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/es.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/es.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/es.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/es.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/en.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/en.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/en.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/en.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/en.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/de.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/de.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/de.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/de.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/de.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ar.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ar.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/ar.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ar.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ar.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+CopyStringsFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/af.lproj/Localizable.strings /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/af.lproj/Localizable.strings (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/af.lproj -- /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/af.lproj/Localizable.strings
+/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/af.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Jottre' from project 'Jottre')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_AvailabilityInternal-CYFNUSGRD03I72HUNN9SJOLTH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/DeveloperToolsSupport-32KJ22PRHF5J4YX102PUAU9JD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_stddef-3DA3JCQZIYMTPF97ICUDSA0JV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-731RYGK3SDHLSMR3YMD168VRS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/SwiftShims-4DDHSXQ1MC2TUFNNP5GXQ12T8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_stdarg-19BT97LE4NMFUKS68YD3UC2N6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/ptrcheck-B3QTCFLBF7JGA7K9856FD8E74.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_stdbool-7YSMEYK9BZVAE7UX3IEEESV3E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/ptrauth-66AVO3BY1DFAQ6ZP49ZDZSWN1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_float-7W5HVTTBDW3KKWRK4KEOMPZPV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_DarwinFoundation1-DR95AZ2O8IXI2UDZTTFT3RKFO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_limits-E3W6LJVRTSD9APWGW75VZ4C6D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_DarwinFoundation2-C3APEOMY7Q0GNX89O8NXNOXFX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/sys_types-9MLXGVOJ8ILLEBX3JXRHB3SBQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/string_h-7QAYID4MUNVACQZG8JVORWGS0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_stdint-BZ5R7T8N22EOXMCDZUA3L6ITR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_tgmath-9OWGMQL39GTV344TRMQO1XOMN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_stdatomic-1U8K3INPU51QKTNRIV00P5T4A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_intrinsics-8U5U6PFH8VC6BE5HUQ7KDMXGG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_DarwinFoundation3-2ISQFRTC2IWWYXNNS4D1EFM9J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_Builtin_inttypes-7FDUSHIKQ9D0K1GLYXUZKV43X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Darwin-N695Y0DR0JR3NPKJH5GLWKS6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/simd-6OAWJ1KZY6YKVQCUHND7TSB3J.pcm
+
+LinkAssetCatalog /Volumes/ssd/Documents/dev/jottre/Resources/Assets.xcassets (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-linkAssetCatalog --thinned /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/thinned --thinned-dependencies /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_generated_info.plist_thinned --unthinned /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_output/unthinned --unthinned-dependencies /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_generated_info.plist_unthinned --output /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app --plist-output /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_generated_info.plist
+note: Emplaced /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/AppIcon60x60@2x.png (in target 'Jottre' from project 'Jottre')
+note: Emplaced /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/AppIcon76x76@2x~ipad.png (in target 'Jottre' from project 'Jottre')
+note: Emplaced /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Assets.car (in target 'Jottre' from project 'Jottre')
+
+ProcessInfoPlistFile /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Info.plist /Volumes/ssd/Documents/dev/jottre/Resources/Info.plist (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-infoPlistUtility /Volumes/ssd/Documents/dev/jottre/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/ObjectiveC-7LZ28VCFPC7YX6F8HA946ONA2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Compression-EX3J1MIADRIH19PLKZ3TMWZUF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/MachO-3MKT0K3PSNMM3FN4Z0VG4PPNM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/os_object-6KLYGUOP1R3CSB5C7V0UU0HJQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/os_workgroup-29S67734H5F4L3PFC8BMUQWO9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Spatial-6FOVB17WQX7VM97ZJUA0GNKEC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Dispatch-AUC2EQDGQES0IRLMLFKM0RPE7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreFoundation-2WQW9ZUGY7CAUY3Y022NO18IS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/XPC-D29ADD0XL5XW0MU2K21TULCSZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/dnssd-CS5AHUZU1OU47ZLC4BWKPYAKN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/os-27H7428UL4J829F0T58STERN5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreAudioTypes-8UC0DSR6D4IL4ZA2LZ2E3UO8D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CFNetwork-TGII9DCJQE3BKOXXN0DE6QXR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreGraphics-88DURTB2RK4F3T9RO5LO6GZ4M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Security-2RZI2AEGQA3148SJE9OYS2S4K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreAudio-B9IWWF956Y7VCG22I3M3X9BMQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Foundation-9NEEHVCDV6P70W3XPD19B2W4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/ImageIO-22TGQ7O5CF4HEFQ0MM4LIUARA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreText-4R2CW1PD4D9RACK9SQ2FMGZ64.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/LocalAuthentication-19X0GQ3LDRESSIMDF9MIK0BE0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/ModelIO-256KQWUEQ1LWW7N2SC7A2C6H1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/UIUtilities-EKXL5I9NRQGU64NTSKX1LMSMT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/UserNotifications-261W62DZI45VQS63GVSQH47IK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Symbols-HEVREQ66AL4KGPUMRZ182AQG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Accessibility-1EEF9II6QZMFV1TOAVH0Z3NUQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/FileProvider-D4FQH8AKM960E1CMCD952X6FI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/IOSurface-6UYRJHM17E4TP5U9C983CX413.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/DataDetection-HS7EGT64O16YKYPFU9O8VJZS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/_LocationEssentials-DXKUE4BLAY16JOJQQX02V9ZWL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/StateReporting-3XSZVSBYK85PG0FTVNUDHXMDB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/OSLog-30PW2NPZX2K63SBG5QE43AT5D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Metal-2XF19CTE10DHT5LNGA33WTYRJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/Network-29BXQUN76324MN5WWG1S7E9H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreData-6G32P69CHHJBZCW5Z14ZXERAC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreTransferable-Z7QC2RB0A5N1864VAKQD3VH3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/MetricKit-AVHRUYRW9XR0ORI1PIA3QMBOP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreLocation-9ZY3LVLGFBLCLEDYKQR3PSUV3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-KCG2GU6UIZCPVCCQXSIZEK28.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/OpenGLES-4P6EIHXQ0UACBTXNR7SI6IVWN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreMotion-1QE2XPZOUFZPEURGELCKBGKJ0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreVideo-DFQB3G9B9DGXCNYFLHSEXOHLO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreMedia-8JYNLXBS3SWFAFUUXOKKLPGTT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/QuartzCore-M4ST0H9RGXDFMYHPMVKW4ZBT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/CoreImage-1DC3XEMPH106OM2GHS98ZOR90.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/SwiftUICore-9EYUTGJYJ6TX357UDGTRHEWRB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/UIKit-AODJYXDMPKYF6RBBN306SPGNS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/MetalKit-AECZ4XRLRKJEANUW6H406M5B7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/SwiftUI-9EJNQFUEZNHWTPPQM68L67AOB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/PDFKit-1HKUQH1XP26HI24LIDI0692TP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules/PencilKit-A2NT9738K8DWDOGDW4KQ9NU6U.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Jottre (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+
+SwiftCompile normal arm64 Compiling\ JotConflictBusinessModel.swift,\ JotConflictCell.swift,\ JotConflictCellViewModel.swift,\ JotConflictCoordinator.swift,\ JotConflictCoordinatorFactory.swift,\ JotConflictRepository.swift,\ JotConflictResult.swift,\ JotConflictViewControllerFactory.swift,\ JotConflictViewModel.swift,\ JotDrawingLayerPartition.swift,\ JotEditorDrawingState.swift,\ JotEditorGestureCoordinator.swift,\ JotFile.swift,\ JotFileConflictService.swift,\ JotFilePreviewImageService.swift,\ JotFilePreviewImageServiceProtocol.swift,\ JotFileService.swift,\ JotFileVersion.swift,\ JotHybridPDFBuilder.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/JotConflictBusinessModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/JotConflictCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/JotConflictCellViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCoordinatorFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictRepository.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictResult.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictViewControllerFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotDrawingLayerPartition.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotEditorDrawingState.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotEditorGestureCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/Jot/JotFile.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotFileConflictService.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotFilePreview/JotFilePreviewImageService.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotFilePreview/JotFilePreviewImageServiceProtocol.swift /Volumes/ssd/Documents/dev/jottre/Sources/Jot/JotFileService.swift /Volumes/ssd/Documents/dev/jottre/Sources/Jot/JotFileVersion.swift /Volumes/ssd/Documents/dev/jottre/Sources/PDF/JotHybridPDFBuilder.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/JotConflictBusinessModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictBusinessModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/JotConflictCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictCell.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/JotConflictCellViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictCellViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCoordinatorFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictCoordinatorFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictRepository.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictRepository.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictResult.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictResult.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictViewControllerFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictViewControllerFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotConflictViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotDrawingLayerPartition.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotDrawingLayerPartition.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotEditorDrawingState.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotEditorDrawingState.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotEditorGestureCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotEditorGestureCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Jot/JotFile.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotFile.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotFileConflictService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotFileConflictService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotFilePreview/JotFilePreviewImageService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotFilePreviewImageService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotFilePreview/JotFilePreviewImageServiceProtocol.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotFilePreviewImageServiceProtocol.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Jot/JotFileService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotFileService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Jot/JotFileVersion.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotFileVersion.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PDF/JotHybridPDFBuilder.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotHybridPDFBuilder.swift
+
+SwiftCompile normal arm64 Compiling\ UIMenu+makeJotMenuConfiguration.swift,\ UITraitCollection+hasRenderingChange.swift,\ URLConvertible.swift,\ WebDAVService.swift,\ ZoteroAPIClient.swift,\ ZoteroAccountSettingsView.swift,\ ZoteroApplicationServices.swift,\ ZoteroCacheStore.swift,\ ZoteroRecoveryBackup.swift,\ ZoteroLocalJotBaseline.swift,\ ZoteroConflictResolverView.swift,\ ZoteroDocumentSyncService.swift,\ ZoteroLibrarySorting.swift,\ ZoteroLibraryView.swift,\ ZoteroSyncEngine.swift,\ ZoteroSyncService.swift,\ GeneratedAssetSymbols.swift,\ GeneratedStringSymbols_Localizable.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/UIMenu+makeJotMenuConfiguration.swift /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/UITraitCollection+hasRenderingChange.swift /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/URLConvertible.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/WebDAVService.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroAPIClient.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ZoteroAccountSettingsView.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroApplicationServices.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroCacheStore.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroRecoveryBackup.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroLocalJotBaseline.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroConflictResolverView.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroDocumentSyncService.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroLibrarySorting.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroLibraryView.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroSyncEngine.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroSyncService.swift /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols.swift /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedStringSymbols_Localizable.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/UIMenu+makeJotMenuConfiguration.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile UIMenu+makeJotMenuConfiguration.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/UITraitCollection+hasRenderingChange.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile UITraitCollection+hasRenderingChange.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/URLConvertible.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile URLConvertible.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/WebDAVService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile WebDAVService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroAPIClient.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroAPIClient.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ZoteroAccountSettingsView.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroAccountSettingsView.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroApplicationServices.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroApplicationServices.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroCacheStore.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroCacheStore.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroRecoveryBackup.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroRecoveryBackup.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroLocalJotBaseline.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroLocalJotBaseline.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroConflictResolverView.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroConflictResolverView.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroDocumentSyncService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroDocumentSyncService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroLibrarySorting.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroLibrarySorting.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroLibraryView.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroLibraryView.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroSyncEngine.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroSyncEngine.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/ZoteroSyncService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ZoteroSyncService.swift
+
+SwiftCompile normal arm64 /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/GeneratedStringSymbols_Localizable.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile GeneratedStringSymbols_Localizable.swift
+
+SwiftCompile normal arm64 Compiling\ RenameJotCoordinator.swift,\ RenameJotCoordinatorFactory.swift,\ RenameJotRepository.swift,\ RevealFileCoordinator.swift,\ RevealFileCoordinatorFactory.swift,\ RevealFileURL.swift,\ SceneCoordinator.swift,\ SceneDelegate.swift,\ SceneLaunchPolicy.swift,\ ScribbleEraseProcessor.swift,\ SettingsCell.swift,\ SettingsCoordinator.swift,\ SettingsCoordinatorFactory.swift,\ SettingsDropdownBusinessModel.swift,\ SettingsDropdownCell.swift,\ SettingsDropdownCellViewModel.swift,\ SettingsExternalLinkBusinessModel.swift,\ SettingsExternalLinkCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/RenameJot/RenameJotCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/RenameJot/RenameJotCoordinatorFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/RenameJot/RenameJotRepository.swift /Volumes/ssd/Documents/dev/jottre/Sources/RevealFile/RevealFileCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/RevealFile/RevealFileCoordinatorFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/RevealFile/RevealFileURL.swift /Volumes/ssd/Documents/dev/jottre/Sources/SceneCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/SceneDelegate.swift /Volumes/ssd/Documents/dev/jottre/Sources/SceneLaunchPolicy.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/ScribbleEraseProcessor.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsCell/SettingsCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsCoordinatorFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/SettingsDropdownBusinessModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/SettingsDropdownCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/SettingsDropdownCellViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/SettingsExternalLinkBusinessModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/SettingsExternalLinkCell.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/RenameJot/RenameJotCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile RenameJotCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/RenameJot/RenameJotCoordinatorFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile RenameJotCoordinatorFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/RenameJot/RenameJotRepository.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile RenameJotRepository.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/RevealFile/RevealFileCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile RevealFileCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/RevealFile/RevealFileCoordinatorFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile RevealFileCoordinatorFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/RevealFile/RevealFileURL.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile RevealFileURL.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SceneCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SceneCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SceneDelegate.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SceneDelegate.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SceneLaunchPolicy.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SceneLaunchPolicy.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/ScribbleEraseProcessor.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ScribbleEraseProcessor.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsCell/SettingsCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsCell.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsCoordinatorFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsCoordinatorFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/SettingsDropdownBusinessModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsDropdownBusinessModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/SettingsDropdownCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsDropdownCell.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/SettingsDropdownCellViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsDropdownCellViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/SettingsExternalLinkBusinessModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsExternalLinkBusinessModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/SettingsExternalLinkCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsExternalLinkCell.swift
+
+SwiftCompile normal arm64 Compiling\ SettingsExternalLinkCellViewModel.swift,\ SettingsInfoBusinessModel.swift,\ SettingsInfoCell.swift,\ SettingsInfoCellViewModel.swift,\ SettingsRepository.swift,\ SettingsToggleBusinessModel.swift,\ SettingsToggleCell.swift,\ SettingsToggleCellViewModel.swift,\ SettingsViewControllerFactory.swift,\ SettingsViewModel.swift,\ ShareJotCoordinator.swift,\ ShareJotCoordinatorFactory.swift,\ ShareJotRepository.swift,\ TemporaryFileWorkspace.swift,\ TrashJotInfo.swift,\ TrashService.swift,\ UIColor+adaptiveBlackWhite.swift,\ UIFont+systemStyle.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/SettingsExternalLinkCellViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/SettingsInfoBusinessModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/SettingsInfoCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/SettingsInfoCellViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsRepository.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/SettingsToggleBusinessModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/SettingsToggleCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/SettingsToggleCellViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsViewControllerFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/ShareJot/ShareJotCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/ShareJot/ShareJotCoordinatorFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/ShareJot/ShareJotRepository.swift /Volumes/ssd/Documents/dev/jottre/Sources/FileService/TemporaryFileWorkspace.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/Trash/TrashJotInfo.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/Trash/TrashService.swift /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/UIColor+adaptiveBlackWhite.swift /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/UIFont+systemStyle.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/SettingsExternalLinkCellViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsExternalLinkCellViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/SettingsInfoBusinessModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsInfoBusinessModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/SettingsInfoCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsInfoCell.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/SettingsInfoCellViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsInfoCellViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsRepository.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsRepository.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/SettingsToggleBusinessModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsToggleBusinessModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/SettingsToggleCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsToggleCell.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/SettingsToggleCellViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsToggleCellViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsViewControllerFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsViewControllerFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/SettingsViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile SettingsViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/ShareJot/ShareJotCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ShareJotCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/ShareJot/ShareJotCoordinatorFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ShareJotCoordinatorFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/ShareJot/ShareJotRepository.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ShareJotRepository.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/FileService/TemporaryFileWorkspace.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile TemporaryFileWorkspace.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/Trash/TrashJotInfo.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile TrashJotInfo.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/Trash/TrashService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile TrashService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/UIColor+adaptiveBlackWhite.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile UIColor+adaptiveBlackWhite.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/UIFont+systemStyle.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile UIFont+systemStyle.swift
+
+SwiftCompile normal arm64 Compiling\ EditJotCoordinator.swift,\ EditJotCoordinatorFactory.swift,\ EditJotRepository.swift,\ EditJotURL.swift,\ EditJotViewController.swift,\ EditJotViewControllerFactory.swift,\ EditJotViewModel.swift,\ EditorInkPerformance.swift,\ EditorInteractionFixture.swift,\ EndpointHoldDetector.swift,\ ExternalFileImportService.swift,\ FileAccessCoordinator.swift,\ FileConflictService.swift,\ FileServiceProtocol.swift,\ HybridPDFManager.swift,\ InfoAlertCoordinator.swift,\ Jot.swift,\ JotCanvasRenderGeometry.swift,\ JotCanvasZoomCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotCoordinatorFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotRepository.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotURL.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotViewController.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotViewControllerFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditorInkPerformance.swift /Volumes/ssd/Documents/dev/jottre/Sources/Testing/EditorInteractionFixture.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EndpointHoldDetector.swift /Volumes/ssd/Documents/dev/jottre/Sources/FileService/ExternalFileImportService.swift /Volumes/ssd/Documents/dev/jottre/Sources/FileService/FileAccessCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/FileConflictService.swift /Volumes/ssd/Documents/dev/jottre/Sources/FileService/FileServiceProtocol.swift /Volumes/ssd/Documents/dev/jottre/Sources/PDF/HybridPDFManager.swift /Volumes/ssd/Documents/dev/jottre/Sources/InfoAlertCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/Jot/Jot.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotCanvasRenderGeometry.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotCanvasZoomCoordinator.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditJotCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotCoordinatorFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditJotCoordinatorFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotRepository.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditJotRepository.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotURL.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditJotURL.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotViewController.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditJotViewController.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotViewControllerFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditJotViewControllerFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditJotViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditJotViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EditorInkPerformance.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditorInkPerformance.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Testing/EditorInteractionFixture.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EditorInteractionFixture.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/EndpointHoldDetector.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile EndpointHoldDetector.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/FileService/ExternalFileImportService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ExternalFileImportService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/FileService/FileAccessCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile FileAccessCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/FileConflictService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile FileConflictService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/FileService/FileServiceProtocol.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile FileServiceProtocol.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PDF/HybridPDFManager.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile HybridPDFManager.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/InfoAlertCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile InfoAlertCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Jot/Jot.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile Jot.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotCanvasRenderGeometry.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotCanvasRenderGeometry.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotCanvasZoomCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotCanvasZoomCoordinator.swift
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift,\ JottreDiagnostics.swift,\ ApplicationService.swift,\ Array+safeIndex.swift,\ AsyncSequence+toAsyncThrowingStream.swift,\ BundleService.swift,\ CachedJotFilePreviewImageService.swift,\ CanvasTouchRouting.swift,\ Coordinator.swift,\ DefaultsContinuationStorage.swift,\ DefaultsKey+userInterfaceStyle.swift,\ DefaultsKey+zotero.swift,\ DefaultsKey.swift,\ DefaultsService.swift,\ DeleteJotCoordinator.swift,\ DeleteJotCoordinatorFactory.swift,\ DeleteJotRepository.swift,\ DesignTokens.swift,\ DeviceService.swift /Volumes/ssd/Documents/dev/jottre/Sources/AppDelegate.swift /Volumes/ssd/Documents/dev/jottre/Sources/JottreDiagnostics.swift /Volumes/ssd/Documents/dev/jottre/Sources/ApplicationService.swift /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/Array+safeIndex.swift /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/AsyncSequence+toAsyncThrowingStream.swift /Volumes/ssd/Documents/dev/jottre/Sources/BundleService.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotFilePreview/CachedJotFilePreviewImageService.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/CanvasTouchRouting.swift /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/Coordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsContinuationStorage.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DefaultsKey+userInterfaceStyle.swift /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsKey+zotero.swift /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsKey.swift /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsService.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/DeleteJot/DeleteJotCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/DeleteJot/DeleteJotCoordinatorFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/DeleteJot/DeleteJotRepository.swift /Volumes/ssd/Documents/dev/jottre/Sources/DesignTokens.swift /Volumes/ssd/Documents/dev/jottre/Sources/DeviceService.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/AppDelegate.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile AppDelegate.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JottreDiagnostics.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JottreDiagnostics.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/ApplicationService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile ApplicationService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/Array+safeIndex.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile Array+safeIndex.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/AsyncSequence+toAsyncThrowingStream.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile AsyncSequence+toAsyncThrowingStream.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/BundleService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile BundleService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotFilePreview/CachedJotFilePreviewImageService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile CachedJotFilePreviewImageService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/CanvasTouchRouting.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile CanvasTouchRouting.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/Coordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile Coordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsContinuationStorage.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DefaultsContinuationStorage.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DefaultsKey+userInterfaceStyle.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DefaultsKey+userInterfaceStyle.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsKey+zotero.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DefaultsKey+zotero.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsKey.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DefaultsKey.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Defaults/DefaultsService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DefaultsService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/DeleteJot/DeleteJotCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DeleteJotCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/DeleteJot/DeleteJotCoordinatorFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DeleteJotCoordinatorFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/DeleteJot/DeleteJotRepository.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DeleteJotRepository.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/DesignTokens.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DesignTokens.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/DeviceService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile DeviceService.swift
+
+SwiftCompile normal arm64 Compiling\ PageCell.swift,\ PageCellAction.swift,\ PageCellItem+jotConflict.swift,\ PageCellItem+pageHeader.swift,\ PageCellItem+settingsDropdown.swift,\ PageCellItem+settingsExternalLink.swift,\ PageCellItem+settingsInfo.swift,\ PageCellItem+settingsToggle.swift,\ PageCellItem.swift,\ PageCellSizingStrategy.swift,\ PageCellViewModel.swift,\ PageHeaderCell.swift,\ PageHeaderViewModel.swift,\ PageNavigationItem.swift,\ PageNavigationSymbolBarButtonItemFactory.swift,\ PageNavigationTextBarButtonItemFactory.swift,\ PageViewController.swift,\ PageViewModel.swift,\ PencilStrokeShapeSnapper.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellAction.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/PageCellItem+jotConflict.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageHeader/PageCellItem+pageHeader.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/PageCellItem+settingsDropdown.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/PageCellItem+settingsExternalLink.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/PageCellItem+settingsInfo.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/PageCellItem+settingsToggle.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellItem.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellSizingStrategy.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageHeader/PageHeaderCell.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageHeader/PageHeaderViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageNavigationItem.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageNavigationSymbolBarButtonItemFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageNavigationTextBarButtonItemFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageViewController.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageViewModel.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/PencilStrokeShapeSnapper.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCell.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellAction.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellAction.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotConflictPage/JotConflictCell/PageCellItem+jotConflict.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellItem+jotConflict.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageHeader/PageCellItem+pageHeader.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellItem+pageHeader.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/DropDownCell/PageCellItem+settingsDropdown.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellItem+settingsDropdown.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ExternalLinkCell/PageCellItem+settingsExternalLink.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellItem+settingsExternalLink.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/InfoCell/PageCellItem+settingsInfo.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellItem+settingsInfo.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/ToggleCell/PageCellItem+settingsToggle.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellItem+settingsToggle.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellItem.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellItem.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellSizingStrategy.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellSizingStrategy.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/Cell/PageCellViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCellViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageHeader/PageHeaderCell.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageHeaderCell.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageHeader/PageHeaderViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageHeaderViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageNavigationItem.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageNavigationItem.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageNavigationSymbolBarButtonItemFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageNavigationSymbolBarButtonItemFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageNavigationTextBarButtonItemFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageNavigationTextBarButtonItemFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageViewController.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageViewController.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageViewModel.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageViewModel.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/PencilStrokeShapeSnapper.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PencilStrokeShapeSnapper.swift
+
+SwiftCompile normal arm64 Compiling\ JotMenuConfiguration.swift,\ JotMenuConfigurationFactory.swift,\ JotPDFPageCanvasOverlay.swift,\ JotPageCanvasCoordinateAdapter.swift,\ JotPageOverlayStore.swift,\ JotPageShapeCoordinator.swift,\ JotToolSelectionHistory.swift,\ JottreGithubURL.swift,\ KeychainCredentialStore.swift,\ L10n.swift,\ LocalFileService.swift,\ LoggerProtocol.swift,\ MacCatalystAppKitPluginService.swift,\ NSLayoutConstraint+withPriority.swift,\ Navigation.swift,\ NavigationCoordinator.swift,\ PDFAnnotationConverter.swift,\ PDFLoadService.swift,\ PageCallToActionView.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/JotMenuConfiguration.swift /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/JotMenuConfigurationFactory.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPDFPageCanvasOverlay.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPageCanvasCoordinateAdapter.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPageOverlayStore.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPageShapeCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotToolSelectionHistory.swift /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/JottreGithubURL.swift /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/KeychainCredentialStore.swift /Volumes/ssd/Documents/dev/jottre/Sources/L10n.swift /Volumes/ssd/Documents/dev/jottre/Sources/FileService/LocalFileService.swift /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/LoggerProtocol.swift /Volumes/ssd/Documents/dev/jottre/Sources/MacCatalystAppKitPluginService.swift /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/NSLayoutConstraint+withPriority.swift /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/Navigation.swift /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/NavigationCoordinator.swift /Volumes/ssd/Documents/dev/jottre/Sources/PDF/PDFAnnotationConverter.swift /Volumes/ssd/Documents/dev/jottre/Sources/PDF/PDFLoadService.swift /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageCallToActionView.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/JotMenuConfiguration.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotMenuConfiguration.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/JotsPage/JotMenuConfigurationFactory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotMenuConfigurationFactory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPDFPageCanvasOverlay.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotPDFPageCanvasOverlay.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPageCanvasCoordinateAdapter.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotPageCanvasCoordinateAdapter.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPageOverlayStore.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotPageOverlayStore.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotPageShapeCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotPageShapeCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/EditJotPage/JotToolSelectionHistory.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JotToolSelectionHistory.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/SettingsPage/JottreGithubURL.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile JottreGithubURL.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/WebDAV/KeychainCredentialStore.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile KeychainCredentialStore.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/L10n.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile L10n.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/FileService/LocalFileService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile LocalFileService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/LoggerProtocol.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile LoggerProtocol.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/MacCatalystAppKitPluginService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile MacCatalystAppKitPluginService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Utilities/NSLayoutConstraint+withPriority.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile NSLayoutConstraint+withPriority.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/Navigation.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile Navigation.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/Navigation/NavigationCoordinator.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile NavigationCoordinator.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PDF/PDFAnnotationConverter.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PDFAnnotationConverter.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PDF/PDFLoadService.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PDFLoadService.swift
+
+SwiftCompile normal arm64 /Volumes/ssd/Documents/dev/jottre/Sources/PageViewController/PageCallToActionView.swift (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-SwiftPerFileCompile PageCallToActionView.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Jottre (in target 'Jottre' from project 'Jottre')
+
+SwiftDriver\ Compilation\ Requirements Jottre normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Jottre -Onone @/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -target arm64-apple-ios18.0 -g -module-cache-path /tmp/jottre-ipad-debug-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-ipad-debug-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -F /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -emit-localized-strings -emit-localized-strings-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-ipad-debug-derived/SDKStatCaches.noindex/iphoneos27.2-24B8118-6890c9e4970e00494a266ff652f095d9.sdkstatcache -output-file-map /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-ipad-debug-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-ipad-debug-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-generated-files.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-own-target-headers.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-project-headers.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/include -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SettingsExternalLinkCellViewModel.swift, SettingsInfoBusinessModel.swift, SettingsInfoCell.swift, SettingsInfoCellViewModel.swift, SettingsRepository.swift, SettingsToggleBusinessModel.swift, SettingsToggleCell.swift, SettingsToggleCellViewModel.swift, SettingsViewControllerFactory.swift, SettingsViewModel.swift, ShareJotCoordinator.swift, ShareJotCoordinatorFactory.swift, ShareJotRepository.swift, TemporaryFileWorkspace.swift, TrashJotInfo.swift, TrashService.swift, UIColor+adaptiveBlackWhite.swift, UIFont+systemStyle.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PageCell.swift, PageCellAction.swift, PageCellItem+jotConflict.swift, PageCellItem+pageHeader.swift, PageCellItem+settingsDropdown.swift, PageCellItem+settingsExternalLink.swift, PageCellItem+settingsInfo.swift, PageCellItem+settingsToggle.swift, PageCellItem.swift, PageCellSizingStrategy.swift, PageCellViewModel.swift, PageHeaderCell.swift, PageHeaderViewModel.swift, PageNavigationItem.swift, PageNavigationSymbolBarButtonItemFactory.swift, PageNavigationTextBarButtonItemFactory.swift, PageViewController.swift, PageViewModel.swift, PencilStrokeShapeSnapper.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, JottreDiagnostics.swift, ApplicationService.swift, Array+safeIndex.swift, AsyncSequence+toAsyncThrowingStream.swift, BundleService.swift, CachedJotFilePreviewImageService.swift, CanvasTouchRouting.swift, Coordinator.swift, DefaultsContinuationStorage.swift, DefaultsKey+userInterfaceStyle.swift, DefaultsKey+zotero.swift, DefaultsKey.swift, DefaultsService.swift, DeleteJotCoordinator.swift, DeleteJotCoordinatorFactory.swift, DeleteJotRepository.swift, DesignTokens.swift, DeviceService.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriverJobDiscovery normal arm64 Compiling RenameJotCoordinator.swift, RenameJotCoordinatorFactory.swift, RenameJotRepository.swift, RevealFileCoordinator.swift, RevealFileCoordinatorFactory.swift, RevealFileURL.swift, SceneCoordinator.swift, SceneDelegate.swift, SceneLaunchPolicy.swift, ScribbleEraseProcessor.swift, SettingsCell.swift, SettingsCoordinator.swift, SettingsCoordinatorFactory.swift, SettingsDropdownBusinessModel.swift, SettingsDropdownCell.swift, SettingsDropdownCellViewModel.swift, SettingsExternalLinkBusinessModel.swift, SettingsExternalLinkCell.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriverJobDiscovery normal arm64 Compiling JotConflictBusinessModel.swift, JotConflictCell.swift, JotConflictCellViewModel.swift, JotConflictCoordinator.swift, JotConflictCoordinatorFactory.swift, JotConflictRepository.swift, JotConflictResult.swift, JotConflictViewControllerFactory.swift, JotConflictViewModel.swift, JotDrawingLayerPartition.swift, JotEditorDrawingState.swift, JotEditorGestureCoordinator.swift, JotFile.swift, JotFileConflictService.swift, JotFilePreviewImageService.swift, JotFilePreviewImageServiceProtocol.swift, JotFileService.swift, JotFileVersion.swift, JotHybridPDFBuilder.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftMergeGeneratedHeaders /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/Jottre-Swift.h /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-Swift.h (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-swiftHeaderTool -arch arm64 /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-Swift.h -o /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/Jottre-Swift.h
+
+Copy /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/arm64-apple-ios.swiftmodule /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/arm64-apple-ios.swiftdoc /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftdoc (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftdoc /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/arm64-apple-ios.abi.json /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.abi.json (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.abi.json /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftsourceinfo (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftsourceinfo /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling JotMenuConfiguration.swift, JotMenuConfigurationFactory.swift, JotPDFPageCanvasOverlay.swift, JotPageCanvasCoordinateAdapter.swift, JotPageOverlayStore.swift, JotPageShapeCoordinator.swift, JotToolSelectionHistory.swift, JottreGithubURL.swift, KeychainCredentialStore.swift, L10n.swift, LocalFileService.swift, LoggerProtocol.swift, MacCatalystAppKitPluginService.swift, NSLayoutConstraint+withPriority.swift, Navigation.swift, NavigationCoordinator.swift, PDFAnnotationConverter.swift, PDFLoadService.swift, PageCallToActionView.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditJotCoordinator.swift, EditJotCoordinatorFactory.swift, EditJotRepository.swift, EditJotURL.swift, EditJotViewController.swift, EditJotViewControllerFactory.swift, EditJotViewModel.swift, EditorInkPerformance.swift, EditorInteractionFixture.swift, EndpointHoldDetector.swift, ExternalFileImportService.swift, FileAccessCoordinator.swift, FileConflictService.swift, FileServiceProtocol.swift, HybridPDFManager.swift, InfoAlertCoordinator.swift, Jot.swift, JotCanvasRenderGeometry.swift, JotCanvasZoomCoordinator.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriverJobDiscovery normal arm64 Compiling UIMenu+makeJotMenuConfiguration.swift, UITraitCollection+hasRenderingChange.swift, URLConvertible.swift, WebDAVService.swift, ZoteroAPIClient.swift, ZoteroAccountSettingsView.swift, ZoteroApplicationServices.swift, ZoteroCacheStore.swift, ZoteroRecoveryBackup.swift, ZoteroLocalJotBaseline.swift, ZoteroConflictResolverView.swift, ZoteroDocumentSyncService.swift, ZoteroLibrarySorting.swift, ZoteroLibraryView.swift, ZoteroSyncEngine.swift, ZoteroSyncService.swift, GeneratedAssetSymbols.swift, GeneratedStringSymbols_Localizable.swift (in target 'Jottre' from project 'Jottre')
+
+SwiftDriver\ Compilation Jottre normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Jottre -Onone @/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -target arm64-apple-ios18.0 -g -module-cache-path /tmp/jottre-ipad-debug-derived/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/jottre-ipad-debug-derived/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -F /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -emit-localized-strings -emit-localized-strings-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/jottre-ipad-debug-derived/SDKStatCaches.noindex/iphoneos27.2-24B8118-6890c9e4970e00494a266ff652f095d9.sdkstatcache -output-file-map /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/jottre-ipad-debug-derived/ModuleCache.noindex -sdk-module-cache-path /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/jottre-ipad-debug-derived/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-generated-files.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-own-target-headers.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-project-headers.hmap -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/include -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources-normal/arm64 -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources/arm64 -Xcc -I/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre-Swift.h -working-directory /Volumes/ssd/Documents/dev/jottre -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre.debug.dylib normal (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -L/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -F/tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -F/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -filelist /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.LinkFileList -install_name @rpath/Jottre.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-ExecutorLinkFileList-normal-arm64.txt (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    construct-stub-executor-link-file-list /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Jottre' from project 'Jottre')
+
+Ld /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre normal (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -F/tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre-ExecutorLinkFileList-normal-arm64.txt /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre
+
+ExtractAppIntentsMetadata (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Jottre --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.edenkim.jottre --output /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app --target-triple arm64-apple-ios18.0 --binary-file /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre --dependency-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre_dependency_info.dat --stringsdata-file /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftFileList --metadata-file-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.DependencyMetadataFileList --static-metadata-file-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Objects-normal/arm64/Jottre.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-14 17:47:47.250 appintentsmetadataprocessor[56591:6661949] Starting App Intents metadata extraction
+2026-11-14 17:47:47.264 appintentsmetadataprocessor[56591:6661949] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-swiftStdLibTool --copy --verbose --sign 003BF0D2E72A64E873FEA8055E670D1E405F4E65 --scan-executable /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre.debug.dylib --scan-folder /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Frameworks --scan-folder /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/PlugIns --scan-folder /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/SystemExtensions --scan-folder /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Extensions --platform iphoneos --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Info.plist --temp-dir-path /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/ssu --bundle-id com.edenkim.jottre --product-path /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app --extracted-metadata-path /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Metadata.appintents --metadata-file-list /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.DependencyMetadataFileList --source-file /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Info.plist --archive-ssu-assets
+2026-11-14 17:47:47.311 appintentsnltrainingprocessor[56592:6661951] Parsing options for appintentsnltrainingprocessor
+2026-11-14 17:47:47.312 appintentsnltrainingprocessor[56592:6661951] Starting AppIntents SSU YAML Generation
+2026-11-14 17:47:47.314 appintentsnltrainingprocessor[56592:6661951] No AppShortcuts found - Skipping.
+
+CodeSign /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre.debug.dylib (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Apple Development: edenkim9741@gmail.com (9BGHD4QK9B)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.edenkim.jottre"
+                          (fc543017-40af-48c9-a0cc-5bcb9c82a0d3)
+    
+    /usr/bin/codesign --force --sign 003BF0D2E72A64E873FEA8055E670D1E405F4E65 -o runtime --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/Jottre.debug.dylib
+
+CodeSign /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/__preview.dylib (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Apple Development: edenkim9741@gmail.com (9BGHD4QK9B)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.edenkim.jottre"
+                          (fc543017-40af-48c9-a0cc-5bcb9c82a0d3)
+    
+    /usr/bin/codesign --force --sign 003BF0D2E72A64E873FEA8055E670D1E405F4E65 -o runtime --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app/__preview.dylib
+
+CodeSign /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    
+    Signing Identity:     "Apple Development: edenkim9741@gmail.com (9BGHD4QK9B)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.edenkim.jottre"
+                          (fc543017-40af-48c9-a0cc-5bcb9c82a0d3)
+    
+    /usr/bin/codesign --force --sign 003BF0D2E72A64E873FEA8055E670D1E405F4E65 -o runtime --entitlements /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/Jottre.build/Debug-iphoneos/Jottre.build/Jottre.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app
+
+RegisterExecutionPolicyException /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-RegisterExecutionPolicyException /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app
+
+Validate /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    builtin-validationUtility /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app (in target 'Jottre' from project 'Jottre')
+    cd /Volumes/ssd/Documents/dev/jottre
+    /usr/bin/touch -c /tmp/jottre-ipad-debug-derived/Build/Products/Debug-iphoneos/Jottre.app
+
+PruneExplicitPrecompiledModules /tmp/jottre-ipad-debug-derived/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/jottre-ipad-debug-derived/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+

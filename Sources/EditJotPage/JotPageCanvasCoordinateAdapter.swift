@@ -21,6 +21,23 @@ enum JotPageCanvasCoordinateAdapter {
         normalizedPageSize: CGSize,
         pageSpacing: CGFloat
     ) -> PKDrawing {
+        let strokes = drawing.strokes.enumerated().compactMap { index, stroke in
+            let owner = pageIndices.indices.contains(index) ? pageIndices[index] : 0
+            return owner == pageIndex ? stroke : nil
+        }
+        return localDrawing(
+            pageStrokes: strokes, pageIndex: pageIndex, overlaySize: overlaySize,
+            normalizedPageSize: normalizedPageSize, pageSpacing: pageSpacing
+        )
+    }
+
+    static func localDrawing(
+        pageStrokes: [PKStroke],
+        pageIndex: Int,
+        overlaySize: CGSize,
+        normalizedPageSize: CGSize,
+        pageSpacing: CGFloat
+    ) -> PKDrawing {
         guard overlaySize.width > 0, overlaySize.height > 0,
               normalizedPageSize.width > 0, normalizedPageSize.height > 0 else { return PKDrawing() }
         let sx = overlaySize.width / normalizedPageSize.width
@@ -28,11 +45,40 @@ enum JotPageCanvasCoordinateAdapter {
         let pageStride = normalizedPageSize.height + pageSpacing
         let top = CGFloat(pageIndex) * pageStride
         let transform = CGAffineTransform(a: sx, b: 0, c: 0, d: sy, tx: 0, ty: -top * sy)
-        return PKDrawing(strokes: drawing.strokes.enumerated().compactMap { index, stroke in
-            let owner = pageIndices.indices.contains(index) ? pageIndices[index] : 0
-            guard owner == pageIndex else { return nil }
-            return mappedStroke(stroke, using: transform)
-        })
+        return PKDrawing(strokes: pageStrokes.map { mappedStroke($0, using: transform) })
+    }
+
+    struct DocumentConversion {
+        fileprivate let localStrokes: [PKStroke]
+        fileprivate let convertedStrokes: [PKStroke]
+        fileprivate let transform: CGAffineTransform
+    }
+
+    static func documentConversion(
+        from drawing: PKDrawing,
+        pageIndex: Int,
+        overlaySize: CGSize,
+        normalizedPageSize: CGSize,
+        pageSpacing: CGFloat,
+        previous: DocumentConversion?,
+        onStrokeMapped: ((JotStrokeCoordinateTransformSample) -> Void)? = nil
+    ) -> (drawing: PKDrawing, conversion: DocumentConversion?) {
+        guard let transform = documentTransform(
+            pageIndex: pageIndex, overlaySize: overlaySize,
+            normalizedPageSize: normalizedPageSize, pageSpacing: pageSpacing
+        ) else { return (PKDrawing(), nil) }
+        let strokes = drawing.strokes
+        let reusable = previous.flatMap { $0.transform == transform ? $0 : nil }
+        let mapped = strokes.enumerated().map { index, stroke in
+            if let reusable, reusable.localStrokes.indices.contains(index),
+               JotEditorDrawingState.strokeMatches(reusable.localStrokes[index], stroke) {
+                return reusable.convertedStrokes[index]
+            }
+            return mappedStroke(stroke, using: transform, onMapped: onStrokeMapped)
+        }
+        return (PKDrawing(strokes: mapped), DocumentConversion(
+            localStrokes: strokes, convertedStrokes: mapped, transform: transform
+        ))
     }
 
     static func documentDrawing(
@@ -43,16 +89,22 @@ enum JotPageCanvasCoordinateAdapter {
         pageSpacing: CGFloat,
         onStrokeMapped: ((JotStrokeCoordinateTransformSample) -> Void)? = nil
     ) -> PKDrawing {
-        guard overlaySize.width > 0, overlaySize.height > 0,
-              normalizedPageSize.width > 0, normalizedPageSize.height > 0 else { return PKDrawing() }
+        documentConversion(
+            from: localDrawing, pageIndex: pageIndex, overlaySize: overlaySize,
+            normalizedPageSize: normalizedPageSize, pageSpacing: pageSpacing, previous: nil,
+            onStrokeMapped: onStrokeMapped
+        ).drawing
+    }
+
+    private static func documentTransform(
+        pageIndex: Int, overlaySize: CGSize, normalizedPageSize: CGSize, pageSpacing: CGFloat
+    ) -> CGAffineTransform? {
+        guard [overlaySize.width, overlaySize.height, normalizedPageSize.width, normalizedPageSize.height]
+            .allSatisfy({ $0.isFinite && $0 > 0 }) else { return nil }
         let sx = normalizedPageSize.width / overlaySize.width
         let sy = normalizedPageSize.height / overlaySize.height
-        let pageStride = normalizedPageSize.height + pageSpacing
-        let top = CGFloat(pageIndex) * pageStride
-        let transform = CGAffineTransform(a: sx, b: 0, c: 0, d: sy, tx: 0, ty: top)
-        return PKDrawing(strokes: localDrawing.strokes.map { stroke in
-            mappedStroke(stroke, using: transform, onMapped: onStrokeMapped)
-        })
+        let top = CGFloat(pageIndex) * (normalizedPageSize.height + pageSpacing)
+        return CGAffineTransform(a: sx, b: 0, c: 0, d: sy, tx: 0, ty: top)
     }
 
     private static func mappedStroke(

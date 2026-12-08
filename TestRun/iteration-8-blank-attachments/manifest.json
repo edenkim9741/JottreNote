@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "30D3DBD8-C0A9-40BF-9289-26C9B70B5A2C",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-14 at 17.59.54",
+        "timestamp" : 1794646794.71
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "F3563F8D-4B07-414C-A297-81237EF14269",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 17.59.55",
+        "timestamp" : 1794646795.343
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "47AFB12B-B87C-489D-ABC4-10FCA332D65E.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-14 at 17.59.40.mp4",
+        "timestamp" : 1794646780.236
+      }
+    ],
+    "testIdentifier" : "EditorInteractionUITests/testBlankNoteKeepsPencilKitDrawingAndSuppressesRepeatedFingerEditMenus()",
+    "testIdentifierURL" : "test://com.apple.xcode/Jottre/JottreInteractionUITests/EditorInteractionUITests/testBlankNoteKeepsPencilKitDrawingAndSuppressesRepeatedFingerEditMenus"
+  }
+]

@@ -5,7 +5,10 @@ import UIKit
 enum JotHybridPDFBuilder {
 
     static func buildHybridPDF(jot: Jot, dirtyPageIndices: Set<Int>? = nil) throws -> Data {
-        let drawing = try PKDrawing(data: jot.drawing)
+        try buildHybridPDF(jot: jot, drawing: PKDrawing(data: jot.drawing), dirtyPageIndices: dirtyPageIndices)
+    }
+
+    static func buildHybridPDF(jot: Jot, drawing: PKDrawing, dirtyPageIndices: Set<Int>? = nil) throws -> Data {
         let basePDF = try jot.pdfData.map(HybridPDFManager.pdfData(in:)) ?? makeRuledPDF(
             pageSize: CGSize(width: jot.width, height: jot.width * (4.0 / 3.0)),
             pageCount: max(1, jot.extraPages + 1)
@@ -14,7 +17,7 @@ enum JotHybridPDFBuilder {
         let canvasPageSize = CGSize(width: jot.width, height: jot.width * aspectRatio)
         let embeddedJot = Jot(
             version: jot.version,
-            drawing: drawing.dataRepresentation(),
+            drawing: jot.drawing,
             width: jot.width,
             pdfData: nil,
             extraPages: jot.extraPages,

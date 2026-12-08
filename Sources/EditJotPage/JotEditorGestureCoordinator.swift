@@ -715,6 +715,28 @@ final class JotPDFView: PDFView {
 }
 
 final class JotCanvasView: PKCanvasView {
+    private var pencilContacts: Set<ObjectIdentifier> = []
+    var onPencilContactChanged: ((Bool) -> Void)?
+    var onDrawingGestureTerminated: ((UIGestureRecognizer.State) -> Void)?
+
+    func observeEditingGesture() {
+        drawingGestureRecognizer.removeTarget(self, action: #selector(drawingGestureChanged(_:)))
+        drawingGestureRecognizer.addTarget(self, action: #selector(drawingGestureChanged(_:)))
+    }
+
+    @objc private func drawingGestureChanged(_ recognizer: UIGestureRecognizer) {
+        switch recognizer.state {
+        case .cancelled, .failed:
+            pencilContacts.removeAll()
+            onDrawingGestureTerminated?(recognizer.state)
+        case .ended:
+            onDrawingGestureTerminated?(.ended)
+        default: break
+        }
+    }
+
+    func resetPencilContacts() { pencilContacts.removeAll() }
+
 #if DEBUG
     private(set) var diagnosticTouchStartInWindow: CGPoint?
     private(set) var diagnosticTouchEndInWindow: CGPoint?
@@ -728,8 +750,13 @@ final class JotCanvasView: PKCanvasView {
         diagnosticTouchStartType = nil
         diagnosticTouchEndType = nil
     }
+#endif
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        let wasEmpty = pencilContacts.isEmpty
+        for touch in touches where touch.type == .pencil { pencilContacts.insert(ObjectIdentifier(touch)) }
+        if wasEmpty && !pencilContacts.isEmpty { onPencilContactChanged?(true) }
+#if DEBUG
         if let touch = touches.first, let window {
             diagnosticTouchStartInWindow = touch.location(in: window)
             diagnosticTouchEndInWindow = diagnosticTouchStartInWindow
@@ -737,9 +764,11 @@ final class JotCanvasView: PKCanvasView {
             diagnosticTouchEndType = diagnosticTouchStartType
             diagnosticStrokeCountAtTouchStart = drawing.strokes.count
         }
+#endif
         super.touchesBegan(touches, with: event)
     }
 
+#if DEBUG
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         if let touch = touches.first, let window {
             diagnosticTouchEndInWindow = touch.location(in: window)
@@ -747,15 +776,29 @@ final class JotCanvasView: PKCanvasView {
         }
         super.touchesMoved(touches, with: event)
     }
+#endif
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+#if DEBUG
         if let touch = touches.first, let window {
             diagnosticTouchEndInWindow = touch.location(in: window)
             diagnosticTouchEndType = String(describing: touch.type)
         }
-        super.touchesEnded(touches, with: event)
-    }
 #endif
+        super.touchesEnded(touches, with: event)
+        endPencilContacts(touches)
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesCancelled(touches, with: event)
+        endPencilContacts(touches)
+    }
+
+    private func endPencilContacts(_ touches: Set<UITouch>) {
+        guard !pencilContacts.isEmpty else { return }
+        for touch in touches { pencilContacts.remove(ObjectIdentifier(touch)) }
+        if pencilContacts.isEmpty { onPencilContactChanged?(false) }
+    }
 
     var firstResponderInHierarchy: UIResponder? {
         func firstResponder(in view: UIView) -> UIResponder? {

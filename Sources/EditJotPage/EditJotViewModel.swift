@@ -44,12 +44,6 @@ final class EditJotViewModel {
         let pageIndex: Int
     }
 
-    private struct StrokePageSignature: Equatable {
-        let pageIndex: Int
-        let bounds: CGRect
-        let pointCount: Int
-    }
-
     enum Background: Sendable {
         case ruled(extraPages: Int)
         case pdf(data: Data, extraPages: Int, insertedPageSlots: [Int])
@@ -111,23 +105,50 @@ final class EditJotViewModel {
     private let loadingProgressContinuation: AsyncStream<Double?>.Continuation
 
     private var loadingTask: Task<Void, Never>?
-    private var persistenceRevision = UInt64.zero
+    let activity = JotEditorActivityCoordinator()
+    var onPersistenceActivityChanged: (() -> Void)?
+    var onFlushCanvas: (() -> Void)?
+    private var idleSaveTask: Task<Void, Never>?
+    private var idleSaveDeadline: ContinuousClock.Instant?
+    private var automaticPersistenceEnabled = true
+    private var latestEditRevision: UInt64 = 0
+    private var lastSuccessfulLocalRevision: UInt64 = 0
+    private var lastPreparedSyncRevision: UInt64 = 0
+    private var dirtySince: ContinuousClock.Instant?
+    private var retryAfter: ContinuousClock.Instant?
     private var isPersistenceReady = false
-    private var isDirty = false
+    private var isDirty: Bool { latestEditRevision > lastSuccessfulLocalRevision }
+    private var persistenceRequests = 0
+    var isPersisting: Bool { persistenceRequests > 0 }
     private let persistenceWriter: EditJotPersistenceWriter
+    private var pdfBaselineGeneration: UInt64 = 0
+    private var savedPDFBaseline: Data?
 
     var currentPdfData: Data?
     private var currentZoteroItemKey: String?
     private var currentZoteroFileName: String?
     var currentExtraPages: Int = 0
     var currentPdfInsertedPageSlots: [Int] = []
-    var currentDrawing: PKDrawing = PKDrawing()
-    var previousDrawing: PKDrawing = PKDrawing()
+    private var pendingPageDrawing: JotEditorDrawingState?
+    private var storedDrawing = PKDrawing()
+    private var storedPreviousDrawing = PKDrawing()
+    private var storedPageIndices: [Int] = []
+    var currentDrawing: PKDrawing {
+        get { materializePageDrawing(); return storedDrawing }
+        set { materializePageDrawing(); storedDrawing = newValue }
+    }
+    var previousDrawing: PKDrawing {
+        get { materializePageDrawing(); return storedPreviousDrawing }
+        set { materializePageDrawing(); storedPreviousDrawing = newValue }
+    }
     var currentWidth: CGFloat = Jot.defaultWidth
-    // Per-stroke page indices aligned with `currentDrawing.strokes`.
-    // Each entry records the logical page index the stroke was created on.
-    var currentStrokePageIndices: [Int] = []
-    private(set) var dirtyPageIndices: Set<Int> = []
+    // These are always aligned with the materialized Drawing.
+    var currentStrokePageIndices: [Int] {
+        get { materializePageDrawing(); return storedPageIndices }
+        set { materializePageDrawing(); storedPageIndices = newValue }
+    }
+    private var dirtyPages: [Int: UInt64] = [:]
+    var dirtyPageIndices: Set<Int> { Set(dirtyPages.keys) }
     private(set) var trashedPages: [TrashedPage] = []
     private var cachedPDFPageAspectRatio: CGFloat?
     private var cachedPDFPageCount: Int?
@@ -248,33 +269,48 @@ final class EditJotViewModel {
         isEditingContinuation.yield(!isEditing)
     }
 
+    func materializePageDrawing() {
+        guard let state = pendingPageDrawing else { return }
+        pendingPageDrawing = nil
+        storedDrawing = state.committedDrawing
+        storedPreviousDrawing = storedDrawing
+        storedPageIndices = state.committedStrokePageIndices
+    }
+
+    func didChangePageDrawing(_ state: JotEditorDrawingState, pageIndex: Int) {
+        guard isPersistenceReady else { return }
+        pendingPageDrawing = state
+        schedulePersistence(changedPages: [pageIndex])
+    }
+
     func didChangeDrawing(
         _ drawing: PKDrawing,
         strokePageIndices: [Int]? = nil,
         detectsScribbleErase: Bool = true,
-        changedPageIndices: Set<Int> = []
+        changedPageIndices: Set<Int> = [],
+        scribbleAddedStrokes: [PKStroke]? = nil
     ) {
         guard isPersistenceReady else { return }
         let prev = previousDrawing
         let priorIndices = currentStrokePageIndices
-        dirtyPageIndices.formUnion(changedPageIndices)
-        dirtyPageIndices.formUnion(changedPages(
-            from: prev,
-            oldPageIndices: priorIndices,
-            to: drawing,
-            newPageIndices: strokePageIndices ?? []
-        ))
+        let changed = changedPageIndices.isEmpty ? changedPages(
+            from: prev, oldPageIndices: priorIndices, to: drawing, newPageIndices: strokePageIndices ?? []
+        ) : changedPageIndices
+        guard !changed.isEmpty else { return }
         previousDrawing = drawing
 
         if detectsScribbleErase,
-            let result = ScribbleEraseProcessor.process(newDrawing: drawing, previousDrawing: prev)
+            let result = ScribbleEraseProcessor.process(
+                newDrawing: drawing, previousDrawing: prev, addedStrokes: scribbleAddedStrokes
+            )
         {
             let processed = result.processedDrawing
             previousDrawing = processed
             currentDrawing = processed
             currentStrokePageIndices = self.strokePageIndices(
                 after: result,
-                previousDrawing: prev
+                previousDrawing: prev,
+                addedPage: scribbleAddedStrokes != nil ? changedPageIndices.first : nil
             )
             let scribblePageIndices: [Int]
             if let strokePageIndices, strokePageIndices.count == drawing.strokes.count {
@@ -285,7 +321,9 @@ final class EditJotViewModel {
                 scribblePageIndices = indices
             }
             let scribblePageIndex: Int
-            if scribblePageIndices.count > prev.strokes.count {
+            if let page = changedPageIndices.first, scribbleAddedStrokes != nil {
+                scribblePageIndex = page
+            } else if scribblePageIndices.count > prev.strokes.count {
                 scribblePageIndex = scribblePageIndices[prev.strokes.count]
             } else {
                 scribblePageIndex = changedPageIndices.sorted().first
@@ -299,12 +337,10 @@ final class EditJotViewModel {
             )
             EditorInteractionFixture.didRecognizeScribble()
             #endif
-            dirtyPageIndices.formUnion(changedPages(
-                from: prev,
-                oldPageIndices: priorIndices,
-                to: processed,
-                newPageIndices: currentStrokePageIndices
+            let affectedPages = changed.union(changedPages(
+                from: prev, oldPageIndices: priorIndices, to: processed, newPageIndices: currentStrokePageIndices
             ))
+            schedulePersistence(changedPages: affectedPages)
             onScribbleErase?(
                 ScribbleEraseEvent(
                     previousDrawing: Drawing(
@@ -325,16 +361,13 @@ final class EditJotViewModel {
                     pageIndex: scribblePageIndex
                 )
             )
-            schedulePersistence()
             return
         }
 
         currentDrawing = drawing
 
         if let strokePageIndices, strokePageIndices.count == drawing.strokes.count {
-            currentStrokePageIndices = strokePageIndices.map {
-                min(max(0, $0), Self.maximumPageCount - 1)
-            }
+            currentStrokePageIndices = normalizedStrokePageIndices(strokePageIndices, for: drawing)
         } else if drawing.strokes.count != currentStrokePageIndices.count {
             if drawing.strokes.count > currentStrokePageIndices.count {
                 for idx in currentStrokePageIndices.count..<drawing.strokes.count {
@@ -345,7 +378,7 @@ final class EditJotViewModel {
             }
         }
 
-        schedulePersistence()
+        schedulePersistence(changedPages: changed)
     }
 
     func didTapBackButton() {
@@ -426,6 +459,7 @@ extension EditJotViewModel {
 
     func importPDF(data: Data) {
         guard isPersistenceReady else { return }
+        onFlushCanvas?()
         currentPdfData = data
         cacheCurrentPDFMetadata()
         guard cachedPDFPageCount != nil else {
@@ -445,13 +479,14 @@ extension EditJotViewModel {
             : []
         yieldBackground()
 
-        persistCurrentContent()
+        persistCurrentContent(structureChanged: true)
     }
 
     func addPage() { addPage(afterPageIndex: nil) }
 
     func addPage(afterPageIndex: Int?) {
         guard isPersistenceReady else { return }
+        onFlushCanvas?()
         let pageHeight = normalizedPageHeight()
         let pageStride = pageHeight + JotPageLayout.pageSpacing
         let totalPages = logicalPageCount()
@@ -500,7 +535,7 @@ extension EditJotViewModel {
         }
 
         yieldBackground()
-        persistCurrentContent()
+        persistCurrentContent(structureChanged: true)
     }
 
     func promptDeletePage() {
@@ -536,24 +571,26 @@ extension EditJotViewModel {
     /// page regardless of their current render position.
     func deleteInkObjects(onPage page: Int) {
         guard isPersistenceReady else { return }
-        guard !currentDrawing.strokes.isEmpty else { return }
+        onFlushCanvas?()
+        let strokes = currentDrawing.strokes
+        guard !strokes.isEmpty else { return }
 
         var newStrokes: [PKStroke] = []
         var newIndices: [Int] = []
-        newStrokes.reserveCapacity(currentDrawing.strokes.count)
-        newIndices.reserveCapacity(currentDrawing.strokes.count)
-        for (idx, stroke) in currentDrawing.strokes.enumerated() {
+        newStrokes.reserveCapacity(strokes.count)
+        newIndices.reserveCapacity(strokes.count)
+        for (idx, stroke) in strokes.enumerated() {
             let pageIndex = resolvedPageIndex(for: stroke, at: idx)
             guard pageIndex != page else { continue }
             newStrokes.append(stroke)
             newIndices.append(pageIndex)
         }
 
+        guard newStrokes.count != strokes.count else { return }
         let newDrawing = PKDrawing(strokes: newStrokes)
         currentDrawing = newDrawing
         previousDrawing = newDrawing
         currentStrokePageIndices = newIndices
-        dirtyPageIndices.insert(page)
         drawingContinuation.yield(
             Drawing(
                 value: newDrawing,
@@ -561,7 +598,7 @@ extension EditJotViewModel {
                 strokePageIndices: newIndices
             )
         )
-        persistCurrentContent()
+        persistCurrentContent(changedPages: [page])
     }
 
     func deleteInkObjectsForVisiblePage() {
@@ -571,6 +608,7 @@ extension EditJotViewModel {
 
     func deleteExtraPage(at index: Int?) {
         guard isPersistenceReady else { return }
+        onFlushCanvas?()
         let totalPages = logicalPageCount()
         guard totalPages > 1 else { return }
 
@@ -619,13 +657,14 @@ extension EditJotViewModel {
             )
         )
         yieldBackground()
-        persistCurrentContent()
+        persistCurrentContent(structureChanged: true)
     }
 
     @discardableResult
     func restoreTrashedPage(id: UUID) -> Bool {
         guard isPersistenceReady,
               let trashedPage = trashedPages.first(where: { $0.id == id }) else { return false }
+        onFlushCanvas?()
         let pageHeight = normalizedPageHeight()
         let pageStride = pageHeight + JotPageLayout.pageSpacing
         let pageSize = CGSize(width: currentWidth, height: pageHeight)
@@ -654,7 +693,7 @@ extension EditJotViewModel {
                 Drawing(value: currentDrawing, width: currentWidth, strokePageIndices: currentStrokePageIndices)
             )
             yieldBackground()
-            persistCurrentContent()
+            persistCurrentContent(structureChanged: true)
             return true
         } catch {
             coordinator?.showInfoAlert(
@@ -741,8 +780,10 @@ extension EditJotViewModel {
         currentDrawing = layeredDrawing
         previousDrawing = layeredDrawing
         currentStrokePageIndices = layers.combinedPageIndices
-        dirtyPageIndices.removeAll()
-        isDirty = false
+        dirtyPages.removeAll()
+        lastSuccessfulLocalRevision = latestEditRevision
+        dirtySince = nil
+        invalidatePDFBaseline()
         isPersistenceReady = true
         drawingContinuation.yield(
             Drawing(
@@ -823,7 +864,8 @@ extension EditJotViewModel {
 
     fileprivate func strokePageIndices(
         after result: ScribbleEraseProcessor.Result,
-        previousDrawing: PKDrawing
+        previousDrawing: PKDrawing,
+        addedPage: Int? = nil
     ) -> [Int] {
         let previousIndices = normalizedStrokePageIndices(
             currentStrokePageIndices,
@@ -834,7 +876,7 @@ extension EditJotViewModel {
         for index in result.retainedPreviousStrokeIndices where index < previousIndices.count {
             resultIndices.append(previousIndices[index])
         }
-        resultIndices.append(contentsOf: result.retainedAddedStrokes.map(pageIndex(for:)))
+        resultIndices.append(contentsOf: result.retainedAddedStrokes.map { addedPage ?? pageIndex(for: $0) })
         return resultIndices
     }
 
@@ -862,31 +904,12 @@ extension EditJotViewModel {
         to newDrawing: PKDrawing,
         newPageIndices: [Int]
     ) -> Set<Int> {
-        func signatures(for drawing: PKDrawing, indices: [Int]) -> [UInt32: StrokePageSignature] {
-            var result: [UInt32: StrokePageSignature] = [:]
-            result.reserveCapacity(drawing.strokes.count)
-            for (index, stroke) in drawing.strokes.enumerated() {
-                let owner = indices.indices.contains(index) ? indices[index] : pageIndex(for: stroke)
-                result[stroke.randomSeed] = StrokePageSignature(
-                    pageIndex: max(0, owner),
-                    bounds: stroke.renderBounds,
-                    pointCount: stroke.path.count
-                )
-            }
-            return result
-        }
-
-        let old = signatures(for: oldDrawing, indices: oldPageIndices)
-        let new = signatures(for: newDrawing, indices: newPageIndices)
-        var changed = Set<Int>()
-        for seed in Set(old.keys).union(new.keys) {
-            let before = old[seed]
-            let after = new[seed]
-            guard before != after else { continue }
-            if let before { changed.insert(before.pageIndex) }
-            if let after { changed.insert(after.pageIndex) }
-        }
-        return changed
+        let interval = EditorInkPerformance.begin("Changed Ink Pages")
+        defer { interval.end() }
+        return JotEditorDrawingState.changedPages(
+            from: JotEditorDrawingState.groupStrokes(oldDrawing, indices: oldPageIndices, fallbackPage: pageIndex(for:)),
+            to: JotEditorDrawingState.groupStrokes(newDrawing, indices: newPageIndices, fallbackPage: pageIndex(for:))
+        )
     }
 
     fileprivate func insertionIndex(after index: Int?, totalPages: Int) -> Int {
@@ -995,48 +1018,154 @@ extension EditJotViewModel {
         }
     }
 
-    fileprivate func schedulePersistence() {
-        guard isPersistenceReady else { return }
-        isDirty = true
-        let snapshot = makePersistenceSnapshot()
-        let writer = persistenceWriter
-        Task {
-            await writer.schedule(snapshot)
-        }
+    func setInput(_ source: JotEditorActivityCoordinator.InputSource, active: Bool, canvas: ObjectIdentifier) {
+        if activity.setInput(source, active: active, canvas: canvas) { inputTransition() }
     }
 
-    fileprivate func persistCurrentContent() {
-        guard isPersistenceReady else { return }
-        isDirty = true
-        let snapshot = makePersistenceSnapshot()
-        let writer = persistenceWriter
-        let logger = logger
-        Task { [weak self] in
-            do {
-                try await writer.saveImmediately(snapshot)
-                self?.markPersisted(revision: snapshot.revision)
-            } catch {
-                logger.error("Failed to persist jot: \(error)")
+    func detachInputCanvas(_ canvas: ObjectIdentifier) {
+        if activity.detach(canvas) { inputTransition() }
+    }
+
+    private func inputTransition() {
+        jotInkDiagnostic(activity.isInputActive ? "ink.input.started" : "ink.input.ended", [
+            "saveInProgress": isPersisting
+        ])
+        if activity.isInputActive, isDirty {
+            jotInkDiagnostic("persistence.deferredWhileInputActive", ["revision": latestEditRevision])
+        }
+        onPersistenceActivityChanged?()
+        scheduleIdleSave()
+    }
+
+    func navigationChanged() {
+        activity.navigationChanged()
+        scheduleIdleSave()
+    }
+
+    func setAutomaticPersistenceEnabled(_ enabled: Bool) {
+        automaticPersistenceEnabled = enabled
+        if !enabled { activity.resetInput() }
+        onPersistenceActivityChanged?()
+        scheduleIdleSave()
+    }
+
+    private func invalidatePDFBaseline() {
+        pdfBaselineGeneration &+= 1
+        savedPDFBaseline = nil
+        activity.invalidate()
+    }
+
+    private func recordEdit(changedPages: Set<Int>) {
+        if !isDirty { dirtySince = .now }
+        latestEditRevision &+= 1
+        for page in changedPages { dirtyPages[page] = latestEditRevision }
+        activity.drawingChanged()
+        retryAfter = nil
+    }
+
+    private func schedulePersistence(changedPages: Set<Int>) {
+        recordEdit(changedPages: changedPages)
+        scheduleIdleSave()
+    }
+
+    private var eligibleSaveDeadline: ContinuousClock.Instant? {
+        guard automaticPersistenceEnabled, isPersistenceReady, isDirty, !isPersisting,
+              !activity.isInputActive, let dirtySince else { return nil }
+        let inputEnd = activity.lastInputEndedAt ?? dirtySince
+        let lastEdit = activity.lastDrawingChangedAt ?? dirtySince
+        let lastChange = max(inputEnd, lastEdit)
+        let normalDeadline = lastChange + .seconds(2)
+        // Under continuous writing, take the next quiet stroke boundary
+        // after 30s, leaving a short window for PencilKit's final callback.
+        let checkpoint = max(dirtySince + .seconds(30), lastChange + .milliseconds(120))
+        return max(min(normalDeadline, checkpoint), activity.navigationUntil ?? dirtySince, retryAfter ?? dirtySince)
+    }
+
+    private func scheduleIdleSave() {
+        let deadline = eligibleSaveDeadline
+        guard deadline != idleSaveDeadline else { return }
+        idleSaveTask?.cancel()
+        idleSaveTask = nil
+        idleSaveDeadline = deadline
+        guard let deadline else { return }
+        idleSaveTask = Task { @MainActor [weak self] in
+            do { try await ContinuousClock().sleep(until: deadline) } catch { return }
+            guard !Task.isCancelled, let self else { return }
+            idleSaveTask = nil
+            idleSaveDeadline = nil
+            guard let eligible = eligibleSaveDeadline, eligible <= .now else {
+                scheduleIdleSave()
+                return
             }
+            onFlushCanvas?()
+            guard let eligible = eligibleSaveDeadline, eligible <= .now else {
+                scheduleIdleSave()
+                return
+            }
+            let permit = activity.permit
+            let snapshot = makePersistenceSnapshot()
+            do {
+                try await save(snapshot, permit: permit)
+            } catch {
+                retryAfter = .now + .seconds(5)
+            }
+            scheduleIdleSave()
         }
     }
 
-    fileprivate func markPersisted(revision: UInt64) {
-        guard persistenceRevision == revision else { return }
-        isDirty = false
-        dirtyPageIndices.removeAll()
+    private func persistCurrentContent(structureChanged: Bool = false, changedPages: Set<Int> = []) {
+        guard isPersistenceReady else { return }
+        if structureChanged {
+            invalidatePDFBaseline()
+            dirtyPages.removeAll()
+        }
+        let pages = structureChanged ? Set(0..<logicalPageCount()) : changedPages
+        recordEdit(changedPages: pages)
+        let snapshot = makePersistenceSnapshot()
+        Task { [weak self] in
+            guard let self else { return }
+            do { try await save(snapshot) } catch { scheduleIdleSave() }
+        }
+    }
+
+    private func save(_ snapshot: EditJotPersistenceSnapshot, permit: JotIdleSavePermit? = nil) async throws {
+        persistenceRequests += 1
+        onPersistenceActivityChanged?()
+        scheduleIdleSave()
+        defer {
+            persistenceRequests -= 1
+            onPersistenceActivityChanged?()
+            scheduleIdleSave()
+        }
+        if let commit = try await persistenceWriter.commit(snapshot, permit: permit) {
+            markPersisted(commit)
+        }
+    }
+
+    private func markPersisted(_ commit: EditJotLocalCommit) {
+        guard commit.revision > lastSuccessfulLocalRevision else { return }
+        lastSuccessfulLocalRevision = commit.revision
+        dirtySince = isDirty ? .now : nil
+        if commit.result.syncPrepared { lastPreparedSyncRevision = commit.revision }
+        guard commit.baselineGeneration == pdfBaselineGeneration else { return }
+        if let baseline = commit.result.pdfBaseline {
+            savedPDFBaseline = baseline
+        } else if currentPdfData != nil {
+            // A repository that cannot return a baseline still committed
+            // locally, but PDF annotation dirt must carry forward.
+            return
+        }
+        dirtyPages = dirtyPages.filter { $0.value > commit.revision }
     }
 
     fileprivate func flushPendingChanges(presentsError: Bool = true) async -> Bool {
-        // Before loading completes there is no editor-owned state to flush.
-        // Navigation/file actions may safely operate on the untouched file.
+        onFlushCanvas?()
         guard isPersistenceReady else { return !isDirty }
-
+        defer { scheduleIdleSave() }
         while isDirty {
             let snapshot = makePersistenceSnapshot()
             do {
-                try await persistenceWriter.saveImmediately(snapshot)
-                markPersisted(revision: snapshot.revision)
+                try await save(snapshot)
             } catch {
                 logger.error("Failed to flush jot: \(error)")
                 if presentsError {
@@ -1047,6 +1176,7 @@ extension EditJotViewModel {
                 }
                 return false
             }
+            onFlushCanvas?()
         }
         return true
     }
@@ -1055,17 +1185,15 @@ extension EditJotViewModel {
 #if DEBUG
         let snapshotStarted = ProcessInfo.processInfo.systemUptime
 #endif
-        persistenceRevision += 1
+        let interval = EditorInkPerformance.begin("Persistence Snapshot")
+        defer { interval.end() }
         let content = JotContent(
             drawing: currentDrawing,
             width: currentWidth,
-            pdfData: currentPdfData,
+            pdfData: savedPDFBaseline ?? currentPdfData,
             extraPages: currentExtraPages,
             pdfInsertedPageSlots: currentPdfInsertedPageSlots,
-            strokePageIndices: normalizedStrokePageIndices(
-                currentStrokePageIndices,
-                for: currentDrawing
-            ),
+            strokePageIndices: currentStrokePageIndices,
             dirtyPageIndices: dirtyPageIndices,
             trashedPages: trashedPages,
             pdfMetadata: cachedPDFPageCount.map {
@@ -1077,8 +1205,9 @@ extension EditJotViewModel {
             zoteroItemKey: currentZoteroItemKey,
             zoteroFileName: currentZoteroFileName
         )
-        currentStrokePageIndices = content.strokePageIndices
-        let snapshot = EditJotPersistenceSnapshot(revision: persistenceRevision, content: content)
+        let snapshot = EditJotPersistenceSnapshot(
+            revision: latestEditRevision, content: content, baselineGeneration: pdfBaselineGeneration
+        )
 #if DEBUG
         let snapshotMilliseconds = max(0, ProcessInfo.processInfo.systemUptime - snapshotStarted) * 1_000
         EditorInteractionFixture.recordPersistenceSnapshot(milliseconds: snapshotMilliseconds)

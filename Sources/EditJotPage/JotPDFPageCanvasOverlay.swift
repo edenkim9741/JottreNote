@@ -32,6 +32,25 @@ final class JotPDFPageCanvasOverlay: UIView {
     private static let maximumNativeCanvasZoom: CGFloat = 64
     let canvas: PKCanvasView
     private let viewportHost = UIView()
+    private let cachedInkPresentation = UIView()
+    private let transparentViewportMask = CALayer()
+    private var presentedInk: [JotPageInkRenderCache.Entry] = []
+    private(set) var appliedInkKey: JotPageInkKey?
+    private var synchronizedDrawing: PKDrawing?
+    var documentConversion: JotPageCanvasCoordinateAdapter.DocumentConversion?
+    var hasUncommittedInk: Bool { synchronizedDrawing != canvas.drawing }
+
+    private var isDisplayingInk = false
+    private var prefersNativeInk = false
+    private var pendingNativeRender: NativeRender?
+    private var cacheDisplayedAt: TimeInterval?
+
+    private struct NativeRender {
+        let key: JotPageInkKey
+        let geometry: JotCanvasRenderGeometry
+        let viewport: CGRect
+    }
+
     private(set) var drawingSize: CGSize
     private(set) var displayScale: CGFloat = 1
     private(set) var diagnosticsPageIndex: Int?
@@ -97,6 +116,10 @@ final class JotPDFPageCanvasOverlay: UIView {
         canvas.automaticallyAdjustsScrollIndicatorInsets = false
         viewportHost.backgroundColor = .clear
         viewportHost.clipsToBounds = true
+        cachedInkPresentation.isUserInteractionEnabled = false
+        cachedInkPresentation.isAccessibilityElement = false
+        cachedInkPresentation.backgroundColor = .clear
+        addSubview(cachedInkPresentation)
         addSubview(viewportHost)
         viewportHost.addSubview(canvas)
 #if DEBUG
@@ -118,6 +141,142 @@ final class JotPDFPageCanvasOverlay: UIView {
         recordTouchHitTestIfNeeded(point, event: event, target: target)
 #endif
         return target
+    }
+
+    var visibleDrawingRect: CGRect {
+        let visible = visibleOverlayRect()
+        guard !visible.isNull, !visible.isEmpty, bounds.width > 0, bounds.height > 0 else { return .null }
+        return visible.offsetBy(dx: -bounds.minX, dy: -bounds.minY).applying(CGAffineTransform(
+            scaleX: drawingSize.width / bounds.width, y: drawingSize.height / bounds.height
+        ))
+    }
+
+    func prepareCachedInk(_ entries: [JotPageInkRenderCache.Entry], for key: JotPageInkKey) {
+        guard !prefersNativeInk, presentedInk.isEmpty || presentedInk.first?.key == key,
+              entries.first?.key == key else { return }
+        guard entries.compactMap(\.bitmap).map(ObjectIdentifier.init)
+                != presentedInk.compactMap(\.bitmap).map(ObjectIdentifier.init) else { return }
+        let wasEmpty = presentedInk.isEmpty
+        presentedInk = entries
+        updateInkLayers()
+        if wasEmpty {
+            cacheDisplayedAt = ProcessInfo.processInfo.systemUptime
+            jotInkDiagnostic("ink.presentation.cacheDisplayed", inkDetails(key))
+        }
+    }
+
+    func beginDisplayingInk() { isDisplayingInk = true }
+
+    func prepareNativeRender(for key: JotPageInkKey) {
+        // PencilKit's callback has no request ID. Never arm a second
+        // different drawing while the first callback is still outstanding.
+        if let previous = appliedInkKey, previous.drawing != key.drawing, pendingNativeRender != nil {
+            showNativeInk()
+        }
+        appliedInkKey = key
+        guard !prefersNativeInk, let geometry = appliedGeometry else { return }
+        pendingNativeRender = NativeRender(key: key, geometry: geometry, viewport: visibleDrawingRect)
+    }
+
+    func nativeInkDidFinish(for key: JotPageInkKey, drawing: @autoclosure () -> PKDrawing) {
+        guard isDisplayingInk, window != nil, let pending = pendingNativeRender,
+              pending.key == key, appliedInkKey == key, pending.geometry == appliedGeometry,
+              pending.viewport == visibleDrawingRect,
+              JotEditorDrawingState.drawingsMatch(canvas.drawing, drawing()) else { return }
+        jotInkDiagnostic("ink.presentation.nativeRenderCompleted", inkDetails(key))
+        showNativeInk()
+    }
+
+    func recordSynchronizedDrawing() { synchronizedDrawing = canvas.drawing }
+
+    func recordNativeEdit(for key: JotPageInkKey) {
+        recordSynchronizedDrawing()
+        appliedInkKey = key
+        showNativeInk()
+    }
+
+    func showNativeInk() {
+        prefersNativeInk = true
+        pendingNativeRender = nil
+        if !presentedInk.isEmpty, let key = presentedInk.first?.key {
+            var details = inkDetails(key)
+            if let cacheDisplayedAt {
+                details["transitionDuration"] = ProcessInfo.processInfo.systemUptime - cacheDisplayedAt
+            }
+            presentedInk.removeAll()
+            updateInkLayers()
+            if isDisplayingInk { jotInkDiagnostic("ink.presentation.nativeDisplayed", details) }
+        }
+        cacheDisplayedAt = nil
+    }
+
+    func endDisplayingInk() {
+        documentConversion = nil
+        isDisplayingInk = false
+        showNativeInk()
+        prefersNativeInk = false
+    }
+
+    private func inkDetails(_ key: JotPageInkKey) -> [String: Any] {
+        var details: [String: Any] = [
+            "generation": key.drawing.generation, "pageIndex": key.drawing.index,
+            "drawingRevision": key.drawing.revision
+        ]
+#if DEBUG
+        details["activeCanvasCount"] = diagnosticsActiveCanvasCount
+#endif
+        return details
+    }
+
+    private func updateInkLayers() {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        defer { CATransaction.commit() }
+        cachedInkPresentation.layer.sublayers = nil
+        guard let base = presentedInk.first?.bitmap else {
+            viewportHost.layer.mask = nil
+            return
+        }
+        cachedInkPresentation.frame = bounds
+        let transform = CGAffineTransform(
+            scaleX: bounds.width / drawingSize.width, y: bounds.height / drawingSize.height
+        )
+        let baseLayer = bitmapLayer(base, transform: transform)
+        cachedInkPresentation.layer.addSublayer(baseLayer)
+        // The two-pixel source bleed is clipped to the tile interior. Remove
+        // exactly that interior from the base layer instead of blending it twice.
+        let holes = CGMutablePath()
+        holes.addRect(baseLayer.bounds)
+        for entry in presentedInk.dropFirst() {
+            guard let bitmap = entry.bitmap, let tile = entry.tile else { continue }
+            let frame = tile.rect.intersection(base.rect).applying(transform)
+            guard !frame.isNull, !frame.isEmpty else { continue }
+            let clip = CALayer()
+            clip.frame = frame
+            clip.masksToBounds = true
+            let layer = bitmapLayer(bitmap, transform: transform)
+            layer.frame = layer.frame.offsetBy(dx: -frame.minX, dy: -frame.minY)
+            clip.addSublayer(layer)
+            cachedInkPresentation.layer.addSublayer(clip)
+            holes.addRect(frame.offsetBy(dx: -baseLayer.frame.minX, dy: -baseLayer.frame.minY))
+        }
+        if presentedInk.count > 1 {
+            let mask = CAShapeLayer()
+            mask.frame = baseLayer.bounds
+            mask.fillRule = .evenOdd
+            mask.path = holes
+            baseLayer.mask = mask
+        }
+        // A layer mask gates compositing, not UIKit hit-testing. Keep the
+        // native canvas attached, visible to PencilKit, and fully interactive.
+        viewportHost.layer.mask = transparentViewportMask
+    }
+
+    private func bitmapLayer(_ bitmap: JotPageInkBitmap, transform: CGAffineTransform) -> CALayer {
+        let layer = CALayer()
+        layer.frame = bitmap.rect.applying(transform)
+        layer.contents = bitmap.image
+        return layer
     }
 
     func prepareForPage(size: CGSize, drawingWidth: CGFloat) {
@@ -473,6 +632,7 @@ final class JotPDFPageCanvasOverlay: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
+        if !presentedInk.isEmpty, cachedInkPresentation.frame != bounds { updateInkLayers() }
 #if DEBUG
         if isPencilHoverActive { hoverLayoutCount += 1 }
 #endif

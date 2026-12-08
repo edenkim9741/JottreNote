@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "23B3D5C7-EE10-402E-AE26-11ADCD4463EB.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "public.plain-text_0_D4DB85DD-1921-4627-98CF-86EE5AB7CC67.txt",
+        "timestamp" : 1794646461.486
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "3C5D2D66-215B-4ADC-993E-A3A5B3B36AC1",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-14 at 17.54.21",
+        "timestamp" : 1794646461.099
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "90D44C2F-43EF-4AA1-8C1A-E6990BF3220E",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "FF79F629-280E-4F14-9B8B-CEAD8412A30E.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-14 at 17.54.09.mp4",
+        "timestamp" : 1794646449.894
+      }
+    ],
+    "testIdentifier" : "EditorInteractionUITests/testSimulatorTouchInkStaysRegisteredFromOneToSixtyFourTimesZoom()",
+    "testIdentifierURL" : "test://com.apple.xcode/Jottre/JottreInteractionUITests/EditorInteractionUITests/testSimulatorTouchInkStaysRegisteredFromOneToSixtyFourTimesZoom"
+  }
+]

@@ -1,0 +1,195 @@
+XCTAssertEqual failed: ("Optional(0)") is not equal to ("Optional(1)") - Drawing wait failed for 1; state=["canvasBounds": <__NSArrayI 0x10bc985e0>(
+708,
+530.9999999999997
+)
+, "fixtureRedoActionCount": 0, "pdfScrollViewAdjustedContentInset": <__NSArrayI 0x10a7c3f00>(
+86,
+0,
+20,
+0
+)
+, "pdfViewHitTestTouchTypes": <__NSArray0 0x1e723b918>(
+
+)
+, "interpolatedPathPointCount": 0, "canRedo": 0, "touchStartWindow": <__NSArray0 0x1e723b918>(
+
+)
+, "pdfPageCount": 1, "pdfViewHitTestLocation": <__NSArrayI 0x10bc981c0>(
+492,
+688
+)
+, "pickerRulerActive": 0, "scaleFactor": 46.64406779661017, "blankNoteFixture": 0, "mappedStrokeCount": 0, "originalPathPointCount": 0, "canvasPanState": 0, "drawingGesture": 1, "pdfScrollEnabled": 1, "strokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "hitTestTarget": JotCanvasView, "currentPageIndex": 0, "canvasRect": <__NSArrayI 0x10a7c3480>(
+257.4999999999948,
+2.032185910945044e-12,
+1032.000000000001,
+1376
+)
+, "pdfPanState": 0, "interpolationStrokeCount": 0, "persistenceSnapshotCount": 0, "midX": 0, "pdfPanMaximumNumberOfTouches": 2, "input": 1, "pageRotation": 90, "canvasZoom": 10, "viewportHostTransform": <__NSArrayI 0x10bc99b00>(
+0.041666666666666664,
+0.041666666666666692
+)
+, "persistenceSnapshotMilliseconds": 0, "fitScaleFactor": 1.457627118644068, "drawingSize": <__NSArrayI 0x10bc99820>(
+1200,
+1679.999999999999
+)
+, "visibleCanvasAreaRatio": 0.6926710102307591, "committedStrokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "shapeProcessingMilliseconds": 0, "customNoDrawingUndoCount": 0, "drawingChangeCallbackCount": 0, "tool": pen, "redoActionName": , "coordinateTransformProbe": {
+}, "pdfScrollViewContentSize": <__NSArrayI 0x10bc98280>(
+33024,
+23788.47457627118
+)
+, "canvasIdentity": ObjectIdentifier(0x00000001046e6800), "isRedoing": 0, "canvasEditMenuInteractions": <__NSSingleObjectArrayI 0x10768ded0>(
+PKTiledView:PKTiledView
+)
+, "drawingPipelineEnabled": 1, "canvasOverlayLastTouchHitTestTarget": unobserved, "minimumCanvasZoom": 0.01, "viewportHostBounds": <__NSArrayI 0x10bc98660>(
+708,
+530.9999999999997
+)
+, "pdfEditMenuInteractions": <__NSArrayI 0x10a7c2460>(
+JotPDFView:PDFViewController,
+PDFDocumentView:UITextContextMenuInteraction,
+PKTiledView:PKTiledView
+)
+, "offset": <__NSArrayI 0x10bc99480>(
+6262.5,
+8154
+)
+, "pdfPanMinimumNumberOfTouches": 1, "canvasFrame": <__NSArrayI 0x10a7c3e70>(
+0,
+0,
+708,
+530.9999999999997
+)
+, "canvasPanIdentity": ObjectIdentifier(0x00000001134d4c80), "physicalFootprintBytes": 51939680, "lastStrokeEndWindow": <__NSArrayI 0x10bc99800>(
+17136.92372881356,
+-12171.1186440678
+)
+, "viewModelChangeMilliseconds": 0, "activeOverlayCount": 1, "measuredDisplayScale": 46.64406779661017, "lastStrokeStartWindow": <__NSArrayI 0x10bc985a0>(
+17136.92372881356,
+-12171.1186440678
+)
+, "lastStrokeStartErrorPixels": -1, "pageReplaceMilliseconds": 0, "undoActionName": , "scribbleRecognitionCount": 0, "isUndoing": 0, "overlayBounds": <__NSArrayI 0x10bc999c0>(
+500,
+700
+)
+, "pdfScrollViewContentOffset": <__NSArrayI 0x10bc99920>(
+15700.5,
+12416
+)
+, "screenScale": 2, "markup": 1, "firstResponder": 0, "actualDirectTouchHitTestTarget": JotCanvasView, "drawingBoundsState": null, "pdfPanTransitions": <__NSArrayI 0x10a7c2040>(
+{
+    contentOffset =     (
+        15980,
+        12416
+    );
+    numberOfTouches = 1;
+    sequence = 1;
+    state = 1;
+    stateName = began;
+    timestamp = "1794646925.507046";
+},
+{
+    contentOffset =     (
+        15958,
+        12416
+    );
+    numberOfTouches = 1;
+    sequence = 2;
+    state = 2;
+    stateName = changed;
+    timestamp = "1794646925.508907";
+},
+{
+    contentOffset =     (
+        15958,
+        12416
+    );
+    numberOfTouches = 0;
+    sequence = 3;
+    state = 3;
+    stateName = ended;
+    timestamp = "1794646925.510379";
+}
+)
+, "undoTrace": <__NSArray0 0x1e723b918>(
+
+)
+, "canUndo": 0, "pdfScrollRange": <__NSArrayI 0x10a7c3b10>(
+0,
+31992,
+-86,
+22432.47457627118
+)
+, "pdfFallbackPanTransitions": <__NSSingleObjectArrayI 0x10768d820>(
+{
+    contentOffset =     (
+        15996,
+        12416
+    );
+    fallbackPanIdentity = "ObjectIdentifier(0x0000000109c70a00)";
+    pdfPanIdentity = "ObjectIdentifier(0x0000000107e65180)";
+    pdfPanState = 1;
+    sequence = 1;
+    stateName = began;
+    timestamp = "1794646925.500826";
+}
+)
+, "undoManagerIdentity": ObjectIdentifier(0x00000001135a0fc0), "groupingLevel": 0, "contentOffset": <__NSArrayI 0x10bc986c0>(
+6262.5,
+8154
+)
+, "touchEndWindow": <__NSArray0 0x1e723b918>(
+
+)
+, "pdfScrollViewIdentity": ObjectIdentifier(0x00000001046e4a00), "groupsByEvent": 1, "scribbleEraseApplicationCount": 0, "pdfPanEnabled": 1, "strokes": 0, "cropBox": <__NSArrayI 0x10a7c2df0>(
+40,
+60,
+500,
+700
+)
+, "lastStrokeStart": <__NSArrayI 0x10bc99220>(
+0,
+0
+)
+, "pdfScrollViewBounds": <__NSArrayI 0x10bc991e0>(
+1032,
+1376
+)
+, "lastStrokeEnd": <__NSArrayI 0x10bc98aa0>(
+0,
+0
+)
+, "canvasRulerActive": 0, "fixtureUndoActionCount": 0, "contentSize": <__NSArrayI 0x10bc986a0>(
+1234.883720930233,
+1728.837209302325
+)
+, "visibleCanvasRect": <__NSArrayI 0x10a7c3690>(
+6306.75,
+8286.492732558138,
+653.4593023255811,
+398.5072674418625
+)
+, "canonicalConversionMilliseconds": 0, "lastFixtureUndoState": none, "drawingPolicy": 1, "viewportRect": <__NSArrayI 0x10a7c0f00>(
+0,
+86,
+1032,
+1270
+)
+, "maximumCanvasZoom": 10, "pdfPanAllowedTouchTypes": <__NSSingleObjectArrayI 0x10768de20>(
+0
+)
+, "viewModelStrokeSeeds": <__NSArray0 0x1e723b918>(
+
+)
+, "canvasContentScaleFactor": 1, "pdfDataBytes": 4563, "pdfPanIdentity": ObjectIdentifier(0x0000000107e65180), "activeCanvasCount": 1, "rect": <__NSArrayI 0x10a7c3780>(
+-15513.92372881356,
+-12171.1186440678,
+32650.84745762711,
+23322.03389830509
+)
+, "mappedPathPointCount": 0]; undoTrace=[]

@@ -46,13 +46,18 @@ struct ScribbleEraseProcessor {
     /// segment. Qualifying scribble strokes that cover ≥ 60% of any existing stroke's
     /// renderBounds cause that existing stroke to be erased; the scribble stroke is also
     /// removed. Non-scribble strokes and scribbles that cover nothing are kept as-is.
-    static func process(newDrawing: PKDrawing, previousDrawing: PKDrawing) -> Result? {
+    static func hasCandidate(in strokes: [PKStroke]) -> Bool {
+        strokes.contains { countPasses(in: $0) >= minPasses }
+    }
+
+    static func process(
+        newDrawing: PKDrawing, previousDrawing: PKDrawing, addedStrokes explicitStrokes: [PKStroke]? = nil
+    ) -> Result? {
         let previousStrokes = previousDrawing.strokes
         let newStrokes = newDrawing.strokes
-
         guard newStrokes.count > previousStrokes.count, !previousStrokes.isEmpty else { return nil }
 
-        let addedStrokes = newStrokes[previousStrokes.count...].map { stroke in
+        let addedStrokes = (explicitStrokes ?? Array(newStrokes.dropFirst(previousStrokes.count))).map { stroke in
             AddedStroke(
                 stroke: stroke,
                 bounds: stroke.renderBounds,

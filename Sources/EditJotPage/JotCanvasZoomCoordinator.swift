@@ -24,11 +24,17 @@ final class JotCanvasZoomCoordinator: NSObject, UIGestureRecognizerDelegate {
     private var settleTask: Task<Void, Never>?
     private let pinches = NSHashTable<UIPinchGestureRecognizer>.weakObjects()
     private let pans = NSHashTable<UIPanGestureRecognizer>.weakObjects()
+    private weak var observedScrollView: UIScrollView?
+    private var scrollOffsetObservation: NSKeyValueObservation?
+    var didScrollViewport: (@MainActor (CGFloat) -> Void)?
     private let nativeDoubleTapStates = NSMapTable<UITapGestureRecognizer, NSNumber>.weakToStrongObjects()
     private weak var doubleTapHost: PDFView?
     private(set) var doubleTapRecognizer: UITapGestureRecognizer?
     private var lastZoomScaleBucket: Int?
     private var isPinchZoomInProgress = false
+    private var isDoubleTapZoomInProgress = false
+    var didSettleGeometry: (@MainActor () -> Void)?
+    var isZoomChanging: Bool { isPinchZoomInProgress || isDoubleTapZoomInProgress || settleTask != nil }
 
     private static let minimumPinchMaximumScale: CGFloat = 16
     private static let pinchMaximumScalePerFit: CGFloat = 4
@@ -78,6 +84,14 @@ final class JotCanvasZoomCoordinator: NSObject, UIGestureRecognizerDelegate {
             doubleTapHost = pdfView
         }
 
+        if let scrollView = documentScrollView(in: pdfView), observedScrollView !== scrollView {
+            observedScrollView = scrollView
+            scrollOffsetObservation = scrollView.observe(\.contentOffset, options: [.old, .new]) {
+                [weak self] _, change in
+                guard let old = change.oldValue, let new = change.newValue, old != new else { return }
+                MainActor.assumeIsolated { self?.didScrollViewport?(new.y - old.y) }
+            }
+        }
         suppressNativeDoubleTapRecognizers(in: pdfView)
         if doubleTapRecognizer == nil {
             let recognizer = UITapGestureRecognizer(target: self, action: #selector(handleDoubleTap(_:)))
@@ -115,6 +129,12 @@ final class JotCanvasZoomCoordinator: NSObject, UIGestureRecognizerDelegate {
     }
 
     func stopObservingDoubleTapZoom() {
+        settleTask?.cancel()
+        settleTask = nil
+        isPinchZoomInProgress = false
+        isDoubleTapZoomInProgress = false
+        scrollOffsetObservation = nil
+        observedScrollView = nil
         if let host = doubleTapHost, let doubleTapRecognizer {
             host.removeGestureRecognizer(doubleTapRecognizer)
         }
@@ -318,6 +338,7 @@ final class JotCanvasZoomCoordinator: NSObject, UIGestureRecognizerDelegate {
 #if DEBUG
         debugEventHandler("pdf.zoom.started")
 #endif
+        isDoubleTapZoomInProgress = true
         UIView.animate(withDuration: 0.25, delay: 0, options: [.beginFromCurrentState, .curveEaseInOut]) {
             pdfView.autoScales = false
             pdfView.scaleFactor = target
@@ -345,6 +366,7 @@ final class JotCanvasZoomCoordinator: NSObject, UIGestureRecognizerDelegate {
 #if DEBUG
             self?.debugEventHandler("pdf.zoom.completed")
 #endif
+            self?.isDoubleTapZoomInProgress = false
             self?.lastZoomScaleBucket = nil
             self?.schedule(delay: .milliseconds(40))
         }
@@ -482,6 +504,7 @@ final class JotCanvasZoomCoordinator: NSObject, UIGestureRecognizerDelegate {
             debugEventHandler("pdf.geometry.stable")
 #endif
             settleTask = nil
+            didSettleGeometry?()
         }
     }
 }

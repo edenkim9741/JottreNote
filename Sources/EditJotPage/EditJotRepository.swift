@@ -97,6 +97,9 @@ protocol EditJotRepositoryProtocol: Sendable {
         jotFileInfo: JotFile.Info,
         content: JotContent
     ) async throws
+    func writeEditorContent(
+        jotFileInfo: JotFile.Info, content: JotContent
+    ) async throws -> EditJotWriteResult
     func getConflictingVersions(jotFileInfo: JotFile.Info) -> [JotFileVersion]?
     func duplicate(jotFileInfo: JotFile.Info) throws -> JotFile.Info
     func saveDeletedPageToTrash(
@@ -106,6 +109,18 @@ protocol EditJotRepositoryProtocol: Sendable {
         pageName: String,
         pageDeletion: TrashService.PageDeletionInfo
     ) async throws
+}
+
+struct EditJotWriteResult: Sendable {
+    let pdfBaseline: Data?
+    let syncPrepared: Bool
+}
+
+extension EditJotRepositoryProtocol {
+    func writeEditorContent(jotFileInfo: JotFile.Info, content: JotContent) async throws -> EditJotWriteResult {
+        try await writeContent(jotFileInfo: jotFileInfo, content: content)
+        return EditJotWriteResult(pdfBaseline: nil, syncPrepared: false)
+    }
 }
 
 struct EditJotRepository: EditJotRepositoryProtocol {
@@ -185,12 +200,16 @@ struct EditJotRepository: EditJotRepositoryProtocol {
         jotFileInfo: JotFile.Info,
         content: JotContent
     ) async throws {
+        _ = try await writeEditorContent(jotFileInfo: jotFileInfo, content: content)
+    }
+
+    func writeEditorContent(jotFileInfo: JotFile.Info, content: JotContent) async throws -> EditJotWriteResult {
+        let strokes = content.drawing.strokes
         JottreDiagnostics.shared.record("persistence.snapshot.encoded", details: [
-            "strokeCount": content.drawing.strokes.count,
+            "strokeCount": strokes.count,
             "pdfSizeBytes": content.pdfData?.count ?? 0
         ])
         let drawingData = content.drawing.dataRepresentation()
-        let strokes = content.drawing.strokes
         let strokePageIndices = content.strokePageIndices.count == strokes.count
             ? content.strokePageIndices.map { max(0, $0) }
             : []
@@ -214,7 +233,7 @@ struct EditJotRepository: EditJotRepositoryProtocol {
             // Commit native Ink annotations into the PDF once. Later saves can
             // replace annotations only on pages marked dirty by the editor.
             savedPDF = try JotHybridPDFBuilder.buildHybridPDF(
-                jot: jot,
+                jot: jot, drawing: content.drawing,
                 dirtyPageIndices: content.dirtyPageIndices
             )
         } else {
@@ -240,13 +259,17 @@ struct EditJotRepository: EditJotRepositoryProtocol {
             )
         )
         try jotFileService.write(jotFile: jotFile)
+#if DEBUG
+        JottreDiagnostics.shared.record("persistence.localCommitCompleted", details: [:])
+#endif
 
+        var syncPrepared = false
         if let key = content.zoteroItemKey,
            let userID = defaultsService.getValue(DefaultsKey<String>.zoteroUserID),
            !userID.isEmpty {
             do {
                 let hybridPDF = try savedPDF ?? JotHybridPDFBuilder.buildHybridPDF(
-                    jot: jotFile.jot,
+                    jot: jotFile.jot, drawing: content.drawing,
                     dirtyPageIndices: content.dirtyPageIndices
                 )
                 let cacheURL = try zoteroCacheStore.saveEditedPDF(
@@ -254,6 +277,10 @@ struct EditJotRepository: EditJotRepositoryProtocol {
                     data: hybridPDF,
                     userID: userID
                 )
+                syncPrepared = true
+#if DEBUG
+                JottreDiagnostics.shared.record("persistence.syncPreparationCompleted", details: [:])
+#endif
                 print("[ZoteroSave] Successfully saved hybrid PDF to cache: \(cacheURL.path), bytes: \(hybridPDF.count)")
                 NotificationCenter.default.post(name: .zoteroAttachmentCacheChanged, object: key)
             } catch {
@@ -273,6 +300,8 @@ struct EditJotRepository: EditJotRepositoryProtocol {
                 NotificationCenter.default.post(name: .zoteroAttachmentCacheChanged, object: key)
             }
         }
+        // The same PDF bytes committed to disk contain the new annotations.
+        return EditJotWriteResult(pdfBaseline: savedPDF, syncPrepared: syncPrepared)
     }
 
     func getConflictingVersions(jotFileInfo: JotFile.Info) -> [JotFileVersion]? {
@@ -316,198 +345,162 @@ struct EditJotRepository: EditJotRepositoryProtocol {
 struct EditJotPersistenceSnapshot: Sendable {
     let revision: UInt64
     let content: JotContent
+    var baselineGeneration: UInt64 = 0
 }
 
-/// Owns all writes for one open document. Normal ink edits are debounced, while
-/// structural mutations can request an immediate flush through the same queue.
-/// Only one write is active, and a slow disk retains just the newest pending
-/// snapshot instead of accumulating full drawings and embedded PDFs in memory.
+struct EditJotLocalCommit: Sendable {
+    let revision: UInt64
+    let baselineGeneration: UInt64
+    let result: EditJotWriteResult
+}
+
+/// A single writer per editor. The editor owns the idle timer; the writer
+/// rechecks admission at each drain boundary and keeps only the newest request.
 actor EditJotPersistenceWriter {
+    private struct Request {
+        let snapshot: EditJotPersistenceSnapshot
+        var permit: JotIdleSavePermit?
+    }
 
     private struct Waiter {
         let revision: UInt64
-        let continuation: CheckedContinuation<Result<Void, any Error>, Never>
+        let continuation: CheckedContinuation<EditJotLocalCommit?, any Error>
     }
 
     private let jotFileInfo: JotFile.Info
     private let repository: EditJotRepositoryProtocol
     private let logger: LoggerProtocol
-    private let debounceDuration: Duration
-
-    private var highestAcceptedRevision = UInt64.zero
-    private var completedRevision = UInt64.zero
-    private var lastResult: Result<Void, any Error> = .success(())
-    private var latestSnapshot: EditJotPersistenceSnapshot?
-    private var pendingSnapshot: EditJotPersistenceSnapshot?
+    private var highestAcceptedRevision: UInt64 = 0
+    private var lastSuccessfulCommit: EditJotLocalCommit?
+    private var lastFailure: (any Error)?
+    private var pending: Request?
+    private var activeSaveRevision: UInt64?
+    private var forceActiveSave = false
     private var waiters: [Waiter] = []
-    private var debounceTask: Task<Void, Never>?
     private var drainTask: Task<Void, Never>?
-    private var activeRevision: UInt64?
 
-    init(
-        jotFileInfo: JotFile.Info,
-        repository: EditJotRepositoryProtocol,
-        logger: LoggerProtocol,
-        debounceDuration: Duration = .seconds(2)
-    ) {
+    init(jotFileInfo: JotFile.Info, repository: EditJotRepositoryProtocol, logger: LoggerProtocol) {
         self.jotFileInfo = jotFileInfo
         self.repository = repository
         self.logger = logger
-        self.debounceDuration = debounceDuration
-    }
-
-    func schedule(_ snapshot: EditJotPersistenceSnapshot) {
-        guard accept(snapshot) else { return }
-
-        debounceTask?.cancel()
-        let revision = snapshot.revision
-        let duration = debounceDuration
-        debounceTask = Task { [weak self] in
-            do {
-                try await Task.sleep(for: duration)
-            } catch {
-                return
-            }
-            guard !Task.isCancelled else { return }
-            await self?.debounceElapsed(for: revision)
-        }
     }
 
     func saveImmediately(_ snapshot: EditJotPersistenceSnapshot) async throws {
-        _ = accept(snapshot)
-        debounceTask?.cancel()
-        debounceTask = nil
-        queueLatestSnapshotIfNeeded()
-        startDrainIfNeeded()
-
-        let result = await result(for: snapshot.revision)
-        try result.get()
+        _ = try await commit(snapshot)
     }
 
-    private func accept(_ snapshot: EditJotPersistenceSnapshot) -> Bool {
-        guard snapshot.revision > highestAcceptedRevision else { return false }
-        highestAcceptedRevision = snapshot.revision
-        latestSnapshot = snapshot
-        return true
-    }
+    /// nil means the automatic request lost its idle window, not that its
+    /// edit revision was persisted. Explicit requests never require a permit.
+    func commit(
+        _ snapshot: EditJotPersistenceSnapshot, permit: JotIdleSavePermit? = nil
+    ) async throws -> EditJotLocalCommit? {
+        let revision = snapshot.revision
+        if let lastSuccessfulCommit, lastSuccessfulCommit.revision >= revision { return lastSuccessfulCommit }
+        if permit?.isCurrent == false { return nil }
+        if permit == nil, let activeSaveRevision, revision <= activeSaveRevision {
+            forceActiveSave = true
+        }
+        if revision >= highestAcceptedRevision {
+            highestAcceptedRevision = revision
+            if revision != activeSaveRevision {
+                let force = permit == nil || (pending != nil && pending?.permit == nil)
+                pending = Request(snapshot: snapshot, permit: force ? nil : permit)
+            }
+        } else if activeSaveRevision == nil && pending == nil {
+            // Never write an older snapshot after a newer attempt failed.
+            if let lastFailure { throw lastFailure }
+            return nil
+        } else if permit == nil {
+            // A forced flush waiting on a newer queued revision must not be
+            // left waiting for the idle window belonging to that request.
+            pending?.permit = nil
+        }
 
-    private func debounceElapsed(for revision: UInt64) {
-        guard revision == highestAcceptedRevision else { return }
-        debounceTask = nil
-        print("[SaveDebounce] Quiet period elapsed; starting save for revision \(revision) on utility worker.")
-        queueLatestSnapshotIfNeeded()
-        startDrainIfNeeded()
-    }
-
-    private func queueLatestSnapshotIfNeeded() {
-        guard let latestSnapshot,
-              latestSnapshot.revision > completedRevision,
-              latestSnapshot.revision != activeRevision,
-              latestSnapshot.revision != pendingSnapshot?.revision else { return }
-        pendingSnapshot = latestSnapshot
-    }
-
-    private func startDrainIfNeeded() {
-        guard drainTask == nil, pendingSnapshot != nil else { return }
-        drainTask = Task { [weak self] in
-            await self?.drain()
+        return try await withCheckedThrowingContinuation { continuation in
+            waiters.append(Waiter(revision: revision, continuation: continuation))
+            if drainTask == nil {
+                drainTask = Task { await drain() }
+            }
         }
     }
 
     private func drain() async {
-        while let snapshot = pendingSnapshot {
-            pendingSnapshot = nil
-            activeRevision = snapshot.revision
-
-            let result: Result<Void, any Error>
-            let saveStartedAt = ContinuousClock.now
-            JottreDiagnostics.shared.recordPersistenceStarted(
-                identifier: jotFileInfo.url.lastPathComponent,
-                revision: snapshot.revision,
-                strokeCount: snapshot.content.drawing.strokes.count,
-                pdfSizeBytes: snapshot.content.pdfData?.count ?? 0
-            )
-            JottreDiagnostics.shared.sampleMemoryNow(for: "persistence.before")
+        while let request = pending {
+            pending = nil
+            let snapshot = request.snapshot
+            // Skip invalid work here, then check again on the utility
+            // executor before serialization starts.
+            guard request.permit?.isCurrent != false else {
+#if DEBUG
+                JottreDiagnostics.shared.record("persistence.deferredWhileInputActive", details: [
+                    "revision": snapshot.revision
+                ])
+#endif
+                finishWaiters(through: snapshot.revision, with: .success(nil))
+                continue
+            }
+            activeSaveRevision = snapshot.revision
+            forceActiveSave = false
+            let started = ContinuousClock.now
+            let strokeCount = snapshot.content.strokePageIndices.count
+            let completion: Result<EditJotLocalCommit?, any Error>
             do {
-                // PDFKit serialization, PencilKit encoding and cache writes are
-                // CPU/disk work. Keep them off the editor's executor even when
-                // this writer was scheduled by a MainActor view model.
-                try await Task.detached(priority: .utility) { [repository, jotFileInfo, content = snapshot.content] in
-                    try await repository.writeContent(jotFileInfo: jotFileInfo, content: content)
+                let result = try await Task.detached(priority: .utility) { [repository, jotFileInfo] in
+                    guard request.permit?.isCurrent != false else { return nil as EditJotWriteResult? }
+#if DEBUG
+                    if request.permit != nil {
+                        JottreDiagnostics.shared.record(
+                            "persistence.idleSaveStarted", details: ["revision": snapshot.revision]
+                        )
+                    }
+#endif
+                    JottreDiagnostics.shared.recordPersistenceStarted(
+                        identifier: jotFileInfo.url.lastPathComponent, revision: snapshot.revision,
+                        strokeCount: strokeCount, pdfSizeBytes: snapshot.content.pdfData?.count ?? 0
+                    )
+                    return try await repository.writeEditorContent(jotFileInfo: jotFileInfo, content: snapshot.content)
                 }.value
-                let elapsed = saveStartedAt.duration(to: .now)
-                print("[SaveDebounce] Save completed for revision \(snapshot.revision) in \(elapsed) on utility worker.")
-                JottreDiagnostics.shared.recordPersistence(
-                    identifier: jotFileInfo.url.lastPathComponent,
-                    revision: snapshot.revision,
-                    strokeCount: snapshot.content.drawing.strokes.count,
-                    result: "success",
-                    durationMilliseconds: JottreDiagnostics.milliseconds(elapsed)
+                guard let result else {
+                    activeSaveRevision = nil
+                    if forceActiveSave {
+                        if pending == nil { pending = Request(snapshot: snapshot, permit: nil) }
+                        pending?.permit = nil
+                    } else if pending == nil {
+                        finishWaiters(through: snapshot.revision, with: .success(nil))
+                    }
+                    continue
+                }
+                let commit = EditJotLocalCommit(
+                    revision: snapshot.revision, baselineGeneration: snapshot.baselineGeneration, result: result
                 )
-                JottreDiagnostics.shared.sampleMemoryNow(for: "persistence.after")
-                result = .success(())
+                lastSuccessfulCommit = commit
+                lastFailure = nil
+                completion = .success(commit)
             } catch {
+                lastFailure = error
                 logger.error("Failed to persist jot: \(error)")
-                let elapsed = saveStartedAt.duration(to: .now)
-                JottreDiagnostics.shared.recordPersistence(
-                    identifier: jotFileInfo.url.lastPathComponent,
-                    revision: snapshot.revision,
-                    strokeCount: snapshot.content.drawing.strokes.count,
-                    result: "failure",
-                    durationMilliseconds: JottreDiagnostics.milliseconds(elapsed),
-                    errorType: String(reflecting: type(of: error))
-                )
-                JottreDiagnostics.shared.sampleMemoryNow(for: "persistence.failed")
-                result = .failure(error)
+                completion = .failure(error)
             }
 
-            completedRevision = snapshot.revision
-            activeRevision = nil
-            lastResult = result
-            if latestSnapshot?.revision == snapshot.revision {
-                latestSnapshot = nil
-            }
-            resumeWaiters(through: snapshot.revision, with: result)
+            JottreDiagnostics.shared.recordPersistence(
+                identifier: jotFileInfo.url.lastPathComponent, revision: snapshot.revision, strokeCount: strokeCount,
+                result: lastFailure == nil ? "success" : "failure",
+                durationMilliseconds: JottreDiagnostics.milliseconds(started.duration(to: .now)),
+                errorType: lastFailure.map { String(reflecting: type(of: $0)) }
+            )
+            activeSaveRevision = nil
+            finishWaiters(through: snapshot.revision, with: completion)
         }
-
         drainTask = nil
-        // A submission can arrive while the repository call is suspended. The
-        // loop normally observes it; this guard also covers executor ordering at
-        // the final suspension boundary without starting a parallel writer.
-        startDrainIfNeeded()
     }
 
-    private func result(for revision: UInt64) async -> Result<Void, any Error> {
-        if completedRevision >= revision {
-            return lastResult
-        }
-
-        return await withCheckedContinuation { continuation in
-            waiters.append(Waiter(revision: revision, continuation: continuation))
-        }
-    }
-
-    private func resumeWaiters(
-        through revision: UInt64,
-        with result: Result<Void, any Error>
+    private func finishWaiters(
+        through revision: UInt64, with result: Result<EditJotLocalCommit?, any Error>
     ) {
-        var remaining: [Waiter] = []
-        remaining.reserveCapacity(waiters.count)
-        for waiter in waiters {
-            if waiter.revision <= revision {
-                waiter.continuation.resume(returning: result)
-            } else {
-                remaining.append(waiter)
-            }
-        }
-        waiters = remaining
-    }
-
-    deinit {
-        debounceTask?.cancel()
-        drainTask?.cancel()
-        for waiter in waiters {
-            waiter.continuation.resume(returning: .failure(CancellationError()))
+        waiters.removeAll { waiter in
+            guard waiter.revision <= revision else { return false }
+            waiter.continuation.resume(with: result)
+            return true
         }
     }
 }
