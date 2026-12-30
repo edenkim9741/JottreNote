@@ -30,6 +30,7 @@ final class ZoteroLibraryViewModel: ObservableObject {
     private var lastSynchronizationAttempt: Date?
     private var wasNetworkSatisfied = false
     private var periodicSyncTask: Task<Void, Never>?
+    private var editorFinishedObserver: AnyCancellable?
     private var remoteRestoreRequestIDs: [String: String] = [:]
 
     private(set) var userID: String
@@ -52,6 +53,10 @@ final class ZoteroLibraryViewModel: ObservableObject {
         apiKey = keychain.value(for: "zotero_api_key") ?? ""
         snapshot = cacheStore.load(userID: userID)
         lastSynchronizationAttempt = UserDefaults.standard.object(forKey: "zotero.lastSyncAttempt.\(userID)") as? Date
+        editorFinishedObserver = NotificationCenter.default.publisher(for: .zoteroEditorDidEnd)
+            .sink { [weak self] _ in
+                Task { @MainActor in await self?.synchronize(trigger: .editorFinished) }
+            }
         networkMonitor.pathUpdateHandler = { [weak self] path in
             Task { @MainActor [weak self] in
                 guard let self else { return }
@@ -93,7 +98,7 @@ final class ZoteroLibraryViewModel: ObservableObject {
             return
         }
         guard !isSyncing else {
-            if trigger == .editorFinished || trigger == .accountChanged || trigger == .requiredWork {
+            if trigger == .manual || trigger == .editorFinished || trigger == .accountChanged || trigger == .requiredWork {
                 synchronizationRequestedWhileSyncing = true
             }
             JottreDiagnostics.shared.record(
@@ -115,7 +120,12 @@ final class ZoteroLibraryViewModel: ObservableObject {
             }
         }
         let syncGate = ZoteroEditingSessionGate.shared
-        guard await syncGate.beginSynchronization() else {
+        let acquiredGate = if trigger == .manual || trigger == .editorFinished {
+            await syncGate.beginSynchronizationWhenAvailable()
+        } else {
+            await syncGate.beginSynchronization()
+        }
+        guard acquiredGate else {
             JottreDiagnostics.shared.record(
                 "zotero.sync.skipped",
                 details: ["trigger": trigger.rawValue, "reason": "editingSessionOrGateBusy"]
@@ -175,6 +185,7 @@ final class ZoteroLibraryViewModel: ObservableObject {
                 ]
             )
         } catch {
+            refreshCacheState()
             errorMessage = String(localized: "zotero.error.librarySync") + "\n" + error.localizedDescription
             JottreDiagnostics.shared.record(
                 "zotero.sync.failed",
@@ -1461,6 +1472,7 @@ final class ZoteroLibraryViewModel: ObservableObject {
                                 path: installedCacheURL,
                                 md5: ZoteroSyncService.md5Hex(sourceData),
                                 userID: userID,
+                                downloadedPDFMD5: ZoteroSyncService.md5Hex(sourcePDF),
                                 allowReplacingMissingDirtyAttachment: canRecoverMissingDirtyCache
                             )
                         },

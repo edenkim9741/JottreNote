@@ -574,6 +574,7 @@ final class ZoteroCacheStore: @unchecked Sendable {
             for item in delta.items { snapshot.items[item.key] = item }
             for var attachment in delta.attachments {
                 if let local = snapshot.attachments[attachment.key] {
+                    attachment.localDocumentID = local.localDocumentID
                     let serverMD5 = Self.normalizedMD5(attachment.md5)
                     // Older releases stored the hybrid-cache checksum here,
                     // not Zotero's standalone PDF checksum. Treat those
@@ -646,6 +647,8 @@ final class ZoteroCacheStore: @unchecked Sendable {
                         attachment.localCachePath = local.localCachePath
                         attachment.md5 = local.md5
                         attachment.syncStatus = .dirty
+                        attachment.syncError = local.syncError
+                        attachment.modificationTimeMilliseconds = local.modificationTimeMilliseconds
                         attachment.verificationRemoteMD5 = serverMD5
                         attachment.verificationRemoteMD5WasChecked = true
                         if !snapshot.pendingRemoteDownloads.contains(attachment.key) {
@@ -672,6 +675,7 @@ final class ZoteroCacheStore: @unchecked Sendable {
                             attachment.syncStatus = .dirty
                             attachment.isPendingSync = local.isPendingSync
                             attachment.syncError = local.syncError
+                            attachment.modificationTimeMilliseconds = local.modificationTimeMilliseconds
                         } else if local.syncStatus == .downloaded,
                                   local.remoteMD5 == attachment.remoteMD5,
                                   local.filename == attachment.filename {
@@ -984,6 +988,7 @@ final class ZoteroCacheStore: @unchecked Sendable {
         path: URL,
         md5: String,
         userID: String,
+        downloadedPDFMD5: String? = nil,
         allowReplacingMissingDirtyAttachment: Bool = false
     ) throws -> ZoteroCacheSnapshot {
         try withCacheAccess {
@@ -999,6 +1004,10 @@ final class ZoteroCacheStore: @unchecked Sendable {
             attachment.localCachePath = path.path
             attachment.syncStatus = .downloaded
             attachment.md5 = md5
+            if let downloadedPDFMD5 {
+                attachment.remoteMD5 = downloadedPDFMD5
+                attachment.remoteMD5IsPDF = true
+            }
             attachment.syncError = nil
             attachment.verificationRemoteMD5 = nil
             attachment.verificationRemoteMD5WasChecked = false
@@ -1624,6 +1633,8 @@ final class ZoteroCacheStore: @unchecked Sendable {
                 attachment.localCachePath = url.path
                 attachment.syncStatus = .downloaded
                 attachment.md5 = ZoteroSyncService.md5Hex(data)
+                attachment.remoteMD5 = ZoteroSyncService.md5Hex(HybridPDFManager.pdfData(in: data))
+                attachment.remoteMD5IsPDF = true
                 attachment.verificationRemoteMD5 = nil
                 attachment.verificationRemoteMD5WasChecked = false
                 attachment.syncError = nil
@@ -1679,7 +1690,7 @@ final class ZoteroCacheStore: @unchecked Sendable {
             let localJotMatchesRemote = localJotData == remoteJotData
             let localContentMatches = localPDFMatchesRemote && localJotMatchesRemote
             let contentMatches: Bool
-            if attachment.verificationRemoteMD5WasChecked {
+            if attachment.verificationRemoteMD5WasChecked, attachment.verificationRemoteMD5 != nil {
                 // `remoteMD5` may already contain the newly observed server
                 // hash. It is no longer a trustworthy previous baseline, so
                 // compare both the PDF and Jot sidecar content directly.

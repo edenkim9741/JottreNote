@@ -412,7 +412,7 @@ final class EditJotViewModel {
             return
         }
         let didPersist = await flushPendingChanges(presentsError: false)
-        await finishZoteroEditingSession(upload: didPersist, requestSynchronization: didPersist)
+        await finishZoteroEditingSession(upload: false, requestSynchronization: didPersist)
     }
 
     /// Backgrounding saves locally but keeps the remote attachment untouched

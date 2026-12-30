@@ -42,7 +42,7 @@ final class ZoteroLibraryFetchTests: XCTestCase {
             if forbidden {
                 status = 403
                 body = [:]
-            } else if unchanged {
+            } else if unchanged, request.value(forHTTPHeaderField: "If-Modified-Since-Version") != nil {
                 status = 304
                 body = [:]
             } else if url.path.hasSuffix("/deleted") {
@@ -121,6 +121,48 @@ final class ZoteroLibraryFetchTests: XCTestCase {
         XCTAssertNil(delta)
         XCTAssertEqual(fixture.requests.count, 1)
         XCTAssertEqual(fixture.requests.first?.value(forHTTPHeaderField: "If-Modified-Since-Version"), "7")
+    }
+
+    func testUnchangedRemoteLibraryStillUploadsOnlyEligibleLocalChanges() async throws {
+        let fixture = Fixture(unchanged: true)
+        let (api, session) = client(for: fixture)
+        defer { session.invalidateAndCancel(); MockProtocol.remove(fixture) }
+        let userID = UUID().uuidString
+        let store = ZoteroCacheStore()
+        let cacheURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("ZoteroLibraryCache")
+            .appendingPathComponent(userID.filter { $0.isLetter || $0.isNumber } + ".json")
+        defer { try? FileManager.default.removeItem(at: cacheURL) }
+        var snapshot = ZoteroCacheSnapshot.empty(userID: userID)
+        snapshot.lastLibraryVersion = 7
+        let keys = ["EDITED01", "PENDING1", "LOCAL001", "VERIFY01", "CLOUD001"]
+        for key in keys {
+            snapshot.attachments[key] = ZoteroAttachment(
+                key: key, parentItemKey: nil, contentType: "application/pdf", filename: "note.pdf",
+                localCachePath: nil, syncStatus: key == "CLOUD001" ? .cloudOnly : .dirty, version: 7,
+                md5: nil, modificationTimeMilliseconds: nil,
+                isPendingSync: key == "PENDING1", isLocalOnly: key == "LOCAL001"
+            )
+        }
+        snapshot.pendingRemoteDownloads = ["VERIFY01"]
+        try store.save(snapshot)
+
+        let uploads = UploadLog()
+        _ = try await ZoteroSyncEngine(cacheStore: store).synchronize(
+            apiClient: api,
+            userID: userID,
+            uploadAttachment: { key in
+                await uploads.append(key)
+                return nil
+            }
+        )
+        let uploadedKeys = await uploads.keys
+        XCTAssertEqual(uploadedKeys, ["EDITED01"])
+    }
+
+    private actor UploadLog {
+        private(set) var keys: [String] = []
+        func append(_ key: String) { keys.append(key) }
     }
 
     func testLargeLibraryReportsProgressAndDownloadsEveryBatch() async throws {

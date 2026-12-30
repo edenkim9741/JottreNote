@@ -342,9 +342,6 @@ struct ZoteroLibraryView: View {
             model.refreshCacheState()
             Task { await model.synchronize(trigger: .periodic) }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .zoteroEditorDidEnd)) { _ in
-            Task { await model.synchronize(trigger: .editorFinished) }
-        }
     }
 
     private func locationButton(

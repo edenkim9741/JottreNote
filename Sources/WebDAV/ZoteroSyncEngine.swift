@@ -328,6 +328,7 @@ actor ZoteroSyncEngine {
                     }
                 }
 
+                var uploadFailure: Failure?
                 if let uploadAttachment {
                     let uploadSnapshot = cacheStore.load(userID: userID)
                     let pendingRemoteDownloadKeys = Set(uploadSnapshot.pendingRemoteDownloads)
@@ -344,10 +345,11 @@ actor ZoteroSyncEngine {
                         let value = 0.8 + 0.18 * Double(index) / Double(max(1, dirtyKeys.count))
                         await progress?.update(value, message: String(localized: "zotero.sync.status.uploading"))
                         if let error = await uploadWithBackoff(key: key, operation: uploadAttachment) {
-                            try? cacheStore.recordPendingSyncError(key: key, message: error, userID: userID)
+                            if uploadFailure == nil { uploadFailure = .attachmentUploadFailed(error) }
                         }
                     }
                 }
+                if let uploadFailure { throw uploadFailure }
                 await progress?.update(0.98, message: String(localized: "zotero.sync.status.finishing"))
                 let result = cacheStore.load(userID: userID)
                 await progress?.finish(succeeded: true)
@@ -391,8 +393,16 @@ actor ZoteroSyncEngine {
         Task.isCancelled || error is CancellationError || (error as? URLError)?.code == .cancelled
     }
 
-    enum Failure: Error {
+    enum Failure: LocalizedError {
         case libraryContinuouslyChanging
         case remoteAttachmentCleanupUnavailable
+        case attachmentUploadFailed(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .attachmentUploadFailed(let message): return message
+            default: return nil
+            }
+        }
     }
 }
